@@ -88,7 +88,7 @@ const LAB_DATA = {
       tags: ["Offline RL", "Safe RL", "Constrained MDPs"],
       keyQuestions: [
         "How do we enforce hard safety bounds under distribution shift?",
-        "Can conservative value estimation scale with scarce demonstration data?"
+        "Can conservative value estimation scale with scarce playnstration data?"
       ],
       visual: {
         type: "svg",
@@ -322,7 +322,7 @@ const LAB_DATA = {
         name: "[Undergraduate 1]",
         role: "Undergraduate Researcher",
         year: "2026",
-        topic: "RL Benchmarks & Demos",
+        topic: "RL Benchmarks & Plays",
         photo: "assets/people/avatar-default.svg",
         website: "",
         email: ""

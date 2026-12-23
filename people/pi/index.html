@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Principal Investigator — Learning and Decisions Lab | IISER Bhopal</title>
+  <meta
+    name="description"
+    content="Academic profile, biography, education, selected publications, awards, and teaching of the Principal Investigator at the Learning and Decisions Lab, IISER Bhopal."
+  >
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fc">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
+
+  <meta property="og:title" content="Principal Investigator — Learning and Decisions Lab">
+  <meta
+    property="og:description"
+    content="Biography, research interests, CV highlights, and teaching at IISER Bhopal."
+  >
+  <meta property="og:type" content="profile">
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+
+  <!-- Optional editorial typography with graceful system fallbacks if offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Zero-flash dual-theme bootstrap (runs before CSS paints) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ldl-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../../style.css">
+
+  <!-- PI Profile scoped styles (reuses .sidebar-layout & .sticky-sidebar from ../../style.css) -->
+  <style>
+    /* Breadcrumb strip */
+    .breadcrumb-bar {
+      padding-block: 1.1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--hero-wash);
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent);
+    }
+
+    .breadcrumb .sep {
+      opacity: 0.55;
+    }
+
+    .breadcrumb .current {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Profile Layout Wrapper */
+    .profile-wrap {
+      padding-block: 2.5rem 4rem;
+    }
+
+    /* Sticky Sidebar Card */
+    .pi-sidebar-card {
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pi-portrait {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 1 / 1;
+      margin-inline: auto;
+      margin-bottom: 1.2rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .pi-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pi-sidebar-name {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+      text-align: center;
+    }
+
+    .pi-sidebar-role {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .pi-sidebar-dept {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .pi-meta-list {
+      list-style: none;
+      margin: 0 0 1.1rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+    }
+
+    .pi-meta-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .pi-meta-value {
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .pi-email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .copy-chip {
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color var(--ease), color var(--ease);
+    }
+
+    .copy-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pi-profile-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .pi-profile-links .btn {
+      width: 100%;
+    }
+
+    .pi-interests-wrap {
+      margin-bottom: 1.1rem;
+    }
+
+    .pi-toc {
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+    }
+
+    .pi-toc-list {
+      list-style: none;
+      margin: 0.45rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .pi-toc-list a {
+      display: block;
+      padding: 0.34rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: background-color var(--ease), color var(--ease);
+    }
+
+    .pi-toc-list a:hover {
+      background: var(--surface-alt);
+      color: var(--accent);
+    }
+
+    /* Main CV Flow */
+    .cv-flow {
+      display: grid;
+      gap: 2.5rem;
+      min-width: 0;
+    }
+
+    .cv-section {
+      scroll-margin-top: calc(var(--nav-height) + 24px);
+    }
+
+    .cv-section + .cv-section {
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .cv-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+      font-weight: 600;
+      margin-bottom: 0.95rem;
+    }
+
+    .bio-copy p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+      opacity: 0.92;
+      max-width: 68ch;
+    }
+
+    /* CV Timeline Rows (Education, Experience, Awards) */
+    .cv-rows {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .cv-row {
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      gap: 0.4rem 1.25rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .cv-period {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      padding-top: 0.1rem;
+    }
+
+    .cv-main-title {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .cv-sub {
+      display: block;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Selected Publications inside CV */
+    .cv-pub-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .cv-pub-card {
+      padding: 1.05rem 1.2rem;
+      display: grid;
+      gap: 0.38rem;
+    }
+
+    .cv-pub-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .cv-pub-title {
+      font-size: 0.99rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .cv-pub-authors {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .cv-pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Prospective Students Callout */
+    .prospective-box {
+      padding: 1.5rem 1.65rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      background-image: radial-gradient(
+        ellipse 60% 100% at 100% 50%,
+        var(--accent-soft) 0%,
+        transparent 70%
+      );
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .prospective-box h3 {
+      margin-bottom: 0.3rem;
+      font-size: 1.1rem;
+    }
+
+    .prospective-box p {
+      font-size: 0.92rem;
+      max-width: 54ch;
+    }
+
+    /* BibTeX Modal Content */
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-header h3 {
+      margin-bottom: 0;
+      font-size: 1.06rem;
+    }
+
+    .bibtex-code {
+      margin: 0 0 1.1rem;
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 960px) {
+      .pi-toc-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+
+      .pi-toc-list a {
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .cv-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+
+      .pi-profile-links {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-root="../../" data-page="people">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Breadcrumb Bar -->
+    <div class="breadcrumb-bar">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Home</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="../">People</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="current" id="breadcrumb-name">Principal Investigator</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Sticky Sidebar Bio + Main CV Flow -->
+    <div class="container profile-wrap">
+      <div class="sidebar-layout">
+        <!-- Left Sticky Sidebar -->
+        <aside class="sticky-sidebar" aria-label="Principal investigator summary">
+          <div class="pi-sidebar-card" id="pi-sidebar-mount"></div>
+        </aside>
+
+        <!-- Right Main CV Flow -->
+        <div class="cv-flow" id="pi-cv-mount"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- BibTeX Modal -->
+  <div
+    class="modal-backdrop"
+    id="bibtex-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bibtex-modal-title"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.25rem;">Citation</span>
+          <h3 id="bibtex-modal-title">BibTeX Entry</h3>
+        </div>
+        <button type="button" class="icon-btn" id="bibtex-close" aria-label="Close BibTeX dialog">
+          &times;
+        </button>
+      </div>
+      <pre class="bibtex-code" id="bibtex-content"></pre>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="bibtex-cancel">Close</button>
+        <button type="button" class="btn btn-primary btn-sm" id="bibtex-copy">Copy BibTeX</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../data.js"></script>
+  <script src="../../layout.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      if (typeof LAB_DATA === "undefined" || !window.LDL) return;
+
+      const esc = LDL.escapeHtml;
+      const resolve = LDL.resolve;
+      const DEFAULT_AVATAR = resolve("assets/people/avatar-default.svg");
+
+      const pi = (LAB_DATA.people && LAB_DATA.people.pi) || {};
+      const allPubs = Array.isArray(LAB_DATA.publications) ? LAB_DATA.publications : [];
+
+      if (pi.name) {
+        document.title = pi.name + " — Learning and Decisions Lab | IISER Bhopal";
+        document.getElementById("breadcrumb-name").textContent = pi.name;
+      }
+
+      const photoSrc = LDL.isPlaceholderUrl(pi.photo) ? DEFAULT_AVATAR : resolve(pi.photo);
+
+      // Build optional external academic profile links
+      function profileLinkBtn(label, url) {
+        if (LDL.isPlaceholderUrl(url)) return "";
+        const attrs = LDL.isExternalUrl(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return (
+          '<a class="btn btn-secondary btn-sm" href="' +
+          esc(resolve(url)) +
+          '"' +
+          attrs +
+          ">" +
+          esc(label) +
+          (LDL.isExternalUrl(url) ? " &#8599;" : "") +
+          "</a>"
+        );
+      }
+
+      const externalLinksHtml =
+        profileLinkBtn("Scholar", pi.scholar) +
+        profileLinkBtn("DBLP", pi.dblp) +
+        profileLinkBtn("GitHub", pi.github) +
+        profileLinkBtn("CV PDF", pi.cvUrl);
+
+      // Build TOC entries based only on populated sections
+      const bioParas = Array.isArray(pi.bioParagraphs) && pi.bioParagraphs.length
+        ? pi.bioParagraphs
+        : (pi.shortBio ? [pi.shortBio] : []);
+      const education = Array.isArray(pi.education) ? pi.education : [];
+      const experience = Array.isArray(pi.experience) ? pi.experience : [];
+      const awards = Array.isArray(pi.awards) ? pi.awards : [];
+      const teaching = Array.isArray(pi.teaching) ? pi.teaching : [];
+
+      // Match selected publications by ID while keeping array order
+      let selectedPubs = [];
+      if (Array.isArray(pi.selectedPaperIds) && pi.selectedPaperIds.length) {
+        selectedPubs = pi.selectedPaperIds
+          .map(function (id) {
+            return allPubs.find(function (p) {
+              return p.id === id;
+            });
+          })
+          .filter(Boolean);
+      }
+      if (!selectedPubs.length) {
+        selectedPubs = allPubs.filter(function (p) { return p.featured; }).slice(0, 4);
+      }
+
+      const tocEntries = [];
+      if (bioParas.length) tocEntries.push({ id: "bio", label: "Biography" });
+      if (education.length) tocEntries.push({ id: "education", label: "Education" });
+      if (experience.length) tocEntries.push({ id: "experience", label: "Experience" });
+      if (selectedPubs.length) tocEntries.push({ id: "selected-papers", label: "Selected Papers" });
+      if (awards.length) tocEntries.push({ id: "awards", label: "Awards & Honors" });
+      if (teaching.length) tocEntries.push({ id: "teaching", label: "Teaching" });
+
+      /* ---------- 1. Render Sticky Sidebar ---------- */
+      const sidebarMount = document.getElementById("pi-sidebar-mount");
+      const interestsHtml = (pi.interests || [])
+        .map(function (t) {
+          return '<span class="tag">' + esc(t) + "</span>";
+        })
+        .join("");
+
+      sidebarMount.innerHTML =
+        '<div class="pi-portrait">' +
+        '  <img id="pi-portrait-img" src="' + esc(photoSrc) + '" alt="' + esc(pi.name || "Principal Investigator") + '">' +
+        "</div>" +
+        '<h1 class="pi-sidebar-name">' + esc(pi.name || "Principal Investigator") + "</h1>" +
+        '<p class="pi-sidebar-role">' + esc(pi.role || "") + "</p>" +
+        (pi.department ? '<p class="pi-sidebar-dept">' + esc(pi.department) + "</p>" : "") +
+        '<ul class="pi-meta-list">' +
+        (pi.office
+          ? '<li><span class="pi-meta-label">Office</span><span class="pi-meta-value">' + esc(pi.office) + "</span></li>"
+          : "") +
+        (pi.email
+          ? '<li>' +
+            '  <span class="pi-meta-label">Email</span>' +
+            '  <div class="pi-email-row">' +
+            '    <a class="pi-meta-value" href="mailto:' + esc(pi.email) + '">' + esc(pi.email) + "</a>" +
+            '    <button type="button" class="copy-chip" id="copy-pi-email">Copy</button>' +
+            "  </div>" +
+            "</li>"
+          : "") +
+        "</ul>" +
+        (externalLinksHtml ? '<div class="pi-profile-links">' + externalLinksHtml + "</div>" : "") +
+        (interestsHtml
+          ? '<div class="pi-interests-wrap">' +
+            '  <span class="pi-meta-label" style="margin-bottom:0.45rem;">Research Focus</span>' +
+            '  <div class="pill-group">' + interestsHtml + "</div>" +
+            "</div>"
+          : "") +
+        (tocEntries.length
+          ? '<nav class="pi-toc" aria-label="Profile sections">' +
+            '  <span class="pi-meta-label">On this page</span>' +
+            '  <ul class="pi-toc-list">' +
+            tocEntries
+              .map(function (entry) {
+                return '<li><a href="#' + esc(entry.id) + '">' + esc(entry.label) + "</a></li>";
+              })
+              .join("") +
+            "  </ul>" +
+            "</nav>"
+          : "") +
+        '<p style="margin-top:1.15rem; margin-bottom:0;">' +
+        '  <a class="btn btn-secondary btn-sm" style="width:100%;" href="../">&larr; Back to People</a>' +
+        "</p>";
+
+      const portraitImg = document.getElementById("pi-portrait-img");
+      if (portraitImg) {
+        portraitImg.addEventListener("error", function handleImgError() {
+          portraitImg.removeEventListener("error", handleImgError);
+          portraitImg.src = DEFAULT_AVATAR;
+        });
+      }
+
+      const copyEmailBtn = document.getElementById("copy-pi-email");
+      if (copyEmailBtn && pi.email) {
+        copyEmailBtn.addEventListener("click", function () {
+          LDL.copyText(pi.email, "PI email copied to clipboard.");
+        });
+      }
+
+      /* ---------- 2. Render Main CV Flow ---------- */
+      const cvMount = document.getElementById("pi-cv-mount");
+      const sections = [];
+
+      if (bioParas.length) {
+        sections.push(
+          '<section class="cv-section" id="bio" aria-labelledby="bio-heading">' +
+          '  <span class="eyebrow">Overview</span>' +
+          '  <h2 id="bio-heading">Biography</h2>' +
+          '  <div class="bio-copy">' +
+          bioParas
+            .map(function (p) {
+              return "<p>" + esc(p) + "</p>";
+            })
+            .join("") +
+          "  </div>" +
+          "</section>"
+        );
+      }
+
+      if (education.length) {
+        sections.push(
+          '<section class="cv-section" id="education" aria-labelledby="edu-heading">' +
+          '  <span class="eyebrow">Academic Training</span>' +
+          '  <h2 id="edu-heading">Education</h2>' +
+          '  <ul class="cv-rows">' +
+          education
+            .map(function (e) {
+              return (
+                '<li class="cv-row">' +
+                '  <span class="cv-period">' + esc(e.period) + "</span>" +
+                '  <div><span class="cv-main-title">' + esc(e.degree) + "</span>" +
+                '  <span class="cv-sub">' + esc(e.institution) + "</span></div>" +
+                "</li>"
+              );
+            })
+            .join("") +
+          "  </ul>" +
+          "</section>"
+        );
+      }
+
+      if (experience.length) {
+        sections.push(
+          '<section class="cv-section" id="experience" aria-labelledby="exp-heading">' +
+          '  <span class="eyebrow">Positions Held</span>' +
+          '  <h2 id="exp-heading">Academic Experience</h2>' +
+          '  <ul class="cv-rows">' +
+          experience
+            .map(function (x) {
+              return (
+                '<li class="cv-row">' +
+                '  <span class="cv-period">' + esc(x.period) + "</span>" +
+                '  <div><span class="cv-main-title">' + esc(x.role) + "</span>" +
+                '  <span class="cv-sub">' + esc(x.place) + "</span></div>" +
+                "</li>"
+              );
+            })
+            .join("") +
+          "  </ul>" +
+          "</section>"
+        );
+      }
+
+      function pubActionLink(label, url) {
+        if (LDL.isPlaceholderUrl(url)) return "";
+        const attrs = LDL.isExternalUrl(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return (
+          '<a class="btn btn-secondary btn-sm" href="' +
+          esc(resolve(url)) +
+          '"' +
+          attrs +
+          ">" +
+          esc(label) +
+          (LDL.isExternalUrl(url) ? " &#8599;" : "") +
+          "</a>"
+        );
+      }
+
+      if (selectedPubs.length) {
+        sections.push(
+          '<section class="cv-section" id="selected-papers" aria-labelledby="papers-heading">' +
+          '  <div class="section-head" style="margin-bottom:1.1rem;">' +
+          "    <div>" +
+          '      <span class="eyebrow">Highlights</span>' +
+          '      <h2 id="papers-heading">Selected Publications</h2>' +
+          "    </div>" +
+          '    <a class="section-link" href="../../publications/">Full publication list &rarr;</a>' +
+          "  </div>" +
+          '  <div class="cv-pub-list" id="cv-pub-list">' +
+          selectedPubs
+            .map(function (pub) {
+              const actions =
+                pubActionLink("PDF", pub.pdf) +
+                pubActionLink("arXiv", pub.arxiv) +
+                pubActionLink("DOI", pub.doi) +
+                pubActionLink("Code", pub.code) +
+                (pub.bibtex
+                  ? '<button type="button" class="btn btn-ghost btn-sm" data-bib-id="' + esc(pub.id) + '">BibTeX</button>'
+                  : "");
+
+              return (
+                '<article class="card card-hover cv-pub-card">' +
+                '  <div class="cv-pub-top">' +
+                '    <span class="tag tag-accent">' + esc(pub.venue || pub.year) + "</span>" +
+                '    <span class="mono muted" style="font-size:0.78rem;">' + esc(pub.year) + "</span>" +
+                "  </div>" +
+                '  <h3 class="cv-pub-title">' + esc(pub.title) + "</h3>" +
+                '  <p class="cv-pub-authors">' + esc(pub.authors) + "</p>" +
+                (actions ? '<div class="cv-pub-actions">' + actions + "</div>" : "") +
+                "</article>"
+              );
+            })
+            .join("") +
+          "  </div>" +
+          "</section>"
+        );
+      }
+
+      if (awards.length) {
+        sections.push(
+          '<section class="cv-section" id="awards" aria-labelledby="awards-heading">' +
+          '  <span class="eyebrow">Recognition</span>' +
+          '  <h2 id="awards-heading">Awards &amp; Honors</h2>' +
+          '  <ul class="cv-rows">' +
+          awards
+            .map(function (a) {
+              return (
+                '<li class="cv-row">' +
+                '  <span class="cv-period">' + esc(a.year) + "</span>" +
+                '  <div><span class="cv-main-title">' + esc(a.title) + "</span></div>" +
+                "</li>"
+              );
+            })
+            .join("") +
+          "  </ul>" +
+          "</section>"
+        );
+      }
+
+      if (teaching.length) {
+        sections.push(
+          '<section class="cv-section" id="teaching" aria-labelledby="teaching-heading">' +
+          '  <span class="eyebrow">Courses</span>' +
+          '  <h2 id="teaching-heading">Teaching</h2>' +
+          '  <div class="table-wrap">' +
+          "    <table>" +
+          "      <thead><tr><th scope=\"col\">Code</th><th scope=\"col\">Course Title</th><th scope=\"col\">Term</th></tr></thead>" +
+          "      <tbody>" +
+          teaching
+            .map(function (c) {
+              return (
+                "<tr>" +
+                '  <td class="mono" style="white-space:nowrap; font-size:0.84rem;">' + esc(c.code) + "</td>" +
+                '  <td style="font-weight:600; color:var(--text);">' + esc(c.title) + "</td>" +
+                '  <td class="muted" style="white-space:nowrap;">' + esc(c.term) + "</td>" +
+                "</tr>"
+              );
+            })
+            .join("") +
+          "      </tbody>" +
+          "    </table>" +
+          "  </div>" +
+          "</section>"
+        );
+      }
+
+      sections.push(
+        '<section class="cv-section" aria-labelledby="prospective-heading">' +
+        '  <div class="prospective-box">' +
+        "    <div>" +
+        '      <span class="eyebrow">For Prospective Students</span>' +
+        '      <h3 id="prospective-heading">Interested in working together?</h3>' +
+        "      <p>" +
+        esc(
+          pi.prospectiveNote ||
+            "Reach out via the Contact page with your CV, interests, and relevant coursework."
+        ) +
+        "</p>" +
+        "    </div>" +
+        '    <a class="btn btn-primary btn-sm" href="../../contact/">Contact &amp; Join &rarr;</a>' +
+        "  </div>" +
+        "</section>"
+      );
+
+      cvMount.innerHTML = sections.join("");
+
+      /* ---------- 3. BibTeX Modal Wiring ---------- */
+      const pubListEl = document.getElementById("cv-pub-list");
+      const modal = document.getElementById("bibtex-modal");
+      const modalTitle = document.getElementById("bibtex-modal-title");
+      const modalContent = document.getElementById("bibtex-content");
+      const closeBtn = document.getElementById("bibtex-close");
+      const cancelBtn = document.getElementById("bibtex-cancel");
+      const copyBtn = document.getElementById("bibtex-copy");
+      let activeBibtex = "";
+      let lastTrigger = null;
+
+      function openModal(pub, trigger) {
+        activeBibtex = pub.bibtex || "";
+        lastTrigger = trigger || null;
+        modalTitle.textContent = pub.title || "BibTeX Entry";
+        modalContent.textContent = activeBibtex;
+        modal.classList.add("is-open");
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+      }
+
+      if (pubListEl) {
+        pubListEl.addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-bib-id]");
+          if (!btn) return;
+          const id = btn.getAttribute("data-bib-id");
+          const pub = allPubs.find(function (p) { return p.id === id; });
+          if (pub) openModal(pub, btn);
+        });
+      }
+
+      closeBtn.addEventListener("click", closeModal);
+      cancelBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+      copyBtn.addEventListener("click", function () {
+        LDL.copyText(activeBibtex, "BibTeX copied to clipboard.");
+      });
+    })();
+  </script>
+</body>
+</html>

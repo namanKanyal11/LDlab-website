@@ -1,0 +1,2060 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive RL Play — Learning and Decisions Lab | IISER Bhopal</title>
+  <meta
+    name="description"
+    content="Interactive Gridworld and Value Iteration playground from the Learning and Decisions Lab at IISER Bhopal. Relocate the start state S, edit walls, run Bellman sweeps, and watch the optimal policy agent navigate."
+  >
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fc">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
+
+  <meta property="og:title" content="Interactive RL Play — Learning and Decisions Lab">
+  <meta
+    property="og:description"
+    content="Playable Gridworld Value Iteration play with selectable Start S, discount factor controls, slip noise, and animated optimal path playback."
+  >
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <!-- Optional editorial typography with graceful system fallbacks if offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Zero-flash dual-theme bootstrap (runs before CSS paints) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ldl-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <!-- RL Play scoped styles (reuses shared CSS variables from ../style.css) -->
+  <style>
+    /* Guided Tutorial Flow (4 clickable steps) */
+    .tutorial-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .step-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 1rem 1.05rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color var(--ease), box-shadow var(--ease), background-color var(--ease);
+    }
+
+    .step-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-card.is-active {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .step-card h2 {
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .step-card p {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Main Playground Workspace */
+    .play-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.95fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .board-card {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Segmented Edit Mode Toolbar */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.44rem 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+    }
+
+    .mode-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .mode-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .mode-btn[data-mode="start"].is-active {
+      background: var(--start-soft);
+      border-color: var(--start);
+      color: var(--start);
+    }
+
+    .mode-btn[data-mode="wall"].is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mode-btn[data-mode="goal"].is-active {
+      background: var(--reward-soft);
+      border-color: var(--reward);
+      color: var(--reward);
+    }
+
+    .mode-btn[data-mode="trap"].is-active {
+      background: var(--trap-soft);
+      border-color: var(--trap);
+      color: var(--trap);
+    }
+
+    .hover-hint {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Canvas Container */
+    .canvas-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 7 / 5;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    #grid-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* Playback & Legend Strip */
+    .playback-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .playback-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .speed-btn {
+      padding: 0.28rem 0.52rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+    }
+
+    .speed-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    /* Legend */
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem 1.15rem;
+      padding-top: 0.2rem;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-swatch.is-round {
+      border-radius: 50%;
+    }
+
+    .legend-line {
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    /* Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .metric-box {
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .metric-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Right Control Panel */
+    .controls-stack {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .panel-section-title {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .btn-grid-2 .btn {
+      width: 100%;
+    }
+
+    .control-block {
+      display: grid;
+      gap: 0.5rem;
+      padding-top: 0.95rem;
+      margin-top: 0.95rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .slider-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.14rem 0.5rem;
+      border-radius: var(--radius-full);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    /* Noise Toggle Segmented Switch */
+    .noise-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    .noise-btn {
+      padding: 0.48rem 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+    }
+
+    .noise-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .control-note {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Overlay Checkboxes */
+    .check-list {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.84rem;
+    }
+
+    .status-banner strong {
+      color: var(--text);
+    }
+
+    /* Bellman Equation Explainer */
+    .bellman-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 1.85rem 2rem;
+    }
+
+    .formula-box {
+      padding: 1.15rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-family: var(--font-mono);
+      font-size: clamp(0.84rem, 1.3vw, 0.96rem);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    .formula-sub {
+      display: block;
+      margin-top: 0.65rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .tutorial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .play-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .bellman-card {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .tutorial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .board-card {
+        padding: 0.95rem;
+      }
+
+      .telemetry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .btn-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-root="../" data-page="play">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-header" aria-labelledby="page-title">
+      <div class="container">
+        <span class="eyebrow">04 &middot; Interactive RL Play &mdash; Value Iteration</span>
+        <h1 id="page-title">Gridworld &amp; Optimal Policy Playground</h1>
+        <p class="lead">
+          Explore how Bellman optimality turns local rewards into long-horizon navigation.
+          Relocate the starting cell <strong>S</strong>, reshape walls, step through value
+          sweeps, and watch the agent follow <strong>&pi;*</strong> in real time.
+        </p>
+      </div>
+    </section>
+
+    <!-- Guided Tutorial Flow + Interactive Playground -->
+    <section class="section" aria-label="Gridworld Value Iteration playground">
+      <div class="container">
+        <!-- 4-Step Guided Tutorial Strip -->
+        <div class="tutorial-grid" role="region" aria-label="Guided tutorial steps">
+          <button type="button" class="step-card is-active" data-step="1">
+            <span class="step-num">Step 01 &middot; Design World</span>
+            <h2>Pick Start (S) &amp; Layout</h2>
+            <p>Click <strong>Set Start (S)</strong> to move the teal start cell anywhere on the grid, or toggle walls and terminals.</p>
+          </button>
+
+          <button type="button" class="step-card" data-step="2">
+            <span class="step-num">Step 02 &middot; Compute V(s)</span>
+            <h2>Run Bellman Sweeps</h2>
+            <p>Press <strong>Reset V(s)</strong> then <strong>Step VI (+1)</strong> to watch reward information ripple outward from +1.</p>
+          </button>
+
+          <button type="button" class="step-card" data-step="3">
+            <span class="step-num">Step 03 &middot; Watch &pi;*</span>
+            <h2>Animate Optimal Agent</h2>
+            <p>Use <strong>Play Agent</strong> or <strong>Replay</strong> to watch the agent puck glide along the optimal trajectory from S.</p>
+          </button>
+
+          <button type="button" class="step-card" data-step="4">
+            <span class="step-num">Step 04 &middot; Risk vs. Speed</span>
+            <h2>Tune &gamma; &amp; Slip Noise</h2>
+            <p>Enable <strong>20% Slip</strong> to watch the optimal policy detour around the &minus;1 hazard instead of hugging the shortcut.</p>
+          </button>
+        </div>
+
+        <!-- Main Workspace -->
+        <div class="play-layout">
+          <!-- Left: Gridworld Board + Playback + Telemetry -->
+          <div class="card board-card">
+            <!-- Edit Mode Toolbar -->
+            <div class="toolbar-row">
+              <div class="mode-group" role="group" aria-label="Grid edit tool">
+                <button type="button" class="mode-btn is-active" data-mode="start" aria-pressed="true">
+                  <span class="mode-dot" style="background: var(--start);"></span>
+                  Set Start (S)
+                </button>
+                <button type="button" class="mode-btn" data-mode="wall" aria-pressed="false">
+                  <span class="mode-dot" style="background: var(--text-muted);"></span>
+                  Toggle Wall
+                </button>
+                <button type="button" class="mode-btn" data-mode="goal" aria-pressed="false">
+                  <span class="mode-dot" style="background: var(--reward);"></span>
+                  Move Goal (+1)
+                </button>
+                <button type="button" class="mode-btn" data-mode="trap" aria-pressed="false">
+                  <span class="mode-dot" style="background: var(--trap);"></span>
+                  Move Trap (&minus;1)
+                </button>
+              </div>
+              <span class="hover-hint" id="hover-hint">Click any cell to relocate Start (S)</span>
+            </div>
+
+            <!-- Interactive Retina Canvas -->
+            <div class="canvas-shell">
+              <canvas
+                id="grid-canvas"
+                aria-label="Interactive 7 by 5 reinforcement learning gridworld showing start cell S, goal +1, trap -1, walls, state values, policy arrows, optimal path, and moving agent"
+              ></canvas>
+            </div>
+
+            <!-- Agent Playback Bar -->
+            <div class="playback-bar">
+              <div class="playback-btns">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-play">
+                  &#9654; Play Agent
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-step-agent">
+                  Step Agent
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-replay">
+                  Replay from S
+                </button>
+              </div>
+
+              <div class="speed-group" role="group" aria-label="Animation speed">
+                <span>Speed:</span>
+                <button type="button" class="speed-btn" data-speed="0.5" aria-pressed="false">0.5&times;</button>
+                <button type="button" class="speed-btn is-active" data-speed="1" aria-pressed="true">1&times;</button>
+                <button type="button" class="speed-btn" data-speed="2" aria-pressed="false">2&times;</button>
+              </div>
+            </div>
+
+            <!-- Live Status & Telemetry -->
+            <div class="status-banner" aria-live="polite">
+              <span>Status: <strong id="status-text">Ready at S</strong></span>
+              <span class="tag tag-start" id="status-badge">Optimal Path Found</span>
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="metric-box">
+                <span class="metric-label">Start Cell (S)</span>
+                <span class="metric-value" id="metric-start">(4, 0)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Agent Position</span>
+                <span class="metric-value" id="metric-agent">(4, 0)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Path Length</span>
+                <span class="metric-value" id="metric-length">10 steps</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Start Value V(S)</span>
+                <span class="metric-value" id="metric-vs">0.00</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">VI Sweeps</span>
+                <span class="metric-value" id="metric-sweeps">0</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Max Bellman &Delta;</span>
+                <span class="metric-value" id="metric-delta">0.000</span>
+              </div>
+            </div>
+
+            <!-- Visual Legend -->
+            <div class="legend-strip" aria-label="Map legend">
+              <span class="legend-item">
+                <span class="legend-swatch" style="background: var(--start);"></span>
+                Start (S)
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background: var(--reward);"></span>
+                Goal (+1)
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background: var(--trap);"></span>
+                Trap (&minus;1)
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background: var(--border-strong);"></span>
+                Wall
+              </span>
+              <span class="legend-item">
+                <span class="legend-line"></span>
+                Optimal Path (&pi;*)
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch is-round" style="background: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft);"></span>
+                Agent Puck
+              </span>
+            </div>
+          </div>
+
+          <!-- Right: Value Iteration & MDP Controls -->
+          <aside class="controls-stack" aria-label="Value Iteration controls">
+            <!-- Solver Card -->
+            <div class="card">
+              <h2 class="panel-section-title">Value Iteration Solver</h2>
+              <div class="btn-grid-2">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-converge">
+                  Converge VI
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-step-vi">
+                  Step VI (+1 Sweep)
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-v">
+                  Reset V(s) = 0
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-map">
+                  Reset Map
+                </button>
+              </div>
+
+              <!-- Discount Factor Slider -->
+              <div class="control-block">
+                <div class="slider-header">
+                  <label for="gamma-slider">Discount Factor (&gamma;)</label>
+                  <span class="slider-val" id="gamma-value">0.90</span>
+                </div>
+                <input
+                  type="range"
+                  id="gamma-slider"
+                  min="0.50"
+                  max="0.99"
+                  step="0.01"
+                  value="0.90"
+                >
+                <div class="slider-scale">
+                  <span>0.50 (Myopic)</span>
+                  <span>0.99 (Patient)</span>
+                </div>
+                <p class="control-note">
+                  Higher &gamma; values distant rewards more strongly. Each non-terminal move has a
+                  small living cost of <code>&minus;0.02</code> to favor shorter paths.
+                </p>
+              </div>
+
+              <!-- Slip Noise Toggle -->
+              <div class="control-block">
+                <span class="slider-header">Transition Dynamics</span>
+                <div class="noise-switch" role="group" aria-label="Transition slip noise">
+                  <button type="button" class="noise-btn is-active" data-noise="0" aria-pressed="true">
+                    0% Deterministic
+                  </button>
+                  <button type="button" class="noise-btn" data-noise="0.2" aria-pressed="false">
+                    20% Slip Noise
+                  </button>
+                </div>
+                <p class="control-note" id="noise-note">
+                  Actions move strictly in the chosen direction. Switch to <strong>20% Slip Noise</strong>
+                  (80% intended, 10% left, 10% right) to see risk-averse routing around &minus;1.
+                </p>
+              </div>
+            </div>
+
+            <!-- Visual Overlays Card -->
+            <div class="card">
+              <h2 class="panel-section-title">Display Overlays</h2>
+              <div class="check-list">
+                <label class="check-row">
+                  <input type="checkbox" id="opt-values" checked>
+                  <span>Show State Values <code>V(s)</code></span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="opt-arrows" checked>
+                  <span>Show Policy Arrows <code>&pi;(s)</code></span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="opt-path" checked>
+                  <span>Show Optimal Path Trajectory</span>
+                </label>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bellman Equation Explainer -->
+    <section class="section" aria-labelledby="bellman-heading">
+      <div class="container">
+        <div class="card bellman-card">
+          <div>
+            <span class="eyebrow">Under the Hood &mdash; Dynamic Programming</span>
+            <h2 id="bellman-heading">Bellman Optimality Backup</h2>
+            <p>
+              At each sweep, Value Iteration updates every reachable cell using the best expected
+              immediate reward plus discounted next-state value. Once <code>V(s)</code> converges,
+              the greedy policy <code>&pi;*(s)</code> chooses the action maximizing that backup—and
+              the animated agent follows those choices cell-by-cell from your chosen Start
+              <strong>S</strong>.
+            </p>
+            <p style="margin-top:1.1rem; display:flex; flex-wrap:wrap; gap:0.6rem;">
+              <a class="btn btn-secondary btn-sm" href="../research/">Explore Lab Research &rarr;</a>
+              <a class="btn btn-ghost btn-sm" href="../publications/">Read Our Papers</a>
+            </p>
+          </div>
+
+          <div class="formula-box" aria-label="Bellman optimality equation">
+            <div>V<sub>k+1</sub>(s) = max<sub>a &isin; A</sub> &Sigma;<sub>s&prime;</sub> P(s&prime; | s, a) [ R(s, a, s&prime;) + &gamma; V<sub>k</sub>(s&prime;) ]</div>
+            <div style="margin-top:0.55rem; color: var(--accent);">
+              &pi;*(s) = argmax<sub>a &isin; A</sub> &Sigma;<sub>s&prime;</sub> P(s&prime; | s, a) [ R(s, a, s&prime;) + &gamma; V*(s&prime;) ]
+            </div>
+            <span class="formula-sub">
+              Terminal rewards: Goal = +1.0, Trap = &minus;1.0. Living step cost = &minus;0.02.
+              Bumping into a wall or boundary keeps the agent in state s.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../data.js"></script>
+  <script src="../layout.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      if (!window.LDL) return;
+
+      /* ---------------- Gridworld Constants ---------------- */
+      const ROWS = 5;
+      const COLS = 7;
+      const STEP_REWARD = -0.02;
+      const GOAL_REWARD = 1.0;
+      const TRAP_REWARD = -1.0;
+      const CONVERGE_EPS = 1e-4;
+      const MAX_VI_SWEEPS = 250;
+
+      // Actions: 0=Up, 1=Right, 2=Down, 3=Left
+      const ACTIONS = [
+        { dr: -1, dc: 0, name: "Up" },
+        { dr: 0, dc: 1, name: "Right" },
+        { dr: 1, dc: 0, name: "Down" },
+        { dr: 0, dc: -1, name: "Left" }
+      ];
+
+      // Default world: unique 10-step shortcut at 0% slip, safe outer detour at 20% slip
+      const DEFAULT_START = { r: 4, c: 0 };
+      const DEFAULT_GOAL = { r: 0, c: 6 };
+      const DEFAULT_TRAP = { r: 1, c: 5 };
+      const DEFAULT_WALLS = [
+        [1, 1], [2, 1], [3, 1],
+        [0, 3], [1, 3], [3, 3], [4, 3],
+        [2, 5]
+      ];
+
+      /* ---------------- Mutable World & Playback State ---------------- */
+      let start = { r: DEFAULT_START.r, c: DEFAULT_START.c };
+      let goal = { r: DEFAULT_GOAL.r, c: DEFAULT_GOAL.c };
+      let trap = { r: DEFAULT_TRAP.r, c: DEFAULT_TRAP.c };
+      let walls = new Set();
+
+      let gamma = 0.90;
+      let slipNoise = 0.0;
+      let editMode = "start"; // "start" | "wall" | "goal" | "trap"
+
+      let showValues = true;
+      let showArrows = true;
+      let showPath = true;
+
+      let V = [];
+      let policy = [];
+      let sweeps = 0;
+      let lastDelta = 0;
+
+      // Optimal path tracing & agent animation state
+      let optimalPath = [];       // [{r, c}, ...]
+      let pathOutcome = "ready";  // "goal" | "trap" | "blocked" | "unconverged"
+      let hoverCell = null;       // {r, c} | null
+
+      let agentStepIdx = 0;       // current index in optimalPath
+      let agentPos = { r: start.r, c: start.c }; // continuous {r, c} for smooth interpolation
+      let isPlaying = false;
+      let animSpeed = 1;          // 0.5 | 1 | 2
+      let stepProgress = 0;
+      let lastFrameTs = 0;
+      let rafId = null;
+      let terminalPulse = 0;      // 0..1 celebratory/warning pulse on arrival
+      let terminalPulseType = ""; // "goal" | "trap" | ""
+
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------------- DOM References ---------------- */
+      const canvas = document.getElementById("grid-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const hoverHintEl = document.getElementById("hover-hint");
+      const statusTextEl = document.getElementById("status-text");
+      const statusBadgeEl = document.getElementById("status-badge");
+      const metricStartEl = document.getElementById("metric-start");
+      const metricAgentEl = document.getElementById("metric-agent");
+      const metricLengthEl = document.getElementById("metric-length");
+      const metricVsEl = document.getElementById("metric-vs");
+      const metricSweepsEl = document.getElementById("metric-sweeps");
+      const metricDeltaEl = document.getElementById("metric-delta");
+
+      const btnPlay = document.getElementById("btn-play");
+      const btnStepAgent = document.getElementById("btn-step-agent");
+      const btnReplay = document.getElementById("btn-replay");
+      const btnConverge = document.getElementById("btn-converge");
+      const btnStepVI = document.getElementById("btn-step-vi");
+      const btnResetV = document.getElementById("btn-reset-v");
+      const btnResetMap = document.getElementById("btn-reset-map");
+
+      const gammaSlider = document.getElementById("gamma-slider");
+      const gammaValueEl = document.getElementById("gamma-value");
+      const noiseNoteEl = document.getElementById("noise-note");
+
+      const optValues = document.getElementById("opt-values");
+      const optArrows = document.getElementById("opt-arrows");
+      const optPath = document.getElementById("opt-path");
+
+      const modeBtns = document.querySelectorAll(".mode-btn");
+      const speedBtns = document.querySelectorAll(".speed-btn");
+      const noiseBtns = document.querySelectorAll(".noise-btn");
+      const stepCards = document.querySelectorAll(".step-card");
+
+      /* ---------------- Grid Helper Functions ---------------- */
+      function cellKey(r, c) {
+        return r + "," + c;
+      }
+
+      function isSame(a, b) {
+        return a && b && a.r === b.r && a.c === b.c;
+      }
+
+      function isWall(r, c) {
+        return walls.has(cellKey(r, c));
+      }
+
+      function isGoal(r, c) {
+        return goal.r === r && goal.c === c;
+      }
+
+      function isTrap(r, c) {
+        return trap.r === r && trap.c === c;
+      }
+
+      function isTerminal(r, c) {
+        return isGoal(r, c) || isTrap(r, c);
+      }
+
+      function moveFrom(r, c, actionIdx) {
+        const a = ACTIONS[actionIdx];
+        const nr = r + a.dr;
+        const nc = c + a.dc;
+        if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS || isWall(nr, nc)) {
+          return { r: r, c: c };
+        }
+        return { r: nr, c: nc };
+      }
+
+      function getTransitions(r, c, actionIdx) {
+        if (slipNoise <= 0) {
+          return [{ prob: 1.0, next: moveFrom(r, c, actionIdx) }];
+        }
+        const leftAction = (actionIdx + 3) % 4;
+        const rightAction = (actionIdx + 1) % 4;
+        return [
+          { prob: 1.0 - slipNoise, next: moveFrom(r, c, actionIdx) },
+          { prob: slipNoise / 2, next: moveFrom(r, c, leftAction) },
+          { prob: slipNoise / 2, next: moveFrom(r, c, rightAction) }
+        ];
+      }
+
+      function qValue(r, c, actionIdx, valueTable) {
+        const transitions = getTransitions(r, c, actionIdx);
+        let total = 0;
+        for (let i = 0; i < transitions.length; i++) {
+          const t = transitions[i];
+          total += t.prob * (STEP_REWARD + gamma * valueTable[t.next.r][t.next.c]);
+        }
+        return total;
+      }
+
+      /* ---------------- Value Iteration Engine ---------------- */
+      function initValueTables() {
+        V = [];
+        policy = [];
+        for (let r = 0; r < ROWS; r++) {
+          const vRow = [];
+          const pRow = [];
+          for (let c = 0; c < COLS; c++) {
+            if (isGoal(r, c)) vRow.push(GOAL_REWARD);
+            else if (isTrap(r, c)) vRow.push(TRAP_REWARD);
+            else vRow.push(0);
+            pRow.push(-1);
+          }
+          V.push(vRow);
+          policy.push(pRow);
+        }
+        sweeps = 0;
+        lastDelta = 0;
+      }
+
+      function extractPolicy() {
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (isWall(r, c) || isTerminal(r, c)) {
+              policy[r][c] = -1;
+              continue;
+            }
+            let bestAction = -1;
+            let bestVal = -Infinity;
+            let minVal = Infinity;
+
+            for (let a = 0; a < 4; a++) {
+              const q = qValue(r, c, a, V);
+              if (q > bestVal + 1e-9) {
+                bestVal = q;
+                bestAction = a;
+              }
+              if (q < minVal) minVal = q;
+            }
+
+            // If all actions look identical (e.g., before any sweep reaches this cell), keep policy unset
+            if (Math.abs(bestVal - minVal) < 1e-9 && sweeps === 0) {
+              policy[r][c] = -1;
+            } else {
+              policy[r][c] = bestAction;
+            }
+          }
+        }
+      }
+
+      function stepValueIteration() {
+        const nextV = [];
+        let maxDelta = 0;
+
+        for (let r = 0; r < ROWS; r++) {
+          const row = [];
+          for (let c = 0; c < COLS; c++) {
+            if (isWall(r, c)) {
+              row.push(0);
+              continue;
+            }
+            if (isGoal(r, c)) {
+              row.push(GOAL_REWARD);
+              continue;
+            }
+            if (isTrap(r, c)) {
+              row.push(TRAP_REWARD);
+              continue;
+            }
+
+            let bestQ = -Infinity;
+            for (let a = 0; a < 4; a++) {
+              const q = qValue(r, c, a, V);
+              if (q > bestQ) bestQ = q;
+            }
+            row.push(bestQ);
+            const diff = Math.abs(bestQ - V[r][c]);
+            if (diff > maxDelta) maxDelta = diff;
+          }
+          nextV.push(row);
+        }
+
+        V = nextV;
+        sweeps += 1;
+        lastDelta = maxDelta;
+        extractPolicy();
+        recomputeOptimalPath();
+      }
+
+      function convergeValueIteration() {
+        for (let i = 0; i < MAX_VI_SWEEPS; i++) {
+          stepValueIteration();
+          if (lastDelta < CONVERGE_EPS) break;
+        }
+      }
+
+      /* ---------------- Greedy Optimal Path Tracer (Loop-Safe) ---------------- */
+      function recomputeOptimalPath() {
+        const path = [{ r: start.r, c: start.c }];
+        const visited = new Set([cellKey(start.r, start.c)]);
+        let curr = { r: start.r, c: start.c };
+        const maxSteps = ROWS * COLS;
+
+        if (isGoal(curr.r, curr.c)) {
+          optimalPath = path;
+          pathOutcome = "goal";
+          return;
+        }
+        if (isTrap(curr.r, curr.c)) {
+          optimalPath = path;
+          pathOutcome = "trap";
+          return;
+        }
+
+        for (let step = 0; step < maxSteps; step++) {
+          const act = policy[curr.r][curr.c];
+          if (act < 0) {
+            optimalPath = path;
+            pathOutcome = sweeps === 0 ? "unconverged" : "blocked";
+            return;
+          }
+
+          const next = moveFrom(curr.r, curr.c, act);
+          const key = cellKey(next.r, next.c);
+
+          if (isSame(next, curr) || visited.has(key)) {
+            optimalPath = path;
+            pathOutcome = sweeps < 5 ? "unconverged" : "blocked";
+            return;
+          }
+
+          path.push(next);
+          visited.add(key);
+          curr = next;
+
+          if (isGoal(curr.r, curr.c)) {
+            optimalPath = path;
+            pathOutcome = "goal";
+            return;
+          }
+          if (isTrap(curr.r, curr.c)) {
+            optimalPath = path;
+            pathOutcome = "trap";
+            return;
+          }
+        }
+
+        optimalPath = path;
+        pathOutcome = "blocked";
+      }
+
+      /* ---------------- Agent Animation Controller ---------------- */
+      function stopAnimation() {
+        isPlaying = false;
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        updatePlayButton();
+      }
+
+      function resetAgentToStart() {
+        stopAnimation();
+        agentStepIdx = 0;
+        stepProgress = 0;
+        agentPos = { r: start.r, c: start.c };
+        terminalPulse = 0;
+        terminalPulseType = "";
+        updateUI();
+        draw();
+      }
+
+      function startAnimation() {
+        if (optimalPath.length <= 1) {
+          if (pathOutcome === "unconverged") {
+            LDL.showToast("Run Converge VI (or Step VI) first to compute a path from S.");
+          } else if (pathOutcome === "blocked") {
+            LDL.showToast("Path from S is blocked — remove a wall or move S.");
+          }
+          return;
+        }
+
+        if (agentStepIdx >= optimalPath.length - 1) {
+          agentStepIdx = 0;
+          stepProgress = 0;
+          agentPos = { r: start.r, c: start.c };
+          terminalPulse = 0;
+          terminalPulseType = "";
+        }
+
+        isPlaying = true;
+        lastFrameTs = 0;
+        updatePlayButton();
+        updateUI();
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(animationLoop);
+        }
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function animationLoop(ts) {
+        if (!lastFrameTs) lastFrameTs = ts;
+        const dt = Math.min(0.08, (ts - lastFrameTs) / 1000);
+        lastFrameTs = ts;
+
+        if (isPlaying && optimalPath.length > 1) {
+          // Base speed: 3.1 cells/sec at 1x
+          const stepsPerSec = 3.1 * animSpeed;
+          stepProgress += dt * stepsPerSec;
+
+          while (stepProgress >= 1 && agentStepIdx < optimalPath.length - 1) {
+            stepProgress -= 1;
+            agentStepIdx += 1;
+          }
+
+          if (agentStepIdx >= optimalPath.length - 1) {
+            agentStepIdx = optimalPath.length - 1;
+            stepProgress = 0;
+            const endCell = optimalPath[agentStepIdx];
+            agentPos = { r: endCell.r, c: endCell.c };
+            isPlaying = false;
+            if (pathOutcome === "goal" || pathOutcome === "trap") {
+              terminalPulse = 0.01;
+              terminalPulseType = pathOutcome;
+            }
+            updatePlayButton();
+            updateUI();
+          } else {
+            const from = optimalPath[agentStepIdx];
+            const to = optimalPath[agentStepIdx + 1];
+            const eased = easeInOutCubic(stepProgress);
+            agentPos = {
+              r: from.r + (to.r - from.r) * eased,
+              c: from.c + (to.c - from.c) * eased
+            };
+            updateTelemetryNumbers();
+          }
+        }
+
+        // Advance celebratory / warning arrival pulse if active
+        if (terminalPulse > 0) {
+          terminalPulse += dt * 1.45;
+          if (terminalPulse >= 1) {
+            terminalPulse = 0;
+          }
+        }
+
+        draw();
+
+        if (isPlaying || terminalPulse > 0) {
+          rafId = window.requestAnimationFrame(animationLoop);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function stepAgentOnce() {
+        stopAnimation();
+        if (optimalPath.length <= 1) {
+          LDL.showToast("No valid path to step along — click Converge VI or clear a wall.");
+          return;
+        }
+        if (agentStepIdx >= optimalPath.length - 1) {
+          agentStepIdx = 0;
+        } else {
+          agentStepIdx += 1;
+        }
+        const cell = optimalPath[agentStepIdx];
+        agentPos = { r: cell.r, c: cell.c };
+        if (agentStepIdx === optimalPath.length - 1 && (pathOutcome === "goal" || pathOutcome === "trap")) {
+          terminalPulse = 0.01;
+          terminalPulseType = pathOutcome;
+          lastFrameTs = 0;
+          rafId = window.requestAnimationFrame(animationLoop);
+        }
+        updateUI();
+        draw();
+      }
+
+      function updatePlayButton() {
+        btnPlay.innerHTML = isPlaying ? "&#10074;&#10074; Pause Agent" : "&#9654; Play Agent";
+      }
+
+      /* ---------------- Canvas Theme Palette Reader ---------------- */
+      function getPalette() {
+        const s = getComputedStyle(document.documentElement);
+        const read = function (name, fallback) {
+          return (s.getPropertyValue(name) || "").trim() || fallback;
+        };
+        const isDark = LDL.getTheme() === "dark";
+        return {
+          isDark: isDark,
+          bg: read("--bg", isDark ? "#0b1120" : "#f8f9fc"),
+          surface: read("--surface", isDark ? "#111b2e" : "#ffffff"),
+          surfaceAlt: read("--surface-alt", isDark ? "#18253e" : "#eff3f9"),
+          border: read("--border", isDark ? "#243451" : "#dce3ee"),
+          borderStrong: read("--border-strong", isDark ? "#354b72" : "#c2cede"),
+          text: read("--text", isDark ? "#e8eef7" : "#0f172a"),
+          textMuted: read("--text-muted", isDark ? "#94a3b8" : "#475569"),
+          accent: read("--accent", isDark ? "#60a5fa" : "#1d4ed8"),
+          accentContrast: read("--accent-contrast", isDark ? "#0b1120" : "#ffffff"),
+          reward: read("--reward", isDark ? "#fbbf24" : "#b45309"),
+          rewardSoft: read("--reward-soft", isDark ? "rgba(251,191,36,0.18)" : "#fef3c7"),
+          start: read("--start", isDark ? "#2dd4bf" : "#0f766e"),
+          startSoft: read("--start-soft", isDark ? "rgba(45,212,191,0.18)" : "#ccfbf1"),
+          trap: read("--trap", isDark ? "#fb7185" : "#be123c"),
+          trapSoft: read("--trap-soft", isDark ? "rgba(251,113,133,0.18)" : "#ffe4e6"),
+          wallFill: isDark ? "#1e2d48" : "#cbd5e1",
+          wallStripe: isDark ? "rgba(255,255,255,0.06)" : "rgba(15,23,42,0.06)"
+        };
+      }
+
+      /* ---------------- Canvas Rendering ---------------- */
+      function roundedRect(c2d, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        c2d.beginPath();
+        c2d.moveTo(x + radius, y);
+        c2d.arcTo(x + w, y, x + w, y + h, radius);
+        c2d.arcTo(x + w, y + h, x, y + h, radius);
+        c2d.arcTo(x, y + h, x, y, radius);
+        c2d.arcTo(x, y, x + w, y, radius);
+        c2d.closePath();
+      }
+
+      function valueHeatColor(val, isDark) {
+        const clamped = Math.max(-1, Math.min(1, val));
+        if (Math.abs(clamped) < 0.005) return null;
+        if (clamped > 0) {
+          const alpha = isDark ? 0.06 + clamped * 0.22 : 0.05 + clamped * 0.18;
+          return isDark
+            ? "rgba(96, 165, 250, " + alpha.toFixed(3) + ")"
+            : "rgba(29, 78, 216, " + alpha.toFixed(3) + ")";
+        } else {
+          const alpha = isDark ? 0.06 + Math.abs(clamped) * 0.22 : 0.05 + Math.abs(clamped) * 0.18;
+          return isDark
+            ? "rgba(251, 113, 133, " + alpha.toFixed(3) + ")"
+            : "rgba(190, 18, 60, " + alpha.toFixed(3) + ")";
+        }
+      }
+
+      function drawArrow(c2d, cx, cy, actionIdx, size, color) {
+        const a = ACTIONS[actionIdx];
+        const angle = Math.atan2(a.dr, a.dc);
+        c2d.save();
+        c2d.translate(cx, cy);
+        c2d.rotate(angle);
+        c2d.strokeStyle = color;
+        c2d.fillStyle = color;
+        c2d.lineWidth = Math.max(1.8, size * 0.14);
+        c2d.lineCap = "round";
+        c2d.lineJoin = "round";
+
+        c2d.beginPath();
+        c2d.moveTo(-size * 0.55, 0);
+        c2d.lineTo(size * 0.45, 0);
+        c2d.stroke();
+
+        c2d.beginPath();
+        c2d.moveTo(size * 0.62, 0);
+        c2d.lineTo(size * 0.12, -size * 0.36);
+        c2d.lineTo(size * 0.12, size * 0.36);
+        c2d.closePath();
+        c2d.fill();
+        c2d.restore();
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const targetW = Math.round(rect.width * dpr);
+        const targetH = Math.round(rect.height * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      }
+
+      function draw() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const w = rect.width;
+        const h = rect.height;
+        const p = getPalette();
+
+        const pad = Math.max(8, Math.min(14, w * 0.02));
+        const gap = Math.max(4, Math.min(8, w * 0.011));
+        const cellW = (w - pad * 2 - gap * (COLS - 1)) / COLS;
+        const cellH = (h - pad * 2 - gap * (ROWS - 1)) / ROWS;
+        const cellRadius = Math.max(6, Math.min(11, cellW * 0.14));
+
+        function cellOrigin(r, c) {
+          return {
+            x: pad + c * (cellW + gap),
+            y: pad + r * (cellH + gap)
+          };
+        }
+
+        function cellCenter(r, c) {
+          const o = cellOrigin(r, c);
+          return { x: o.x + cellW / 2, y: o.y + cellH / 2 };
+        }
+
+        // Clear background
+        ctx.fillStyle = p.surfaceAlt;
+        ctx.fillRect(0, 0, w, h);
+
+        // Quick lookup for cells on optimal path
+        const pathSet = new Set();
+        if (showPath && optimalPath.length > 1) {
+          for (let i = 0; i < optimalPath.length; i++) {
+            pathSet.add(cellKey(optimalPath[i].r, optimalPath[i].c));
+          }
+        }
+
+        // 1. Draw Grid Cells
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const o = cellOrigin(r, c);
+            const wall = isWall(r, c);
+            const goalCell = isGoal(r, c);
+            const trapCell = isTrap(r, c);
+            const startCell = isSame(start, { r: r, c: c });
+            const onPath = pathSet.has(cellKey(r, c));
+
+            roundedRect(ctx, o.x, o.y, cellW, cellH, cellRadius);
+
+            if (wall) {
+              ctx.fillStyle = p.wallFill;
+              ctx.fill();
+              // Subtle diagonal hatch inside walls
+              ctx.save();
+              ctx.clip();
+              ctx.strokeStyle = p.wallStripe;
+              ctx.lineWidth = 4;
+              for (let d = -cellH; d < cellW + cellH; d += 12) {
+                ctx.beginPath();
+                ctx.moveTo(o.x + d, o.y);
+                ctx.lineTo(o.x + d - cellH, o.y + cellH);
+                ctx.stroke();
+              }
+              ctx.restore();
+
+              roundedRect(ctx, o.x, o.y, cellW, cellH, cellRadius);
+              ctx.strokeStyle = p.borderStrong;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              continue;
+            }
+
+            // Base cell surface
+            ctx.fillStyle = p.surface;
+            ctx.fill();
+
+            // Heat tint for non-terminal cells
+            if (goalCell) {
+              ctx.fillStyle = p.rewardSoft;
+              ctx.fill();
+            } else if (trapCell) {
+              ctx.fillStyle = p.trapSoft;
+              ctx.fill();
+            } else {
+              const heat = valueHeatColor(V[r][c], p.isDark);
+              if (heat) {
+                ctx.fillStyle = heat;
+                ctx.fill();
+              }
+            }
+
+            // Cell border
+            roundedRect(ctx, o.x, o.y, cellW, cellH, cellRadius);
+            if (goalCell) {
+              ctx.strokeStyle = p.reward;
+              ctx.lineWidth = 2;
+            } else if (trapCell) {
+              ctx.strokeStyle = p.trap;
+              ctx.lineWidth = 2;
+            } else if (startCell) {
+              ctx.strokeStyle = p.start;
+              ctx.lineWidth = 2.4;
+            } else if (onPath) {
+              ctx.strokeStyle = p.accent;
+              ctx.lineWidth = 1.4;
+            } else {
+              ctx.strokeStyle = p.border;
+              ctx.lineWidth = 1;
+            }
+            ctx.stroke();
+
+            // Subtle corner coordinate on hover or empty cells (keeps small screens clean)
+            if (hoverCell && hoverCell.r === r && hoverCell.c === c) {
+              roundedRect(ctx, o.x + 2, o.y + 2, cellW - 4, cellH - 4, Math.max(4, cellRadius - 2));
+              ctx.strokeStyle = p.accent;
+              ctx.lineWidth = 2;
+              ctx.setLineDash([4, 3]);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+
+            // Terminal labels (+1 / -1)
+            const cx = o.x + cellW / 2;
+            const cy = o.y + cellH / 2;
+            const minDim = Math.min(cellW, cellH);
+
+            if (goalCell) {
+              ctx.fillStyle = p.reward;
+              ctx.font = "700 " + Math.max(12, Math.round(minDim * 0.29)) + "px JetBrains Mono, monospace";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText("+1", cx, cy - minDim * 0.08);
+
+              ctx.font = "600 " + Math.max(9, Math.round(minDim * 0.14)) + "px Inter, sans-serif";
+              ctx.fillText("GOAL", cx, cy + minDim * 0.22);
+              continue;
+            }
+
+            if (trapCell) {
+              ctx.fillStyle = p.trap;
+              ctx.font = "700 " + Math.max(12, Math.round(minDim * 0.29)) + "px JetBrains Mono, monospace";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText("−1", cx, cy - minDim * 0.08);
+
+              ctx.font = "600 " + Math.max(9, Math.round(minDim * 0.14)) + "px Inter, sans-serif";
+              ctx.fillText("TRAP", cx, cy + minDim * 0.22);
+              continue;
+            }
+
+            // Start badge ("S") in top-left corner of start cell
+            if (startCell) {
+              const badgeSize = Math.max(17, Math.round(minDim * 0.3));
+              roundedRect(ctx, o.x + 5, o.y + 5, badgeSize, badgeSize, 5);
+              ctx.fillStyle = p.start;
+              ctx.fill();
+
+              ctx.fillStyle = p.isDark ? "#0b1120" : "#ffffff";
+              ctx.font = "700 " + Math.max(10, Math.round(badgeSize * 0.62)) + "px JetBrains Mono, monospace";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText("S", o.x + 5 + badgeSize / 2, o.y + 5 + badgeSize / 2 + 0.5);
+            }
+
+            // Policy Arrow
+            if (showArrows && policy[r][c] >= 0) {
+              const arrowY = showValues ? cy - minDim * 0.13 : cy;
+              const arrowColor = onPath ? p.accent : p.textMuted;
+              drawArrow(ctx, cx, arrowY, policy[r][c], Math.max(10, minDim * 0.22), arrowColor);
+            }
+
+            // Value V(s) number
+            if (showValues) {
+              ctx.fillStyle = p.text;
+              ctx.font = "600 " + Math.max(9, Math.round(minDim * 0.175)) + "px JetBrains Mono, monospace";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              const valY = showArrows && policy[r][c] >= 0 ? cy + minDim * 0.24 : cy + (startCell ? minDim * 0.12 : 0);
+              ctx.fillText(V[r][c].toFixed(2), cx, valY);
+            }
+          }
+        }
+
+        // 2. Draw Optimal Path Polyline + Waypoint Dots
+        if (showPath && optimalPath.length > 1) {
+          ctx.save();
+          ctx.beginPath();
+          for (let i = 0; i < optimalPath.length; i++) {
+            const pt = cellCenter(optimalPath[i].r, optimalPath[i].c);
+            if (i === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+
+          // Soft outer glow
+          ctx.strokeStyle = p.isDark ? "rgba(96, 165, 250, 0.28)" : "rgba(29, 78, 216, 0.18)";
+          ctx.lineWidth = Math.max(7, Math.min(cellW, cellH) * 0.14);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.stroke();
+
+          // Crisp trajectory line
+          ctx.strokeStyle = pathOutcome === "trap" ? p.trap : p.accent;
+          ctx.lineWidth = Math.max(2.6, Math.min(cellW, cellH) * 0.052);
+          ctx.setLineDash([7, 5]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Traversed trail highlight behind the moving agent
+          if (agentStepIdx > 0 || stepProgress > 0) {
+            ctx.beginPath();
+            const firstPt = cellCenter(optimalPath[0].r, optimalPath[0].c);
+            ctx.moveTo(firstPt.x, firstPt.y);
+            for (let i = 1; i <= agentStepIdx && i < optimalPath.length; i++) {
+              const pt = cellCenter(optimalPath[i].r, optimalPath[i].c);
+              ctx.lineTo(pt.x, pt.y);
+            }
+            const curX = pad + agentPos.c * (cellW + gap) + cellW / 2;
+            const curY = pad + agentPos.r * (cellH + gap) + cellH / 2;
+            ctx.lineTo(curX, curY);
+            ctx.strokeStyle = p.start;
+            ctx.lineWidth = Math.max(3.2, Math.min(cellW, cellH) * 0.065);
+            ctx.stroke();
+          }
+
+          // Small waypoint dots on intermediate path cells
+          for (let i = 1; i < optimalPath.length - 1; i++) {
+            const pt = cellCenter(optimalPath[i].r, optimalPath[i].c);
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, Math.max(2.5, Math.min(cellW, cellH) * 0.045), 0, Math.PI * 2);
+            ctx.fillStyle = i <= agentStepIdx ? p.start : p.accent;
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // 3. Draw Terminal Arrival Pulse
+        if (terminalPulse > 0) {
+          const endCell = terminalPulseType === "trap" ? trap : goal;
+          const endPt = cellCenter(endCell.r, endCell.c);
+          const maxR = Math.min(cellW, cellH) * 0.62;
+          const pulseR = maxR * (0.35 + terminalPulse * 0.65);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(endPt.x, endPt.y, pulseR, 0, Math.PI * 2);
+          ctx.strokeStyle = terminalPulseType === "trap" ? p.trap : p.reward;
+          ctx.globalAlpha = Math.max(0, 1 - terminalPulse);
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 4. Draw Animated Moving Agent Puck
+        const ax = pad + agentPos.c * (cellW + gap) + cellW / 2;
+        const ay = pad + agentPos.r * (cellH + gap) + cellH / 2;
+        const puckR = Math.max(10, Math.min(cellW, cellH) * 0.22);
+
+        ctx.save();
+        // Outer halo
+        ctx.beginPath();
+        ctx.arc(ax, ay, puckR * 1.48, 0, Math.PI * 2);
+        ctx.fillStyle = p.isDark ? "rgba(96, 165, 250, 0.26)" : "rgba(29, 78, 216, 0.2)";
+        ctx.fill();
+
+        // Main circular puck body
+        ctx.beginPath();
+        ctx.arc(ax, ay, puckR, 0, Math.PI * 2);
+        ctx.fillStyle = p.accent;
+        ctx.fill();
+        ctx.strokeStyle = p.surface;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Inner crisp pointer dot or directional chevron
+        const dirCell = optimalPath[Math.min(agentStepIdx, Math.max(0, optimalPath.length - 1))];
+        const nextAct = dirCell ? policy[dirCell.r][dirCell.c] : -1;
+        if (nextAct >= 0 && !isTerminal(dirCell.r, dirCell.c)) {
+          const a = ACTIONS[nextAct];
+          const angle = Math.atan2(a.dr, a.dc);
+          ctx.translate(ax, ay);
+          ctx.rotate(angle);
+          ctx.beginPath();
+          ctx.moveTo(puckR * 0.48, 0);
+          ctx.lineTo(-puckR * 0.26, -puckR * 0.38);
+          ctx.lineTo(-puckR * 0.1, 0);
+          ctx.lineTo(-puckR * 0.26, puckR * 0.38);
+          ctx.closePath();
+          ctx.fillStyle = p.accentContrast;
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(ax, ay, puckR * 0.32, 0, Math.PI * 2);
+          ctx.fillStyle = p.accentContrast;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      /* ---------------- UI & Telemetry Updates ---------------- */
+      function updateTelemetryNumbers() {
+        metricStartEl.textContent = "(" + start.r + ", " + start.c + ")";
+        metricAgentEl.textContent =
+          "(" + Math.round(agentPos.r) + ", " + Math.round(agentPos.c) + ")";
+        metricSweepsEl.textContent = String(sweeps);
+        metricDeltaEl.textContent = lastDelta.toFixed(4);
+        metricVsEl.textContent = V[start.r][start.c].toFixed(2);
+
+        if (pathOutcome === "goal" || pathOutcome === "trap") {
+          const steps = Math.max(0, optimalPath.length - 1);
+          metricLengthEl.textContent = steps + (steps === 1 ? " step" : " steps");
+        } else if (pathOutcome === "unconverged") {
+          metricLengthEl.textContent = "Run VI";
+        } else {
+          metricLengthEl.textContent = "Blocked";
+        }
+      }
+
+      function updateUI() {
+        updateTelemetryNumbers();
+
+        const atGoal = isGoal(Math.round(agentPos.r), Math.round(agentPos.c)) && !isPlaying;
+        const atTrap = isTrap(Math.round(agentPos.r), Math.round(agentPos.c)) && !isPlaying;
+
+        statusBadgeEl.className = "tag";
+
+        if (isPlaying) {
+          statusTextEl.textContent = "Agent moving along optimal policy π*...";
+          statusBadgeEl.textContent = "Playing";
+          statusBadgeEl.classList.add("tag-accent");
+        } else if (atGoal && agentStepIdx > 0) {
+          statusTextEl.textContent = "Goal (+1) reached in " + (optimalPath.length - 1) + " steps!";
+          statusBadgeEl.textContent = "Goal Reached";
+          statusBadgeEl.classList.add("tag-reward");
+        } else if (atTrap && agentStepIdx > 0) {
+          statusTextEl.textContent = "Agent entered Trap (−1). Adjust γ or map layout.";
+          statusBadgeEl.textContent = "Trap Hit";
+          statusBadgeEl.classList.add("tag-trap");
+        } else if (pathOutcome === "unconverged") {
+          statusTextEl.textContent = "V(s) not yet converged — click Step VI or Converge VI.";
+          statusBadgeEl.textContent = "Unconverged";
+        } else if (pathOutcome === "blocked") {
+          statusTextEl.textContent = "Path blocked from S — remove a wall or move Start (S).";
+          statusBadgeEl.textContent = "Path Blocked";
+          statusBadgeEl.classList.add("tag-trap");
+        } else if (pathOutcome === "trap") {
+          statusTextEl.textContent = "Ready at S (greedy path leads to Trap −1).";
+          statusBadgeEl.textContent = "Hazard Ahead";
+          statusBadgeEl.classList.add("tag-trap");
+        } else {
+          statusTextEl.textContent =
+            "Ready at S (" + start.r + ", " + start.c + ") — click Play Agent to animate.";
+          statusBadgeEl.textContent = "Optimal Path Ready";
+          statusBadgeEl.classList.add("tag-start");
+        }
+      }
+
+      function setHoverHintText(cell) {
+        const modeLabels = {
+          start: "Set Start (S)",
+          wall: "Toggle Wall",
+          goal: "Move Goal (+1)",
+          trap: "Move Trap (−1)"
+        };
+        if (!cell) {
+          hoverHintEl.textContent = "Click any cell to " + modeLabels[editMode];
+        } else {
+          hoverHintEl.textContent =
+            "Cell (" + cell.r + ", " + cell.c + ") · Click to " + modeLabels[editMode];
+        }
+      }
+
+      /* ---------------- Canvas Pointer Interaction ---------------- */
+      function cellFromPointerEvent(e) {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const pad = Math.max(8, Math.min(14, rect.width * 0.02));
+        const gap = Math.max(4, Math.min(8, rect.width * 0.011));
+        const cellW = (rect.width - pad * 2 - gap * (COLS - 1)) / COLS;
+        const cellH = (rect.height - pad * 2 - gap * (ROWS - 1)) / ROWS;
+
+        const c = Math.floor((x - pad) / (cellW + gap));
+        const r = Math.floor((y - pad) / (cellH + gap));
+        if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return null;
+
+        // Check pointer is inside cell bounds rather than the inter-cell gap
+        const cellX = pad + c * (cellW + gap);
+        const cellY = pad + r * (cellH + gap);
+        if (x < cellX || x > cellX + cellW || y < cellY || y > cellY + cellH) return null;
+
+        return { r: r, c: c };
+      }
+
+      function handleCellClick(cell) {
+        if (!cell) return;
+        const r = cell.r;
+        const c = cell.c;
+        const key = cellKey(r, c);
+
+        if (editMode === "start") {
+          if (isGoal(r, c) || isTrap(r, c)) {
+            LDL.showToast("Start (S) cannot be placed directly on Goal (+1) or Trap (−1).");
+            return;
+          }
+          if (walls.has(key)) {
+            walls.delete(key);
+            start = { r: r, c: c };
+            initValueTables();
+            convergeValueIteration();
+            resetAgentToStart();
+            LDL.showToast("Cleared wall and moved Start (S) to (" + r + ", " + c + ").");
+            return;
+          }
+          start = { r: r, c: c };
+          recomputeOptimalPath();
+          resetAgentToStart();
+          setActiveTutorialStep(3);
+          return;
+        }
+
+        if (editMode === "wall") {
+          if (isSame(start, cell) || isGoal(r, c) || isTrap(r, c)) {
+            LDL.showToast("Cannot place a wall on Start (S), Goal (+1), or Trap (−1).");
+            return;
+          }
+          if (walls.has(key)) walls.delete(key);
+          else walls.add(key);
+
+          initValueTables();
+          convergeValueIteration();
+          resetAgentToStart();
+          return;
+        }
+
+        if (editMode === "goal") {
+          if (isSame(start, cell) || isTrap(r, c)) {
+            LDL.showToast("Goal (+1) cannot overlap Start (S) or Trap (−1).");
+            return;
+          }
+          walls.delete(key);
+          goal = { r: r, c: c };
+          initValueTables();
+          convergeValueIteration();
+          resetAgentToStart();
+          return;
+        }
+
+        if (editMode === "trap") {
+          if (isSame(start, cell) || isGoal(r, c)) {
+            LDL.showToast("Trap (−1) cannot overlap Start (S) or Goal (+1).");
+            return;
+          }
+          walls.delete(key);
+          trap = { r: r, c: c };
+          initValueTables();
+          convergeValueIteration();
+          resetAgentToStart();
+        }
+      }
+
+      canvas.addEventListener("mousemove", function (e) {
+        const cell = cellFromPointerEvent(e);
+        const changed =
+          (cell && (!hoverCell || cell.r !== hoverCell.r || cell.c !== hoverCell.c)) ||
+          (!cell && hoverCell);
+        if (changed) {
+          hoverCell = cell;
+          setHoverHintText(cell);
+          draw();
+        }
+      });
+
+      canvas.addEventListener("mouseleave", function () {
+        if (hoverCell) {
+          hoverCell = null;
+          setHoverHintText(null);
+          draw();
+        }
+      });
+
+      canvas.addEventListener("click", function (e) {
+        handleCellClick(cellFromPointerEvent(e));
+      });
+
+      /* ---------------- Controls & Guided Tutorial Wiring ---------------- */
+      function setEditMode(mode) {
+        editMode = mode;
+        modeBtns.forEach(function (btn) {
+          const active = btn.getAttribute("data-mode") === mode;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        setHoverHintText(hoverCell);
+      }
+
+      function setActiveTutorialStep(stepNum) {
+        stepCards.forEach(function (card) {
+          card.classList.toggle("is-active", Number(card.getAttribute("data-step")) === stepNum);
+        });
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setEditMode(btn.getAttribute("data-mode"));
+          setActiveTutorialStep(1);
+        });
+      });
+
+      speedBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          animSpeed = Number(btn.getAttribute("data-speed")) || 1;
+          speedBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        });
+      });
+
+      noiseBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          slipNoise = Number(btn.getAttribute("data-noise")) || 0;
+          noiseBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          noiseNoteEl.innerHTML =
+            slipNoise > 0
+              ? "<strong>20% Slip Noise active:</strong> 80% intended direction, 10% left, 10% right. Notice how &pi;* routes around the &minus;1 trap when risk outweighs distance."
+              : "Actions move strictly in the chosen direction. Switch to <strong>20% Slip Noise</strong> (80% intended, 10% left, 10% right) to see risk-averse routing around &minus;1.";
+          initValueTables();
+          convergeValueIteration();
+          resetAgentToStart();
+          setActiveTutorialStep(4);
+        });
+      });
+
+      stepCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          const step = Number(card.getAttribute("data-step"));
+          setActiveTutorialStep(step);
+          if (step === 1) {
+            setEditMode("start");
+            LDL.showToast("Step 1 active: Click any cell on the grid to relocate Start (S).");
+          } else if (step === 2) {
+            initValueTables();
+            recomputeOptimalPath();
+            resetAgentToStart();
+            stepValueIteration();
+            updateUI();
+            draw();
+            LDL.showToast("Step 2: Reset V(s) and ran 1 sweep — keep clicking Step VI (+1 Sweep).");
+          } else if (step === 3) {
+            if (sweeps === 0) convergeValueIteration();
+            resetAgentToStart();
+            startAnimation();
+          } else if (step === 4) {
+            // Toggle slip noise to 20% to playnstrate risk-averse routing
+            if (slipNoise === 0) {
+              noiseBtns[1].click();
+              LDL.showToast("Step 4: Enabled 20% slip noise — watch how the optimal path shifts!");
+            } else {
+              gammaSlider.focus();
+            }
+          }
+        });
+      });
+
+      btnPlay.addEventListener("click", function () {
+        setActiveTutorialStep(3);
+        if (isPlaying) {
+          stopAnimation();
+          updateUI();
+        } else {
+          startAnimation();
+        }
+      });
+
+      btnStepAgent.addEventListener("click", function () {
+        setActiveTutorialStep(3);
+        stepAgentOnce();
+      });
+
+      btnReplay.addEventListener("click", function () {
+        setActiveTutorialStep(3);
+        resetAgentToStart();
+        startAnimation();
+      });
+
+      btnStepVI.addEventListener("click", function () {
+        setActiveTutorialStep(2);
+        stopAnimation();
+        stepValueIteration();
+        updateUI();
+        draw();
+      });
+
+      btnConverge.addEventListener("click", function () {
+        setActiveTutorialStep(2);
+        stopAnimation();
+        convergeValueIteration();
+        resetAgentToStart();
+      });
+
+      btnResetV.addEventListener("click", function () {
+        setActiveTutorialStep(2);
+        initValueTables();
+        recomputeOptimalPath();
+        resetAgentToStart();
+      });
+
+      btnResetMap.addEventListener("click", function () {
+        resetWorldToDefault(false);
+        LDL.showToast("Gridworld reset to default layout.");
+      });
+
+      gammaSlider.addEventListener("input", function () {
+        gamma = Number(gammaSlider.value);
+        gammaValueEl.textContent = gamma.toFixed(2);
+        setActiveTutorialStep(4);
+        initValueTables();
+        convergeValueIteration();
+        resetAgentToStart();
+      });
+
+      optValues.addEventListener("change", function () {
+        showValues = optValues.checked;
+        draw();
+      });
+
+      optArrows.addEventListener("change", function () {
+        showArrows = optArrows.checked;
+        draw();
+      });
+
+      optPath.addEventListener("change", function () {
+        showPath = optPath.checked;
+        draw();
+      });
+
+      /* ---------------- Theme & Resize Sync ---------------- */
+      window.addEventListener("ldl:themechange", function () {
+        draw();
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+
+      /* ---------------- Bootstrap ---------------- */
+      function resetWorldToDefault(autoPlayOnce) {
+        start = { r: DEFAULT_START.r, c: DEFAULT_START.c };
+        goal = { r: DEFAULT_GOAL.r, c: DEFAULT_GOAL.c };
+        trap = { r: DEFAULT_TRAP.r, c: DEFAULT_TRAP.c };
+        walls = new Set(
+          DEFAULT_WALLS.map(function (pair) {
+            return cellKey(pair[0], pair[1]);
+          })
+        );
+        gamma = 0.90;
+        gammaSlider.value = "0.90";
+        gammaValueEl.textContent = "0.90";
+        slipNoise = 0.0;
+        noiseBtns[0].classList.add("is-active");
+        noiseBtns[0].setAttribute("aria-pressed", "true");
+        noiseBtns[1].classList.remove("is-active");
+        noiseBtns[1].setAttribute("aria-pressed", "false");
+
+        initValueTables();
+        convergeValueIteration();
+        resetAgentToStart();
+
+        if (autoPlayOnce && !prefersReducedMotion) {
+          window.setTimeout(function () {
+            if (!isPlaying && agentStepIdx === 0 && pathOutcome === "goal") {
+              startAnimation();
+            }
+          }, 500);
+        }
+      }
+
+      resetWorldToDefault(true);
+      resizeCanvas();
+    })();
+  </script>
+</body>
+</html>

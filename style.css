@@ -1,6 +1,7 @@
 /* ==========================================================================
    Learning and Decisions Lab (LDL) — IISER Bhopal
    Shared Stylesheet: Paper & Cobalt (Bright) <-> Midnight Policy (Dark)
+   Footer: Midnight Slate (#111b2e) unified across both themes
    100% static CSS — no preprocessor or build step required.
    ========================================================================== */
 
@@ -29,6 +30,14 @@
   --start-soft: #ccfbf1;
   --trap: #be123c;           /* Rose for RL trap state -1 */
   --trap-soft: #ffe4e6;
+
+  /* Footer tokens — Option 1: Midnight Slate (inherited by Dark Mode too) */
+  --footer-bg: #111b2e;
+  --footer-border: #243451;
+  --footer-heading: #e8eef7;
+  --footer-text: #cbd5e1;
+  --footer-muted: #94a3b8;
+  --footer-link-hover: #60a5fa;
 
   --hero-wash: radial-gradient(
     ellipse 78% 60% at 50% 0%,
@@ -81,6 +90,8 @@
   --start-soft: rgba(45, 212, 191, 0.16);
   --trap: #fb7185;
   --trap-soft: rgba(251, 113, 133, 0.16);
+
+  /* Footer stays unified Midnight Slate via :root tokens above */
 
   --hero-wash: radial-gradient(
     ellipse 78% 60% at 50% 0%,
@@ -196,7 +207,7 @@ h1,
 }
 
 h1 {
-  font-size: clamp(2.15rem, 7vw, 5.25rem);
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
 }
 
 h2 {
@@ -784,14 +795,26 @@ tbody tr:last-child td {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* ---------- 13. Footer ---------- */
+/* ---------- 13. Footer (Unified Midnight Slate) ---------- */
 .site-footer {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
+  border-top: 1px solid var(--footer-border);
+  background: var(--footer-bg);
   padding-block: 2.5rem 2rem;
   font-size: 0.9rem;
-  color: var(--text-muted);
-  transition: background-color 220ms ease, border-color 220ms ease;
+  color: var(--footer-text);
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+.site-footer p {
+  color: var(--footer-text);
+}
+
+.site-footer .muted {
+  color: var(--footer-muted);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--footer-link-hover);
 }
 
 .footer-grid {
@@ -805,7 +828,7 @@ tbody tr:last-child td {
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--text);
+  color: var(--footer-heading);
   margin: 0 0 0.75rem;
 }
 
@@ -818,23 +841,24 @@ tbody tr:last-child td {
 }
 
 .footer-links a {
-  color: var(--text-muted);
+  color: var(--footer-muted);
 }
 
 .footer-links a:hover {
-  color: var(--accent);
+  color: var(--footer-link-hover);
 }
 
 .footer-bottom {
   margin-top: 2rem;
   padding-top: 1.15rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--footer-border);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   font-size: 0.82rem;
+  color: var(--footer-muted);
 }
 
 @media (max-width: 760px) {

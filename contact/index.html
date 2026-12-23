@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Learning and Decisions Lab | IISER Bhopal</title>
+  <meta
+    name="description"
+    content="Contact the Learning and Decisions Lab at IISER Bhopal, locate the campus on Google Maps, or apply to join as a PhD, MTech, BS-MS student, or summer intern."
+  >
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fc">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
+
+  <meta property="og:title" content="Contact — Learning and Decisions Lab">
+  <meta
+    property="og:description"
+    content="Lab address, PI email, IISER Bhopal campus map, and prospective student application form."
+  >
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <!-- Optional editorial typography with graceful system fallbacks if offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Zero-flash dual-theme bootstrap (runs before CSS paints) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ldl-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <!-- Contact page scoped styles (Two-Column Split + Theme-Aware Google Map Visual Card) -->
+  <style>
+    .contact-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .contact-stack {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 0 0 0.55rem;
+    }
+
+    .address-block {
+      font-style: normal;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .address-block strong {
+      display: block;
+      font-size: 1.04rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .email-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      margin-bottom: 1rem;
+    }
+
+    .email-link {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .email-link:hover {
+      color: var(--accent);
+    }
+
+    .quick-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Join the Lab Card */
+    .join-card {
+      background-image: radial-gradient(
+        ellipse 65% 95% at 100% 0%,
+        var(--accent-soft) 0%,
+        transparent 70%
+      );
+    }
+
+    .join-list {
+      margin: 0.85rem 0 1.25rem;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .join-list li::marker {
+      color: var(--accent);
+    }
+
+    .join-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* Clickable Google Map Visual Card */
+    .map-card-link {
+      position: relative;
+      display: block;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .map-card-link:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-lg);
+      color: var(--text);
+    }
+
+    .map-visual-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 360px;
+      overflow: hidden;
+    }
+
+    .map-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Google Maps Daylight Palette (Paper & Cobalt) */
+    :root {
+      --map-land: #eef2f6;
+      --map-park: #d9ecd9;
+      --map-park-stroke: #bedbbd;
+      --map-water: #bfdcfa;
+      --map-building: #dde4ee;
+      --map-building-stroke: #c6d1e0;
+      --map-road: #ffffff;
+      --map-road-stroke: #cfd8e3;
+      --map-highway: #fde68a;
+      --map-highway-stroke: #f59e0b;
+      --map-label: #334155;
+      --map-sublabel: #64748b;
+      --map-pin: #dc2626;
+      --map-pin-ring: rgba(220, 38, 38, 0.24);
+      --map-overlay-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    /* Google Maps Dark Mode Palette (Midnight Policy) */
+    [data-theme="dark"] {
+      --map-land: #131f33;
+      --map-park: #17302d;
+      --map-park-stroke: #214540;
+      --map-water: #0f2c4d;
+      --map-building: #1b2c47;
+      --map-building-stroke: #293e60;
+      --map-road: #243757;
+      --map-road-stroke: #324a70;
+      --map-highway: #855c18;
+      --map-highway-stroke: #d99b26;
+      --map-label: #e2e8f0;
+      --map-sublabel: #94a3b8;
+      --map-pin: #f87171;
+      --map-pin-ring: rgba(248, 113, 113, 0.28);
+      --map-overlay-bg: rgba(17, 27, 46, 0.92);
+    }
+
+    /* Floating Google-Maps-Style Top-Left Place Card */
+    .map-place-card {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 280px;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--map-overlay-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .map-place-title {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .map-place-sub {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .map-dir-badge {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background-color var(--ease), color var(--ease);
+    }
+
+    .map-card-link:hover .map-dir-badge {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    /* Decorative Zoom Indicator (bottom-right) */
+    .map-zoom-ui {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--map-overlay-bg);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .map-zoom-ui span {
+      width: 28px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-zoom-ui span + span {
+      border-top: 1px solid var(--border);
+    }
+
+    /* Bottom Map Footer Strip */
+    .map-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .map-coords {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .map-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-full);
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: background-color var(--ease);
+    }
+
+    .map-card-link:hover .map-cta-pill {
+      background: var(--accent-hover);
+    }
+
+    /* Pulsing Location Pin Animation */
+    @keyframes pinPulse {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.85;
+      }
+      70% {
+        transform: scale(1.75);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.75);
+        opacity: 0;
+      }
+    }
+
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinPulse 2.4s ease-out infinite;
+    }
+
+    @media (max-width: 880px) {
+      .contact-split {
+        grid-template-columns: 1fr;
+      }
+
+      .map-visual-wrap {
+        min-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body data-root="../" data-page="contact">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-header" aria-labelledby="page-title">
+      <div class="container">
+        <span class="eyebrow">06 &middot; Contact &amp; Join</span>
+        <h1 id="page-title">Get in Touch</h1>
+        <p class="lead">
+          Reach out for research collaborations, campus visits, or prospective student openings at
+          the Learning and Decisions Lab, IISER Bhopal.
+        </p>
+      </div>
+    </section>
+
+    <!-- Two-Column Split: Left Info + Join Form | Right Clickable Google Map Card -->
+    <section class="section" aria-label="Lab contact details and campus map">
+      <div class="container">
+        <div class="contact-split">
+          <!-- Left Column -->
+          <div class="contact-stack">
+            <!-- Lab Location -->
+            <div class="card">
+              <p class="card-kicker">Lab Location</p>
+              <address class="address-block" id="lab-address"></address>
+            </div>
+
+            <!-- Direct Contact -->
+            <div class="card">
+              <p class="card-kicker">Direct Contact</p>
+              <p style="font-size:0.9rem; margin-bottom:0.75rem;">
+                For general inquiries, talks, or academic collaborations, contact the Principal
+                Investigator directly:
+              </p>
+              <div class="email-bar">
+                <a class="email-link" id="pi-email-link" href="mailto:pi@iiserb.ac.in">pi@iiserb.ac.in</a>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">
+                  Copy Email
+                </button>
+              </div>
+              <div class="quick-links-row" id="contact-links"></div>
+            </div>
+
+            <!-- Join the Lab -->
+            <div class="card join-card">
+              <p class="card-kicker">Prospective Students</p>
+              <h2 style="font-size:1.35rem; margin-bottom:0.45rem;">Join the Lab</h2>
+              <p style="font-size:0.93rem;">
+                We welcome students with strong interest in probability, optimization, machine
+                learning, or control theory across:
+              </p>
+              <ul class="join-list">
+                <li>PhD admissions through the regular IISER Bhopal selection cycle</li>
+                <li>BS-MS thesis projects and MTech dissertations (IISER Bhopal students)</li>
+                <li>Summer and semester research internships (external applicants)</li>
+              </ul>
+              <div class="join-actions">
+                <a
+                  class="btn btn-primary"
+                  id="join-form-btn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Apply via Google Form &#8599;
+                </a>
+                <a class="btn btn-secondary" href="../people/pi/">PI Profile &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Clickable Google Map Visual Card -->
+          <div>
+            <a
+              class="map-card-link"
+              id="google-map-card"
+              href="https://www.google.com/maps/search/?api=1&query=IISER+Bhopal+Bhauri+Madhya+Pradesh+462066"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Learning and Decisions Lab at IISER Bhopal in Google Maps (opens in a new tab)"
+            >
+              <div class="map-visual-wrap">
+                <!-- Hand-crafted IISER Bhopal (Bhauri / NH-46) Google-Maps-style visual -->
+                <svg class="map-svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <!-- Base terrain -->
+                  <rect width="600" height="450" style="fill: var(--map-land);"/>
+
+                  <!-- Green campus & surrounding Bhauri parklands -->
+                  <path d="M52 78 Q175 44 378 62 L512 108 L494 316 Q332 346 122 318 L48 228 Z" style="fill: var(--map-park); stroke: var(--map-park-stroke); stroke-width: 2;"/>
+                  <ellipse cx="486" cy="378" rx="92" ry="44" style="fill: var(--map-park); opacity: 0.75;"/>
+
+                  <!-- Water body / nearby pond -->
+                  <path d="M474 44 Q556 32 582 96 Q568 158 504 148 Q456 122 474 44 Z" style="fill: var(--map-water);"/>
+
+                  <!-- Campus internal roads -->
+                  <g fill="none" style="stroke: var(--map-road-stroke); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round;">
+                    <path d="M98 358 L194 252 L318 220 L432 238"/>
+                    <path d="M194 252 L226 138 L374 128 L422 232"/>
+                    <path d="M318 220 L334 328"/>
+                  </g>
+                  <g fill="none" style="stroke: var(--map-road); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round;">
+                    <path d="M98 358 L194 252 L318 220 L432 238"/>
+                    <path d="M194 252 L226 138 L374 128 L422 232"/>
+                    <path d="M318 220 L334 328"/>
+                  </g>
+
+                  <!-- Campus Roundabout -->
+                  <circle cx="194" cy="252" r="14" style="fill: var(--map-road); stroke: var(--map-road-stroke); stroke-width: 3;"/>
+                  <circle cx="194" cy="252" r="5" style="fill: var(--map-park);"/>
+
+                  <!-- Bhopal Bypass Road (NH-46) Highway -->
+                  <path d="M-20 404 Q170 364 364 344 T624 278" fill="none" style="stroke: var(--map-highway-stroke); stroke-width: 20;"/>
+                  <path d="M-20 404 Q170 364 364 344 T624 278" fill="none" style="stroke: var(--map-highway); stroke-width: 15;"/>
+
+                  <!-- Campus Building Footprints -->
+                  <g style="fill: var(--map-building); stroke: var(--map-building-stroke); stroke-width: 1.5;">
+                    <!-- Academic Building Complex (target area) -->
+                    <rect x="248" y="156" width="66" height="44" rx="5"/>
+                    <rect x="322" y="154" width="54" height="46" rx="5"/>
+                    <rect x="276" y="206" width="48" height="26" rx="4"/>
+                    <!-- Library / Lecture Hall -->
+                    <rect x="136" y="168" width="56" height="38" rx="5"/>
+                    <rect x="148" y="114" width="48" height="32" rx="5"/>
+                    <!-- Hostels -->
+                    <rect x="392" y="102" width="44" height="24" rx="4"/>
+                    <rect x="444" y="128" width="42" height="26" rx="4"/>
+                    <rect x="408" y="168" width="48" height="24" rx="4"/>
+                    <rect x="386" y="256" width="52" height="28" rx="4"/>
+                  </g>
+
+                  <!-- Map Landmark Labels -->
+                  <g style="font-family: var(--font-sans); font-weight: 600;">
+                    <text x="164" y="220" text-anchor="middle" style="fill: var(--map-sublabel); font-size: 11px;">Library &amp; LHC</text>
+                    <text x="434" y="94" text-anchor="middle" style="fill: var(--map-sublabel); font-size: 11px;">Hostels</text>
+                    <text x="116" y="346" text-anchor="middle" style="fill: var(--map-sublabel); font-size: 10.5px;">Main Gate</text>
+                    <text x="484" y="330" text-anchor="middle" style="fill: var(--map-label); font-size: 11.5px;">Bhopal Bypass Rd (NH-46)</text>
+                    <text x="84" y="424" text-anchor="start" style="fill: var(--map-sublabel); font-size: 11px;">Bhauri, Bhopal</text>
+                  </g>
+
+                  <!-- Pulsing Location Pin centered on Academic Building -->
+                  <g transform="translate(306, 178)">
+                    <circle class="pin-pulse" cx="0" cy="0" r="22" style="fill: var(--map-pin-ring);"/>
+                    <circle cx="0" cy="0" r="9" style="fill: var(--map-pin-ring);"/>
+                    <!-- Classic Teardrop Map Marker -->
+                    <path
+                      d="M0 -36 C-12 -36 -21 -27 -21 -15 C-21 -3 0 10 0 10 C0 10 21 -3 21 -15 C21 -27 12 -36 0 -36 Z"
+                      transform="translate(0, -10)"
+                      style="fill: var(--map-pin); stroke: var(--surface); stroke-width: 2.5;"
+                    />
+                    <circle cx="0" cy="-25" r="7" style="fill: var(--surface);"/>
+
+                    <!-- Crisp Label Pill beside Pin -->
+                    <g transform="translate(26, -34)">
+                      <rect x="0" y="0" width="186" height="42" rx="9" style="fill: var(--map-overlay-bg); stroke: var(--border); stroke-width: 1.5;"/>
+                      <text x="11" y="17" style="fill: var(--text); font-family: var(--font-sans); font-size: 11.5px; font-weight: 700;">Learning &amp; Decisions Lab</text>
+                      <text x="11" y="32" style="fill: var(--accent); font-family: var(--font-mono); font-size: 10px; font-weight: 600;">Academic Block · IISERB</text>
+                    </g>
+                  </g>
+                </svg>
+
+                <!-- Floating Top-Left Place Summary -->
+                <div class="map-place-card">
+                  <div>
+                    <span class="map-place-title">IISER Bhopal Campus</span>
+                    <span class="map-place-sub">Bhauri, Madhya Pradesh 462066</span>
+                  </div>
+                  <span class="map-dir-badge" aria-hidden="true">&#8599;</span>
+                </div>
+
+                <!-- Decorative Zoom Indicator -->
+                <div class="map-zoom-ui" aria-hidden="true">
+                  <span>+</span>
+                  <span>&minus;</span>
+                </div>
+              </div>
+
+              <!-- Bottom Action Bar -->
+              <div class="map-footer">
+                <span class="map-coords">23.2856&deg; N, 77.2725&deg; E &middot; Click map for directions</span>
+                <span class="map-cta-pill">Open in Google Maps &#8599;</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../data.js"></script>
+  <script src="../layout.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      if (typeof LAB_DATA === "undefined" || !window.LDL) return;
+
+      const esc = LDL.escapeHtml;
+      const meta = LAB_DATA.meta || {};
+
+      // 1. Hydrate Lab Address
+      const addrEl = document.getElementById("lab-address");
+      const lines = Array.isArray(meta.locationLines) ? meta.locationLines : [];
+      addrEl.innerHTML =
+        "<strong>" +
+        esc(meta.labName || "Learning and Decisions Lab") +
+        "</strong>" +
+        esc(meta.institute || "Indian Institute of Science Education and Research, Bhopal") +
+        (lines.length ? "<br>" + lines.map(esc).join("<br>") : "");
+
+      // 2. Hydrate Copyable PI Email
+      const email = meta.email || "pi@iiserb.ac.in";
+      const emailLink = document.getElementById("pi-email-link");
+      emailLink.textContent = email;
+      emailLink.href = "mailto:" + email;
+
+      document.getElementById("copy-email-btn").addEventListener("click", function () {
+        LDL.copyText(email, "Email copied: " + email);
+      });
+
+      // 3. Hydrate External Organization / Institute Links
+      const linksEl = document.getElementById("contact-links");
+      const linkHtml = [];
+
+      if (!LDL.isPlaceholderUrl(meta.githubUrl)) {
+        linkHtml.push(
+          '<a class="btn btn-secondary btn-sm" href="' +
+            esc(meta.githubUrl) +
+            '" target="_blank" rel="noopener noreferrer">GitHub Organization &#8599;</a>'
+        );
+      } else {
+        linkHtml.push(
+          '<button type="button" class="btn btn-secondary btn-sm" id="github-placeholder">GitHub Organization</button>'
+        );
+      }
+
+      if (!LDL.isPlaceholderUrl(meta.instituteUrl)) {
+        linkHtml.push(
+          '<a class="btn btn-secondary btn-sm" href="' +
+            esc(meta.instituteUrl) +
+            '" target="_blank" rel="noopener noreferrer">IISER Bhopal Website &#8599;</a>'
+        );
+      }
+
+      linksEl.innerHTML = linkHtml.join("");
+
+      const ghPlaceholder = document.getElementById("github-placeholder");
+      if (ghPlaceholder) {
+        ghPlaceholder.addEventListener("click", function () {
+          LDL.showToast("Add your lab GitHub URL in data.js → LAB_DATA.meta.githubUrl.");
+        });
+      }
+
+      // 4. Hydrate Join the Lab Google Form Button
+      const joinBtn = document.getElementById("join-form-btn");
+      if (!LDL.isPlaceholderUrl(meta.joinFormUrl)) {
+        joinBtn.href = meta.joinFormUrl;
+      } else {
+        joinBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          LDL.showToast("Replace LAB_DATA.meta.joinFormUrl in data.js with your Google Form link.");
+        });
+      }
+
+      // 5. Hydrate Clickable Google Map Visual Card URL
+      const mapCard = document.getElementById("google-map-card");
+      if (!LDL.isPlaceholderUrl(meta.mapsUrl)) {
+        mapCard.href = meta.mapsUrl;
+      }
+    })();
+  </script>
+</body>
+</html>

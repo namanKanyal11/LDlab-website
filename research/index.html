@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research &amp; Projects — Learning and Decisions Lab | IISER Bhopal</title>
+  <meta
+    name="description"
+    content="Research themes, active projects, open-source codebases, and compute resources at the Learning and Decisions Lab, IISER Bhopal."
+  >
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fc">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
+
+  <meta property="og:title" content="Research & Projects — Learning and Decisions Lab">
+  <meta
+    property="og:description"
+    content="Offline and safe RL, multi-agent coordination, bandits, and sequential control at IISER Bhopal."
+  >
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <!-- Optional editorial typography with graceful system fallbacks if offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Zero-flash dual-theme bootstrap (runs before CSS paints) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ldl-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <!-- Research page scoped styles (reuses shared tokens from ../style.css) -->
+  <style>
+    /* Quick jump strip under page header */
+    .jump-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.36rem 0.78rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color var(--ease), color var(--ease), background-color var(--ease);
+    }
+
+    .jump-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .jump-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Alternating Research Pillars */
+    .pillars-section {
+      padding-block: 1.25rem 2.25rem;
+    }
+
+    .editorial-row {
+      scroll-margin-top: calc(var(--nav-height) + 20px);
+      border-radius: var(--radius-md);
+      transition: background-color 350ms ease;
+    }
+
+    .editorial-row:target {
+      background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 100%);
+      padding-inline: 1rem;
+      margin-inline: -1rem;
+    }
+
+    .pillar-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .pillar-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      padding-inline: 0.5rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .pillar-index {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .editorial-text h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .editorial-summary {
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
+    }
+
+    .questions-label {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      margin: 1.15rem 0 0.5rem;
+    }
+
+    .questions-list {
+      margin: 0 0 1.1rem;
+      padding-left: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .questions-list li::marker {
+      color: var(--accent);
+    }
+
+    .related-project {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.95rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: border-color var(--ease), color var(--ease);
+    }
+
+    a.related-project:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .related-project strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Visual Diagram Frame */
+    .diagram-frame {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color var(--ease), background-color 220ms ease;
+    }
+
+    .diagram-frame:hover {
+      border-color: var(--border-strong);
+    }
+
+    .diagram-frame svg,
+    .diagram-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+    }
+
+    .diagram-frame img {
+      aspect-ratio: 460 / 280;
+      object-fit: cover;
+    }
+
+    .diagram-caption {
+      margin-top: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Active Projects Grid */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      height: 100%;
+    }
+
+    .project-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .project-area-link {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .project-area-link:hover {
+      text-decoration: underline;
+    }
+
+    .project-card h3 {
+      margin-bottom: 0;
+      font-size: 1.12rem;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      flex: 1 1 auto;
+    }
+
+    .project-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-funding {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    /* Compute & Resources Callout */
+    .resources-card {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem 2.2rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      background-image: radial-gradient(
+        ellipse 62% 100% at 100% 50%,
+        var(--accent-soft) 0%,
+        transparent 70%
+      );
+    }
+
+    .resources-card h2 {
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      margin-bottom: 0.55rem;
+    }
+
+    .resources-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .resources-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .check-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-top: 0.1rem;
+      border-radius: var(--radius-full);
+      background: var(--start-soft);
+      color: var(--start);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 820px) {
+      .resources-card {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body data-root="../" data-page="research">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-header" aria-labelledby="page-title">
+      <div class="container">
+        <span class="eyebrow">01 &middot; Research &amp; Projects &mdash; &pi;(a|s)</span>
+        <h1 id="page-title">Research Themes</h1>
+        <p class="lead">
+          We study the foundations and algorithms behind sequential decision-making—balancing
+          mathematical rigor, safety guarantees, and practical adaptability in uncertain environments.
+        </p>
+        <nav class="jump-strip" id="jump-strip" aria-label="Jump to research section"></nav>
+      </div>
+    </section>
+
+    <!-- Alternating Editorial Rows (100% driven by LAB_DATA.researchAreas) -->
+    <section class="pillars-section" aria-label="Core research pillars">
+      <div class="container" id="research-pillars"></div>
+    </section>
+
+    <!-- Active Projects & Open-Source Codebases (driven by LAB_DATA.projects) -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Active Efforts &mdash; E[&Sigma;&gamma;&#7511;r&#7511;]</span>
+            <h2 id="projects-heading">Projects &amp; Codebases</h2>
+          </div>
+          <a class="section-link" href="../publications/">Related publications &rarr;</a>
+        </div>
+        <div class="grid-2" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Compute & Lab Resources Callout (driven by LAB_DATA.resources) -->
+    <section class="section" id="resources" aria-labelledby="resources-heading">
+      <div class="container" id="resources-container"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../data.js"></script>
+  <script src="../layout.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      if (typeof LAB_DATA === "undefined" || !window.LDL) return;
+
+      const esc = LDL.escapeHtml;
+      const resolve = LDL.resolve;
+
+      const areas = Array.isArray(LAB_DATA.researchAreas) ? LAB_DATA.researchAreas : [];
+      const projects = Array.isArray(LAB_DATA.projects) ? LAB_DATA.projects : [];
+      const resources = LAB_DATA.resources || null;
+
+      // Map areaId -> area object for cross-linking project cards back to research rows
+      const areaMap = {};
+      areas.forEach(function (a) {
+        if (a && a.id) areaMap[a.id] = a;
+      });
+
+      /* ---------- Built-In Theme-Aware Inline SVG Diagrams ----------
+         All colors read CSS custom properties so toggling Paper & Cobalt
+         <-> Midnight Policy updates every diagram instantly.
+      ---------------------------------------------------------------- */
+      const BUILTIN_DIAGRAMS = {
+        "offline-safe": {
+          caption: "Schematic: Safe policy trajectory avoiding constrained regions using logged data",
+          svg:
+            '<svg viewBox="0 0 460 280" role="img" aria-label="Offline and safe reinforcement learning schematic showing a safe policy avoiding an unsafe constraint boundary">' +
+            '  <rect width="460" height="280" rx="10" style="fill: var(--surface-alt);"/>' +
+            // Subtle background grid
+            '  <g style="stroke: var(--border); stroke-width: 1;" opacity="0.65">' +
+            '    <path d="M40 70h380M40 120h380M40 170h380M40 220h380"/>' +
+            '    <path d="M90 36v200M165 36v200M240 36v200M315 36v200M390 36v200"/>' +
+            "  </g>" +
+            // Unsafe region
+            '  <path d="M40 36h195c-18 52-66 96-195 96z" style="fill: var(--trap-soft);"/>' +
+            '  <path d="M40 132c129 0 177-44 195-96" fill="none" style="stroke: var(--trap); stroke-width: 2; stroke-dasharray: 6 5;"/>' +
+            '  <text x="58" y="80" style="fill: var(--trap); font-family: var(--font-mono); font-size: 11px; font-weight: 600;">UNSAFE SET</text>' +
+            '  <text x="58" y="96" style="fill: var(--trap); font-family: var(--font-mono); font-size: 10px;" opacity="0.8">g(s, a) &gt; c</text>' +
+            // Logged offline dataset points
+            '  <g style="fill: var(--text-muted);" opacity="0.45">' +
+            '    <circle cx="96" cy="204" r="3"/><circle cx="122" cy="196" r="2.5"/><circle cx="136" cy="214" r="3"/>' +
+            '    <circle cx="158" cy="186" r="2.5"/><circle cx="182" cy="192" r="3"/><circle cx="204" cy="166" r="2.5"/>' +
+            '    <circle cx="222" cy="176" r="3"/><circle cx="246" cy="144" r="2.5"/><circle cx="268" cy="134" r="3"/>' +
+            '    <circle cx="288" cy="112" r="2.5"/><circle cx="312" cy="108" r="3"/><circle cx="332" cy="92" r="2.5"/>' +
+            '    <circle cx="352" cy="98" r="3"/><circle cx="260" cy="172" r="2.5"/><circle cx="304" cy="142" r="2.5"/>' +
+            "  </g>" +
+            // Safe optimal trajectory
+            '  <path d="M74 206 C132 208 188 184 232 146 S320 76 382 72" fill="none" style="stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round;"/>' +
+            '  <path d="M369 65 L383 72 L370 80" fill="none" style="stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;"/>' +
+            // Start & Goal nodes
+            '  <circle cx="74" cy="206" r="14" style="fill: var(--start-soft); stroke: var(--start); stroke-width: 2;"/>' +
+            '  <text x="74" y="210" text-anchor="middle" style="fill: var(--start); font-family: var(--font-mono); font-size: 11px; font-weight: 700;">s₀</text>' +
+            '  <circle cx="394" cy="72" r="15" style="fill: var(--reward-soft); stroke: var(--reward); stroke-width: 2;"/>' +
+            '  <text x="394" y="76" text-anchor="middle" style="fill: var(--reward); font-family: var(--font-mono); font-size: 11px; font-weight: 700;">+1</text>' +
+            // Legend
+            '  <g transform="translate(52, 254)">' +
+            '    <line x1="0" y1="0" x2="18" y2="0" style="stroke: var(--accent); stroke-width: 3; stroke-linecap: round;"/>' +
+            '    <text x="24" y="4" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 10px;">Safe π*</text>' +
+            '    <circle cx="102" cy="0" r="3.5" style="fill: var(--text-muted);" opacity="0.55"/>' +
+            '    <text x="112" y="4" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 10px;">Logged data</text>' +
+            '    <line x1="208" y1="0" x2="226" y2="0" style="stroke: var(--trap); stroke-width: 2; stroke-dasharray: 4 3;"/>' +
+            '    <text x="232" y="4" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 10px;">Constraint boundary</text>' +
+            "  </g>" +
+            "</svg>"
+        },
+
+        "multi-agent": {
+          caption: "Schematic: Decentralized agents coordinating over sparse communication links",
+          svg:
+            '<svg viewBox="0 0 460 280" role="img" aria-label="Multi-agent coordination graph showing five agent nodes exchanging messages over active and budgeted links">' +
+            '  <rect width="460" height="280" rx="10" style="fill: var(--surface-alt);"/>' +
+            '  <ellipse cx="230" cy="130" rx="152" ry="92" fill="none" style="stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 4 5;"/>' +
+            // Active communication links
+            '  <g style="stroke: var(--accent); stroke-width: 2.4;">' +
+            '    <line x1="112" y1="90" x2="230" y2="58"/>' +
+            '    <line x1="230" y1="58" x2="348" y2="90"/>' +
+            '    <line x1="112" y1="90" x2="152" y2="190"/>' +
+            '    <line x1="348" y1="90" x2="308" y2="190"/>' +
+            "  </g>" +
+            // Sparse / budgeted links
+            '  <g style="stroke: var(--border-strong); stroke-width: 2; stroke-dasharray: 5 5;">' +
+            '    <line x1="152" y1="190" x2="308" y2="190"/>' +
+            '    <line x1="112" y1="90" x2="308" y2="190"/>' +
+            '    <line x1="348" y1="90" x2="152" y2="190"/>' +
+            "  </g>" +
+            // Message pulse dots
+            '  <circle cx="171" cy="74" r="4.5" style="fill: var(--reward);"/>' +
+            '  <circle cx="289" cy="74" r="4.5" style="fill: var(--start);"/>' +
+            '  <circle cx="132" cy="140" r="4.5" style="fill: var(--reward);"/>' +
+            '  <circle cx="328" cy="140" r="4.5" style="fill: var(--start);"/>' +
+            // Central joint objective badge
+            '  <rect x="176" y="114" width="108" height="34" rx="17" style="fill: var(--surface); stroke: var(--accent); stroke-width: 1.6;"/>' +
+            '  <text x="230" y="135" text-anchor="middle" style="fill: var(--accent); font-family: var(--font-mono); font-size: 11px; font-weight: 600;">J(π₁, …, πₙ)</text>' +
+            // Agent nodes
+            '  <g>' +
+            '    <circle cx="112" cy="90" r="22" style="fill: var(--surface); stroke: var(--accent); stroke-width: 2.5;"/>' +
+            '    <text x="112" y="94" text-anchor="middle" style="fill: var(--text); font-family: var(--font-mono); font-size: 12px; font-weight: 700;">A₁</text>' +
+            '    <circle cx="230" cy="58" r="22" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5;"/>' +
+            '    <text x="230" y="62" text-anchor="middle" style="fill: var(--accent); font-family: var(--font-mono); font-size: 12px; font-weight: 700;">A₂</text>' +
+            '    <circle cx="348" cy="90" r="22" style="fill: var(--surface); stroke: var(--accent); stroke-width: 2.5;"/>' +
+            '    <text x="348" y="94" text-anchor="middle" style="fill: var(--text); font-family: var(--font-mono); font-size: 12px; font-weight: 700;">A₃</text>' +
+            '    <circle cx="152" cy="190" r="22" style="fill: var(--surface); stroke: var(--start); stroke-width: 2.5;"/>' +
+            '    <text x="152" y="194" text-anchor="middle" style="fill: var(--start); font-family: var(--font-mono); font-size: 12px; font-weight: 700;">A₄</text>' +
+            '    <circle cx="308" cy="190" r="22" style="fill: var(--surface); stroke: var(--reward); stroke-width: 2.5;"/>' +
+            '    <text x="308" y="194" text-anchor="middle" style="fill: var(--reward); font-family: var(--font-mono); font-size: 12px; font-weight: 700;">A₅</text>' +
+            "  </g>" +
+            // Legend
+            '  <g transform="translate(64, 254)">' +
+            '    <line x1="0" y1="0" x2="18" y2="0" style="stroke: var(--accent); stroke-width: 2.5;"/>' +
+            '    <text x="24" y="4" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 10px;">Active channel</text>' +
+            '    <line x1="128" y1="0" x2="146" y2="0" style="stroke: var(--border-strong); stroke-width: 2; stroke-dasharray: 4 3;"/>' +
+            '    <text x="152" y="4" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 10px;">Budgeted link</text>' +
+            '    <circle cx="256" cy="0" r="4" style="fill: var(--reward);"/>' +
+            '    <text x="266" y="4" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 10px;">Message packet</text>' +
+            "  </g>" +
+            "</svg>"
+        },
+
+        "bandits": {
+          caption: "Schematic: Sublinear regret scaling versus linear baseline and minimax lower bound",
+          svg:
+            '<svg viewBox="0 0 460 280" role="img" aria-label="Bandit cumulative regret plot showing sublinear upper bound, confidence band, linear baseline, and lower bound">' +
+            '  <rect width="460" height="280" rx="10" style="fill: var(--surface-alt);"/>' +
+            // Faint horizontal gridlines
+            '  <g style="stroke: var(--border); stroke-width: 1;">' +
+            '    <line x1="60" y1="68" x2="412" y2="68"/>' +
+            '    <line x1="60" y1="118" x2="412" y2="118"/>' +
+            '    <line x1="60" y1="168" x2="412" y2="168"/>' +
+            "  </g>" +
+            // Axes
+            '  <path d="M60 36 V218 H416" fill="none" style="stroke: var(--border-strong); stroke-width: 2; stroke-linecap: round;"/>' +
+            '  <text x="416" y="236" text-anchor="end" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 10px;">Rounds T</text>' +
+            '  <text x="52" y="46" text-anchor="end" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 10px;">R(T)</text>' +
+            // Confidence band around optimal curve
+            '  <path d="M60 218 Q122 132 220 106 T406 80 L406 118 Q286 128 220 138 Q128 158 60 218 Z" style="fill: var(--accent-soft);"/>' +
+            // Linear regret baseline
+            '  <line x1="60" y1="218" x2="394" y2="48" style="stroke: var(--trap); stroke-width: 2; stroke-dasharray: 5 5;"/>' +
+            '  <text x="394" y="42" text-anchor="end" style="fill: var(--trap); font-family: var(--font-mono); font-size: 10px; font-weight: 600;">Linear O(T)</text>' +
+            // Sublinear algorithm curve
+            '  <path d="M60 218 Q124 144 220 122 T406 98" fill="none" style="stroke: var(--accent); stroke-width: 3; stroke-linecap: round;"/>' +
+            '  <text x="406" y="88" text-anchor="end" style="fill: var(--accent); font-family: var(--font-mono); font-size: 10px; font-weight: 600;">UCB / O(√T log T)</text>' +
+            // Sample points along curve
+            '  <g style="fill: var(--surface); stroke: var(--accent); stroke-width: 2;">' +
+            '    <circle cx="144" cy="154" r="4"/>' +
+            '    <circle cx="242" cy="118" r="4"/>' +
+            '    <circle cx="336" cy="104" r="4"/>' +
+            "  </g>" +
+            // Minimax lower bound
+            '  <path d="M60 218 Q138 182 232 168 T406 154" fill="none" style="stroke: var(--reward); stroke-width: 2.2; stroke-dasharray: 6 4;"/>' +
+            '  <text x="406" y="146" text-anchor="end" style="fill: var(--reward); font-family: var(--font-mono); font-size: 10px; font-weight: 600;">Lower bound Ω(√T)</text>' +
+            // Legend
+            '  <g transform="translate(64, 256)">' +
+            '    <rect x="0" y="-7" width="14" height="12" rx="3" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1;"/>' +
+            '    <text x="20" y="3" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 10px;">High-probability confidence band</text>' +
+            "  </g>" +
+            "</svg>"
+        },
+
+        "control": {
+          caption: "Schematic: Closed-loop interaction between adaptive policy and drifting dynamics",
+          svg:
+            '<svg viewBox="0 0 460 280" role="img" aria-label="Closed-loop control schematic connecting Policy and Environment with action, state, and reward feedback">' +
+            '  <rect width="460" height="280" rx="10" style="fill: var(--surface-alt);"/>' +
+            // Optional drift badge above environment
+            '  <rect x="284" y="26" width="106" height="22" rx="11" style="fill: var(--trap-soft);"/>' +
+            '  <text x="337" y="41" text-anchor="middle" style="fill: var(--trap); font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;">Drifting dynamics</text>' +
+            // Policy box
+            '  <rect x="46" y="64" width="142" height="68" rx="12" style="fill: var(--surface); stroke: var(--accent); stroke-width: 2.2;"/>' +
+            '  <text x="117" y="94" text-anchor="middle" style="fill: var(--text); font-family: var(--font-sans); font-size: 13px; font-weight: 700;">Adaptive Policy</text>' +
+            '  <text x="117" y="114" text-anchor="middle" style="fill: var(--accent); font-family: var(--font-mono); font-size: 11px; font-weight: 600;">π(aₜ | sₜ)</text>' +
+            // Environment box
+            '  <rect x="266" y="64" width="142" height="68" rx="12" style="fill: var(--surface); stroke: var(--border-strong); stroke-width: 2.2;"/>' +
+            '  <text x="337" y="94" text-anchor="middle" style="fill: var(--text); font-family: var(--font-sans); font-size: 13px; font-weight: 700;">Environment</text>' +
+            '  <text x="337" y="114" text-anchor="middle" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 11px;">P(sₜ₊₁ | sₜ, aₜ)</text>' +
+            // Action arrow
+            '  <line x1="188" y1="98" x2="260" y2="98" style="stroke: var(--accent); stroke-width: 2.8; stroke-linecap: round;"/>' +
+            '  <path d="M251 91 L262 98 L251 105" fill="none" style="stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;"/>' +
+            '  <text x="226" y="88" text-anchor="middle" style="fill: var(--accent); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;">Action aₜ</text>' +
+            // Inner feedback: Reward r_t
+            '  <path d="M312 132 V168 H142 V138" fill="none" style="stroke: var(--reward); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;"/>' +
+            '  <path d="M136 146 L142 136 L148 146" fill="none" style="stroke: var(--reward); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;"/>' +
+            '  <rect x="190" y="156" width="76" height="22" rx="6" style="fill: var(--surface-alt);"/>' +
+            '  <text x="228" y="171" text-anchor="middle" style="fill: var(--reward); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;">Reward rₜ</text>' +
+            // Outer feedback: State s_{t+1}
+            '  <path d="M358 132 V210 H96 V138" fill="none" style="stroke: var(--start); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;"/>' +
+            '  <path d="M90 146 L96 136 L102 146" fill="none" style="stroke: var(--start); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;"/>' +
+            '  <rect x="186" y="198" width="84" height="22" rx="6" style="fill: var(--surface-alt);"/>' +
+            '  <text x="228" y="213" text-anchor="middle" style="fill: var(--start); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;">State sₜ₊₁</text>' +
+            // Caption line
+            '  <text x="230" y="256" text-anchor="middle" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 10px;">Closed-loop feedback &amp; real-time adaptation</text>' +
+            "</svg>"
+        },
+
+        "default": {
+          caption: "Schematic: State-action transition grid and optimal policy direction",
+          svg:
+            '<svg viewBox="0 0 460 280" role="img" aria-label="Generic reinforcement learning state grid diagram">' +
+            '  <rect width="460" height="280" rx="10" style="fill: var(--surface-alt);"/>' +
+            '  <g transform="translate(110, 48)">' +
+            '    <rect x="0" y="0" width="56" height="56" rx="8" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
+            '    <rect x="62" y="0" width="56" height="56" rx="8" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
+            '    <rect x="124" y="0" width="56" height="56" rx="8" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
+            '    <rect x="186" y="0" width="56" height="56" rx="8" style="fill: var(--reward-soft); stroke: var(--reward); stroke-width: 2;"/>' +
+            '    <text x="214" y="33" text-anchor="middle" style="fill: var(--reward); font-family: var(--font-mono); font-size: 13px; font-weight: 700;">+1</text>' +
+            '    <rect x="0" y="62" width="56" height="56" rx="8" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
+            '    <rect x="62" y="62" width="56" height="56" rx="8" style="fill: var(--border);"/>' +
+            '    <rect x="124" y="62" width="56" height="56" rx="8" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
+            '    <rect x="186" y="62" width="56" height="56" rx="8" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
+            '    <rect x="0" y="124" width="56" height="56" rx="8" style="fill: var(--start-soft); stroke: var(--start); stroke-width: 2;"/>' +
+            '    <text x="28" y="157" text-anchor="middle" style="fill: var(--start); font-family: var(--font-mono); font-size: 13px; font-weight: 700;">S</text>' +
+            '    <rect x="62" y="124" width="56" height="56" rx="8" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
+            '    <rect x="124" y="124" width="56" height="56" rx="8" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
+            '    <rect x="186" y="124" width="56" height="56" rx="8" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
+            '    <path d="M28 124 V28 H186" fill="none" style="stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;"/>' +
+            '    <path d="M174 20 L187 28 L174 36" fill="none" style="stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;"/>' +
+            "  </g>" +
+            "</svg>"
+        }
+      };
+
+      function renderVisual(area) {
+        const visual = area.visual || {};
+        if (visual.type === "image" && !LDL.isPlaceholderUrl(visual.value)) {
+          const caption = visual.caption ? '<figcaption class="diagram-caption">' + esc(visual.caption) + "</figcaption>" : "";
+          return (
+            '<figure class="diagram-frame">' +
+            '  <img src="' + esc(resolve(visual.value)) + '" alt="' + esc(area.title) + ' illustration" loading="lazy">' +
+            caption +
+            "</figure>"
+          );
+        }
+
+        const key = visual.value && BUILTIN_DIAGRAMS[visual.value] ? visual.value : "default";
+        const diagram = BUILTIN_DIAGRAMS[key];
+        const caption = visual.caption || diagram.caption;
+
+        return (
+          '<figure class="diagram-frame">' +
+          diagram.svg +
+          '  <figcaption class="diagram-caption">' + esc(caption) + "</figcaption>" +
+          "</figure>"
+        );
+      }
+
+      /* ---------- 1. Render Jump Pills Strip ---------- */
+      const jumpEl = document.getElementById("jump-strip");
+      const areaPills = areas
+        .map(function (area) {
+          return (
+            '<a class="jump-pill" href="#' + esc(area.id) + '">' +
+            '  <span class="jump-code">' + esc(area.code || "π") + "</span>" +
+            '  <span>' + esc(area.title) + "</span>" +
+            "</a>"
+          );
+        })
+        .join("");
+
+      const extraPills =
+        (projects.length ? '<a class="jump-pill" href="#projects">Projects &amp; Code</a>' : "") +
+        (resources ? '<a class="jump-pill" href="#resources">Compute &amp; Resources</a>' : "");
+
+      jumpEl.innerHTML = areaPills + extraPills;
+
+      /* ---------- 2. Render Alternating Research Pillars ---------- */
+      const pillarsEl = document.getElementById("research-pillars");
+
+      pillarsEl.innerHTML = areas
+        .map(function (area, idx) {
+          const isReversed = idx % 2 === 1;
+          const tagsHtml = (area.tags || [])
+            .map(function (t) {
+              return '<span class="tag">' + esc(t) + "</span>";
+            })
+            .join("");
+
+          const questionsHtml =
+            Array.isArray(area.keyQuestions) && area.keyQuestions.length
+              ? '<div class="questions-label">Key Questions</div>' +
+                '<ul class="questions-list">' +
+                area.keyQuestions
+                  .map(function (q) {
+                    return "<li>" + esc(q) + "</li>";
+                  })
+                  .join("") +
+                "</ul>"
+              : "";
+
+          const relatedHtml = area.relatedProject
+            ? '<a class="related-project" href="#projects">' +
+              '  <span>Related project:</span> <strong>' + esc(area.relatedProject) + "</strong> &darr;" +
+              "</a>"
+            : "";
+
+          return (
+            '<article class="editorial-row' + (isReversed ? " is-reversed" : "") + '" id="' + esc(area.id) + '">' +
+            '  <div class="editorial-text">' +
+            '    <div class="pillar-header">' +
+            '      <span class="pillar-code" aria-hidden="true">' + esc(area.code || "π") + "</span>" +
+            '      <span class="pillar-index">Research Pillar ' + String(idx + 1).padStart(2, "0") + "</span>" +
+            "    </div>" +
+            "    <h2>" + esc(area.title) + "</h2>" +
+            '    <p class="editorial-summary">' + esc(area.summary) + "</p>" +
+            questionsHtml +
+            '    <div class="pill-group">' + tagsHtml + "</div>" +
+            relatedHtml +
+            "  </div>" +
+            '  <div class="editorial-media">' +
+            renderVisual(area) +
+            "  </div>" +
+            "</article>"
+          );
+        })
+        .join("");
+
+      /* ---------- 3. Render Active Projects Grid ---------- */
+      const projectsEl = document.getElementById("projects-grid");
+
+      function statusTagClass(status) {
+        const key = String(status || "").toLowerCase();
+        if (key === "active") return "tag tag-start";
+        if (key === "upcoming" || key === "open") return "tag tag-reward";
+        return "tag";
+      }
+
+      function actionBtn(label, url, primaryStyle) {
+        if (LDL.isPlaceholderUrl(url)) return "";
+        const external = LDL.isExternalUrl(url);
+        const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return (
+          '<a class="btn ' +
+          (primaryStyle ? "btn-ghost" : "btn-secondary") +
+          ' btn-sm" href="' +
+          esc(resolve(url)) +
+          '"' +
+          attrs +
+          ">" +
+          esc(label) +
+          (external ? " &#8599;" : " &rarr;") +
+          "</a>"
+        );
+      }
+
+      if (!projects.length) {
+        document.getElementById("projects").style.display = "none";
+      } else {
+        projectsEl.innerHTML = projects
+          .map(function (proj) {
+            const parent = proj.areaId ? areaMap[proj.areaId] : null;
+            const areaLink = parent
+              ? '<a class="project-area-link" href="#' +
+                esc(parent.id) +
+                '">' +
+                esc(parent.code || "π") +
+                " &middot; " +
+                esc(parent.title) +
+                "</a>"
+              : '<span class="project-area-link">Lab Project</span>';
+
+            const buttons =
+              actionBtn("Code", proj.repo, false) +
+              actionBtn("Papers", proj.paper, true);
+
+            return (
+              '<article class="card card-hover project-card">' +
+              '  <div class="project-top">' +
+              areaLink +
+              (proj.status
+                ? '<span class="' + statusTagClass(proj.status) + '">' + esc(proj.status) + "</span>"
+                : "") +
+              "  </div>" +
+              "  <h3>" + esc(proj.title) + "</h3>" +
+              "  <p>" + esc(proj.summary) + "</p>" +
+              '  <div class="project-footer">' +
+              '    <span class="project-funding">' + esc(proj.funding || "IISER Bhopal") + "</span>" +
+              (buttons ? '<div class="project-actions">' + buttons + "</div>" : "") +
+              "  </div>" +
+              "</article>"
+            );
+          })
+          .join("");
+      }
+
+      /* ---------- 4. Render Compute & Resources Callout ---------- */
+      const resourcesSection = document.getElementById("resources");
+      const resourcesContainer = document.getElementById("resources-container");
+
+      if (!resources) {
+        resourcesSection.style.display = "none";
+      } else {
+        const itemsHtml = (resources.items || [])
+          .map(function (item) {
+            return (
+              "<li>" +
+              '  <span class="check-badge" aria-hidden="true">&#10003;</span>' +
+              "  <span>" + esc(item) + "</span>" +
+              "</li>"
+            );
+          })
+          .join("");
+
+        resourcesContainer.innerHTML =
+          '<div class="resources-card">' +
+          "  <div>" +
+          '    <span class="eyebrow">Infrastructure &amp; Culture</span>' +
+          '    <h2 id="resources-heading">' + esc(resources.title || "Compute & Lab Resources") + "</h2>" +
+          "    <p>" + esc(resources.description || "") + "</p>" +
+          '    <p style="margin-top:1.25rem;">' +
+          '      <a class="btn btn-secondary btn-sm" href="../demo/">Try the Interactive RL Demo &rarr;</a>' +
+          "    </p>" +
+          "  </div>" +
+          '  <ul class="resources-list">' + itemsHtml + "</ul>" +
+          "</div>";
+      }
+
+      /* ---------- 5. Smooth-scroll to hash after dynamic injection ---------- */
+      if (window.location.hash) {
+        const targetId = decodeURIComponent(window.location.hash.slice(1));
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          window.requestAnimationFrame(function () {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

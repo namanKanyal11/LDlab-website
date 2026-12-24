@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400&display=swap"
     rel="stylesheet"
   >
 
@@ -63,6 +63,10 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .editorial-row + .editorial-row {
+      border-top: none; /* Prevent double line with shared style.css rule */
+    }
+
     .editorial-row:first-child {
       padding-top: 1.5rem;
     }
@@ -80,10 +84,6 @@
       flex-direction: column;
       gap: 0.7rem;
       max-width: 54ch;
-    }
-
-    .editorial-copy .eyebrow {
-      margin-bottom: 0;
     }
 
     .editorial-copy h2 {
@@ -149,62 +149,68 @@
       object-fit: cover;
     }
 
-    /* Active Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.35rem;
-    }
-
-    .project-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      height: 100%;
-      padding: 1.45rem;
-    }
-
-    .project-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .project-head h3 {
-      font-size: 1.08rem;
-      line-height: 1.3;
+    /* Active Projects — plain, unboxed classic academic list */
+    .projects-list {
+      list-style: none;
       margin: 0;
+      padding: 0;
+      max-width: 74ch;
+    }
+
+    .project-item {
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-item:first-child {
+      padding-top: 0.15rem;
+    }
+
+    .project-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .project-title {
+      margin: 0 0 0.35rem;
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .project-status {
+      font-size: 0.92rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-left: 0.2rem;
     }
 
     .project-summary {
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin: 0 0 0.45rem;
+    }
+
+    .project-meta {
+      font-size: 0.88rem;
+      line-height: 1.5;
       color: var(--text-muted);
       margin: 0;
     }
 
-    .project-meta {
-      margin-top: auto;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem 1rem;
+    .project-meta .meta-sep {
+      margin-inline: 0.45rem;
+      opacity: 0.55;
     }
 
-    .project-funding {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
+    .project-meta a {
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     /* Compute & Resources Callout */
@@ -288,7 +294,6 @@
         max-width: none;
       }
 
-      .projects-grid,
       .resources-card {
         grid-template-columns: 1fr;
       }
@@ -300,11 +305,10 @@
   <header id="site-header"></header>
 
   <main id="main-content">
-    <!-- Page Header (jump buttons removed) -->
+    <!-- Page Header (no jump buttons, no eyebrow text) -->
     <section class="page-header" aria-labelledby="page-title">
       <div class="container">
-        <span class="eyebrow">01 &middot; Research</span>
-        <h1 id="page-title">Research Themes</h1>
+        <h1 id="page-title">Research Directions</h1>
         <p class="lead">
           We study the mathematical foundations and practical algorithms behind intelligent agents
           that learn, explore, and act reliably under uncertainty.
@@ -317,16 +321,13 @@
       <div class="container" id="research-pillars-mount"></div>
     </section>
 
-    <!-- Active Projects (reads LAB_DATA.projects) -->
+    <!-- Active Projects (reads LAB_DATA.projects — plain unboxed list) -->
     <section class="section" id="projects-section" aria-labelledby="projects-heading" hidden>
       <div class="container">
         <div class="section-head">
-          <div>
-            <span class="eyebrow">Ongoing Work</span>
-            <h2 id="projects-heading">Active Projects</h2>
-          </div>
+          <h2 id="projects-heading">Active Projects</h2>
         </div>
-        <div class="projects-grid" id="projects-mount"></div>
+        <ul class="projects-list" id="projects-mount"></ul>
       </div>
     </section>
 
@@ -521,7 +522,6 @@
         pillarsMount.innerHTML = areas
           .map(function (area, idx) {
             const num = String(idx + 1).padStart(2, "0");
-            const eyebrow = area.code ? area.code + " · Pillar " + num : "Pillar " + num;
             const reversedClass = idx % 2 === 1 ? " is-reversed" : "";
             const questions = Array.isArray(area.keyQuestions)
               ? area.keyQuestions.filter(Boolean)
@@ -530,7 +530,6 @@
             return (
               '<article class="editorial-row' + reversedClass + '" id="' + esc(area.id || ("pillar-" + num)) + '">' +
               '  <div class="editorial-copy">' +
-              '    <span class="eyebrow">' + esc(eyebrow) + "</span>" +
               "    <h2>" + esc(area.title || "Research Area") + "</h2>" +
               (area.summary
                 ? '    <p class="pillar-summary">' + esc(area.summary) + "</p>"
@@ -566,51 +565,58 @@
         });
       }
 
-      /* ---------- 2. Render Active Projects ---------- */
+      /* ---------- 2. Render Active Projects (plain unboxed academic list) ---------- */
       const projectsSection = document.getElementById("projects-section");
       const projectsMount = document.getElementById("projects-mount");
 
       if (projects.length) {
         projectsMount.innerHTML = projects
           .map(function (p) {
-            const isActive = String(p.status || "").toLowerCase() === "active";
-            const statusClass = isActive ? "tag tag-accent" : "tag";
+            const metaParts = [];
 
-            const hasRepo = !LDL.isPlaceholderUrl(p.repo);
-            const hasPaper = !LDL.isPlaceholderUrl(p.paper);
+            if (p.funding) {
+              metaParts.push("<span>" + esc(p.funding) + "</span>");
+            }
 
-            const repoBtn = hasRepo
-              ? '<a class="btn btn-secondary btn-sm" href="' +
-                esc(resolve(p.repo)) +
-                '"' +
-                (LDL.isExternalUrl(p.repo) ? ' target="_blank" rel="noopener noreferrer"' : "") +
-                ">Code" +
-                (LDL.isExternalUrl(p.repo) ? " &#8599;" : "") +
-                "</a>"
-              : "";
+            if (!LDL.isPlaceholderUrl(p.repo)) {
+              const repoExt = LDL.isExternalUrl(p.repo);
+              metaParts.push(
+                '<a href="' +
+                  esc(resolve(p.repo)) +
+                  '"' +
+                  (repoExt ? ' target="_blank" rel="noopener noreferrer"' : "") +
+                  ">Code" +
+                  (repoExt ? " &#8599;" : "") +
+                  "</a>"
+              );
+            }
 
-            const paperBtn = hasPaper
-              ? '<a class="btn btn-ghost btn-sm" href="' +
-                esc(resolve(p.paper)) +
-                '"' +
-                (LDL.isExternalUrl(p.paper) ? ' target="_blank" rel="noopener noreferrer"' : "") +
-                ">Papers &rarr;</a>"
-              : "";
+            if (!LDL.isPlaceholderUrl(p.paper)) {
+              const paperExt = LDL.isExternalUrl(p.paper);
+              metaParts.push(
+                '<a href="' +
+                  esc(resolve(p.paper)) +
+                  '"' +
+                  (paperExt ? ' target="_blank" rel="noopener noreferrer"' : "") +
+                  ">Publications" +
+                  (paperExt ? " &#8599;" : "") +
+                  "</a>"
+              );
+            }
 
             return (
-              '<article class="card project-card">' +
-              '  <div class="project-head">' +
-              "    <h3>" + esc(p.title || "Project") + "</h3>" +
-              (p.status ? '<span class="' + statusClass + '">' + esc(p.status) + "</span>" : "") +
-              "  </div>" +
-              (p.summary ? '<p class="project-summary">' + esc(p.summary) + "</p>" : "") +
-              '  <div class="project-meta">' +
-              '    <span class="project-funding">' + esc(p.funding || "") + "</span>" +
-              (repoBtn || paperBtn
-                ? '<div class="project-links">' + repoBtn + paperBtn + "</div>"
+              '<li class="project-item">' +
+              '  <h3 class="project-title">' +
+              esc(p.title || "Project") +
+              (p.status ? ' <span class="project-status">(' + esc(p.status) + ")</span>" : "") +
+              "</h3>" +
+              (p.summary ? '  <p class="project-summary">' + esc(p.summary) + "</p>" : "") +
+              (metaParts.length
+                ? '  <p class="project-meta">' +
+                  metaParts.join('<span class="meta-sep" aria-hidden="true">&middot;</span>') +
+                  "</p>"
                 : "") +
-              "  </div>" +
-              "</article>"
+              "</li>"
             );
           })
           .join("");
@@ -627,7 +633,6 @@
         resourcesMount.innerHTML =
           '<div class="resources-card">' +
           "  <div>" +
-          '    <span class="eyebrow">Infrastructure</span>' +
           '    <h2 id="resources-heading">' + esc(resources.title || "Compute & Lab Resources") + "</h2>" +
           (resources.description ? "<p>" + esc(resources.description) + "</p>" : "") +
           "  </div>" +

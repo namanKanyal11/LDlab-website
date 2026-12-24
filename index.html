@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400&display=swap"
     rel="stylesheet"
   >
 
@@ -51,9 +51,21 @@
 
   <!-- Home page scoped styles (reuses shared CSS variables from style.css) -->
   <style>
-    .hero-eyebrow {
+    /* Show eyebrow only above the main lab title on the home page */
+    .hero-editorial .hero-eyebrow {
+      display: flex !important;
+      align-items: center;
       justify-content: center;
+      gap: 0.5rem;
       margin-bottom: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-align: center;
     }
 
     .hero-subtitle {
@@ -102,133 +114,80 @@
       color: var(--text-muted);
     }
 
-    /* Featured Research Cards */
-    .research-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .research-card {
+    /* About the Lab & Vision — plain, unboxed editorial prose */
+    .about-vision {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      height: 100%;
     }
 
-    .research-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .research-code {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 2.1rem;
-      height: 2.1rem;
-      padding-inline: 0.5rem;
-      border-radius: var(--radius-sm);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .research-card h3 {
-      margin-bottom: 0;
-      font-size: 1.14rem;
-    }
-
-    .research-card p {
-      font-size: 0.93rem;
-      flex: 1 1 auto;
-    }
-
-    .research-card-link {
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-top: 0.2rem;
-    }
-
-    /* Selected Publications List */
-    .pub-list {
+    .editorial-entry {
       display: grid;
-      gap: 0.9rem;
+      grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+      gap: 1.15rem 3.5rem;
+      align-items: start;
+      padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
     }
 
-    .pub-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      padding: 1.2rem 1.35rem;
+    .editorial-entry + .editorial-entry {
+      border-top: 1px solid var(--border);
     }
 
-    .pub-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
+    .editorial-entry:first-child {
+      padding-top: 0;
     }
 
-    .pub-title {
-      font-size: 1.04rem;
+    .editorial-entry:last-child {
+      padding-bottom: 0;
+    }
+
+    .editorial-entry h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.3vw, 1.85rem);
       font-weight: 600;
-      line-height: 1.35;
+      line-height: 1.2;
+      margin: 0;
       color: var(--text);
-      margin: 0;
     }
 
-    .pub-authors {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin: 0;
+    .editorial-prose {
+      max-width: 66ch;
     }
 
-    .pub-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-top: 0.25rem;
+    .editorial-prose p {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin: 0 0 1.1rem;
     }
 
-    .pub-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
+    .editorial-prose p:last-child {
+      margin-bottom: 0;
     }
 
-    /* Recent News Rows */
+    /* Recent News — plain, unboxed list with hairline dividers */
     .news-list {
       list-style: none;
       margin: 0;
       padding: 0;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      overflow: hidden;
+      max-width: 74ch;
     }
 
     .news-row {
       display: grid;
-      grid-template-columns: 96px 88px minmax(0, 1fr) auto;
-      gap: 0.85rem 1rem;
-      align-items: center;
-      padding: 1rem 1.25rem;
-      transition: background-color var(--ease);
+      grid-template-columns: 92px 86px minmax(0, 1fr);
+      gap: 0.4rem 1rem;
+      align-items: baseline;
+      padding-block: 1.05rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .news-row + .news-row {
-      border-top: 1px solid var(--border);
+    .news-row:first-child {
+      padding-top: 0.15rem;
     }
 
-    .news-row:hover {
-      background: var(--surface-alt);
+    .news-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
     .news-date {
@@ -243,15 +202,28 @@
     }
 
     .news-text {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
+      line-height: 1.6;
       color: var(--text);
       margin: 0;
     }
 
-    .news-arrow {
-      font-size: 0.88rem;
-      font-weight: 600;
+    .news-inline-link {
+      margin-left: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
       white-space: nowrap;
+      transition: color var(--ease), text-decoration-color var(--ease);
+    }
+
+    .news-inline-link:hover,
+    .news-inline-link:focus-visible {
+      color: var(--accent-hover);
+      text-decoration-color: var(--accent);
     }
 
     /* Join the Lab CTA Band */
@@ -289,42 +261,14 @@
       flex-shrink: 0;
     }
 
-    /* BibTeX Modal Content */
-    .modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .modal-header h3 {
-      margin-bottom: 0;
-      font-size: 1.08rem;
-    }
-
-    .bibtex-code {
-      margin: 0 0 1.1rem;
-      padding: 1rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      line-height: 1.55;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.6rem;
-    }
-
     /* Responsive adjustments */
+    @media (max-width: 760px) {
+      .editorial-entry {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+    }
+
     @media (max-width: 720px) {
       .stats-strip {
         grid-template-columns: 1fr;
@@ -337,11 +281,10 @@
 
       .news-row {
         grid-template-columns: auto minmax(0, 1fr);
-        gap: 0.45rem 0.75rem;
+        gap: 0.35rem 0.75rem;
       }
 
-      .news-text,
-      .news-arrow {
+      .news-text {
         grid-column: 1 / -1;
       }
 
@@ -393,42 +336,53 @@
       </div>
     </section>
 
-    <!-- 01 · Featured Research Areas (driven by data.js) -->
-    <section class="section" aria-labelledby="research-heading">
+    <!-- About the Lab & Vision (unboxed editorial prose; reads optional LAB_DATA.about) -->
+    <section class="section" id="about" aria-label="About the lab and vision">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">01 &middot; Research &mdash; &pi;(a|s)</span>
-            <h2 id="research-heading">Research Highlights</h2>
+        <div class="about-vision" id="about-vision-mount">
+          <div class="editorial-entry">
+            <h2>About the Lab</h2>
+            <div class="editorial-prose">
+              <p>
+                The Learning and Decisions Lab at IISER Bhopal studies how agents learn to make
+                reliable sequential decisions under uncertainty. Our work sits at the intersection
+                of reinforcement learning, online learning, probability, and control, pairing
+                mathematical analysis with focused empirical experiments.
+              </p>
+              <p>
+                Members of the group work across theoretical and applied questions—from regret
+                guarantees in structured bandits and safe offline policy learning to decentralized
+                coordination among interacting agents—supported by weekly reading groups and open
+                discussions.
+              </p>
+            </div>
           </div>
-          <a class="section-link" href="./research/">All research &amp; projects &rarr;</a>
+
+          <div class="editorial-entry">
+            <h2>Our Vision</h2>
+            <div class="editorial-prose">
+              <p>
+                We aim to build decision-making methods whose behavior is understandable,
+                provably sound, and dependable outside controlled simulations. Rather than
+                treating theory and practice as separate tracks, we use careful analysis to guide
+                algorithm design and honest testing to see where assumptions break down.
+              </p>
+              <p>
+                Long term, the lab seeks to train independent researchers who ask sharp questions,
+                write clearly, and contribute lasting ideas to both foundational machine learning
+                and real-world scientific and engineering systems.
+              </p>
+            </div>
+          </div>
         </div>
-        <div class="research-grid" id="featured-research"></div>
       </div>
     </section>
 
-    <!-- 02 · Selected Publications (driven by data.js) -->
-    <section class="section" aria-labelledby="publications-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">02 &middot; Selected Publications &mdash; &Sigma;&gamma;&#7511;r&#7511;</span>
-            <h2 id="publications-heading">Featured Papers</h2>
-          </div>
-          <a class="section-link" href="./publications/">View all publications &rarr;</a>
-        </div>
-        <div class="pub-list" id="featured-pubs"></div>
-      </div>
-    </section>
-
-    <!-- 03 · Recent News (top 5 from data.js) -->
+    <!-- Recent News (unboxed hairline-separated list, top 5 from data.js) -->
     <section class="section" aria-labelledby="news-heading">
       <div class="container">
         <div class="section-head">
-          <div>
-            <span class="eyebrow">03 &middot; Recent News &mdash; t &rarr; t+1</span>
-            <h2 id="news-heading">Latest Updates</h2>
-          </div>
+          <h2 id="news-heading">Latest Updates</h2>
         </div>
         <ul class="news-list" id="recent-news"></ul>
       </div>
@@ -439,7 +393,6 @@
       <div class="container">
         <div class="cta-band">
           <div>
-            <span class="eyebrow">Openings &amp; Collaboration</span>
             <h2 id="join-heading">Interested in joining the lab?</h2>
             <p>
               We welcome motivated PhD scholars, MTech and BS-MS thesis students, and summer interns
@@ -457,32 +410,6 @@
 
   <footer id="site-footer"></footer>
 
-  <!-- BibTeX Modal -->
-  <div
-    class="modal-backdrop"
-    id="bibtex-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="bibtex-modal-title"
-  >
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <span class="eyebrow" style="margin-bottom:0.25rem;">Citation</span>
-          <h3 id="bibtex-modal-title">BibTeX Entry</h3>
-        </div>
-        <button type="button" class="icon-btn" id="bibtex-close" aria-label="Close BibTeX dialog">
-          &times;
-        </button>
-      </div>
-      <pre class="bibtex-code" id="bibtex-content"></pre>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="bibtex-cancel">Close</button>
-        <button type="button" class="btn btn-primary btn-sm" id="bibtex-copy">Copy BibTeX</button>
-      </div>
-    </div>
-  </div>
-
   <script src="./data.js"></script>
   <script src="./layout.js"></script>
   <script>
@@ -494,10 +421,25 @@
       const esc = LDL.escapeHtml;
       const resolve = LDL.resolve;
 
+      function cleanUrl(raw) {
+        if (typeof raw !== "string") return "";
+        const trimmed = raw.trim();
+        if (
+          !trimmed ||
+          trimmed === "#" ||
+          /^javascript:/i.test(trimmed) ||
+          LDL.isPlaceholderUrl(trimmed)
+        ) {
+          return "";
+        }
+        return trimmed;
+      }
+
       // 1. Hydrate hero metadata from data.js
       const meta = LAB_DATA.meta || {};
-      if (meta.institute) {
-        document.getElementById("hero-institute").textContent = meta.institute;
+      const heroInst = document.getElementById("hero-institute");
+      if (heroInst && meta.institute) {
+        heroInst.textContent = meta.institute;
       }
       if (meta.labName) {
         document.getElementById("hero-title").textContent = meta.labName;
@@ -520,101 +462,53 @@
         })
         .join("");
 
-      // 3. Render Featured Research Areas (same source as research/index.html)
-      const researchEl = document.getElementById("featured-research");
-      const areas = Array.isArray(LAB_DATA.researchAreas) ? LAB_DATA.researchAreas : [];
-      const featuredAreas = areas.filter(function (a) {
-        return a.featured;
-      });
-      const areasToShow = featuredAreas.length ? featuredAreas : areas.slice(0, 3);
+      // 3. About the Lab & Vision (reads optional LAB_DATA.about; falls back to HTML above)
+      const aboutMount = document.getElementById("about-vision-mount");
+      if (aboutMount && LAB_DATA.about && typeof LAB_DATA.about === "object") {
+        const about = LAB_DATA.about;
+        const aboutParas = Array.isArray(about.paragraphs)
+          ? about.paragraphs.filter(Boolean)
+          : [];
+        const visionParas =
+          about.vision && Array.isArray(about.vision.paragraphs)
+            ? about.vision.paragraphs.filter(Boolean)
+            : [];
 
-      researchEl.innerHTML = areasToShow
-        .map(function (area) {
-          const tagsHtml = (area.tags || [])
-            .map(function (t) {
-              return '<span class="tag">' + esc(t) + "</span>";
-            })
-            .join("");
-
-          const target = "research/" + (area.id ? "#" + encodeURIComponent(area.id) : "");
-
-          return (
-            '<article class="card card-hover research-card">' +
-            '  <div class="research-card-top">' +
-            '    <span class="research-code" aria-hidden="true">' + esc(area.code || "π") + "</span>" +
-            "  </div>" +
-            "  <h3>" + esc(area.title) + "</h3>" +
-            "  <p>" + esc(area.summary) + "</p>" +
-            '  <div class="pill-group">' + tagsHtml + "</div>" +
-            '  <a class="research-card-link" href="' + esc(resolve(target)) + '">Explore topic &rarr;</a>' +
-            "</article>"
+        const rows = [];
+        if (aboutParas.length) {
+          rows.push(
+            '<div class="editorial-entry">' +
+              "  <h2>" + esc(about.heading || "About the Lab") + "</h2>" +
+              '  <div class="editorial-prose">' +
+              aboutParas
+                .map(function (p) {
+                  return "<p>" + esc(p) + "</p>";
+                })
+                .join("") +
+              "  </div>" +
+              "</div>"
           );
-        })
-        .join("");
-
-      // 4. Render Selected Publications (featured, sorted newest first)
-      const pubsEl = document.getElementById("featured-pubs");
-      const allPubs = Array.isArray(LAB_DATA.publications) ? LAB_DATA.publications.slice() : [];
-      allPubs.sort(function (a, b) {
-        return (Number(b.year) || 0) - (Number(a.year) || 0);
-      });
-      const featuredPubs = allPubs.filter(function (p) {
-        return p.featured;
-      });
-      const pubsToShow = featuredPubs.length ? featuredPubs : allPubs.slice(0, 3);
-
-      function externalActionChip(label, url) {
-        if (LDL.isPlaceholderUrl(url)) return "";
-        const attrs = LDL.isExternalUrl(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
-        return (
-          '<a class="btn btn-secondary btn-sm" href="' +
-          esc(resolve(url)) +
-          '"' +
-          attrs +
-          ">" +
-          esc(label) +
-          (LDL.isExternalUrl(url) ? " &#8599;" : "") +
-          "</a>"
-        );
+        }
+        if (visionParas.length) {
+          rows.push(
+            '<div class="editorial-entry">' +
+              "  <h2>" + esc(about.vision.heading || "Our Vision") + "</h2>" +
+              '  <div class="editorial-prose">' +
+              visionParas
+                .map(function (p) {
+                  return "<p>" + esc(p) + "</p>";
+                })
+                .join("") +
+              "  </div>" +
+              "</div>"
+          );
+        }
+        if (rows.length) {
+          aboutMount.innerHTML = rows.join("");
+        }
       }
 
-      pubsEl.innerHTML = pubsToShow
-        .map(function (pub) {
-          const tagsHtml = (pub.tags || [])
-            .map(function (t) {
-              return '<span class="tag">' + esc(t) + "</span>";
-            })
-            .join("");
-
-          const linksHtml =
-            externalActionChip("PDF", pub.pdf) +
-            externalActionChip("arXiv", pub.arxiv) +
-            externalActionChip("DOI", pub.doi) +
-            externalActionChip("Code", pub.code) +
-            (pub.bibtex
-              ? '<button type="button" class="btn btn-ghost btn-sm" data-bib-id="' +
-                esc(pub.id) +
-                '">BibTeX</button>'
-              : "");
-
-          return (
-            '<article class="card card-hover pub-row">' +
-            '  <div class="pub-meta">' +
-            '    <span class="tag tag-accent">' + esc(pub.venue || pub.year) + "</span>" +
-            (pub.type ? '<span class="tag">' + esc(pub.type) + "</span>" : "") +
-            "  </div>" +
-            '  <h3 class="pub-title">' + esc(pub.title) + "</h3>" +
-            '  <p class="pub-authors">' + esc(pub.authors) + "</p>" +
-            '  <div class="pub-footer">' +
-            '    <div class="pill-group">' + tagsHtml + "</div>" +
-            '    <div class="pub-actions">' + linksHtml + "</div>" +
-            "  </div>" +
-            "</article>"
-          );
-        })
-        .join("");
-
-      // 5. Render Recent News (max 5 rows)
+      // 4. Render Recent News (unboxed hairline-separated list, max 5 rows)
       const newsEl = document.getElementById("recent-news");
       const newsItems = (Array.isArray(LAB_DATA.news) ? LAB_DATA.news : []).slice(0, 5);
 
@@ -626,86 +520,45 @@
         return "tag";
       }
 
-      newsEl.innerHTML = newsItems
-        .map(function (item) {
-          const hasLink = !LDL.isPlaceholderUrl(item.link);
-          const linkAttrs = hasLink && LDL.isExternalUrl(item.link)
-            ? ' target="_blank" rel="noopener noreferrer"'
-            : "";
-          const arrowHtml = hasLink
-            ? '<a class="news-arrow" href="' +
-              esc(resolve(item.link)) +
-              '"' +
-              linkAttrs +
-              ">" +
-              (LDL.isExternalUrl(item.link) ? "Link &#8599;" : "Read &rarr;") +
-              "</a>"
-            : '<span class="news-arrow muted" aria-hidden="true"></span>';
+      if (!newsItems.length) {
+        newsEl.innerHTML =
+          '<li class="news-row"><p class="muted news-text" style="grid-column:1 / -1;">No updates posted yet.</p></li>';
+      } else {
+        newsEl.innerHTML = newsItems
+          .map(function (item) {
+            const safeLink = cleanUrl(item.link);
+            const isExt = safeLink
+              ? LDL.isExternalUrl(safeLink) || /^https?:\/\//i.test(safeLink)
+              : false;
+            const href = safeLink
+              ? /^https?:\/\//i.test(safeLink)
+                ? safeLink
+                : resolve(safeLink)
+              : "";
+            const linkHtml = href
+              ? ' <a class="news-inline-link" href="' +
+                esc(href) +
+                '"' +
+                (isExt ? ' target="_blank" rel="noopener noreferrer"' : "") +
+                ">" +
+                (isExt ? "Link &#8599;" : "Read &rarr;") +
+                "</a>"
+              : "";
 
-          return (
-            '<li class="news-row">' +
-            '  <span class="news-date">' + esc(item.date) + "</span>" +
-            '  <span class="news-tag-wrap"><span class="' +
-            newsTagClass(item.tag) +
-            '">' +
-            esc(item.tag || "News") +
-            "</span></span>" +
-            '  <p class="news-text">' + esc(item.text) + "</p>" +
-            arrowHtml +
-            "</li>"
-          );
-        })
-        .join("");
-
-      // 6. BibTeX Modal Interactions
-      const modal = document.getElementById("bibtex-modal");
-      const modalTitle = document.getElementById("bibtex-modal-title");
-      const modalContent = document.getElementById("bibtex-content");
-      const closeBtn = document.getElementById("bibtex-close");
-      const cancelBtn = document.getElementById("bibtex-cancel");
-      const copyBtn = document.getElementById("bibtex-copy");
-      let activeBibtex = "";
-      let lastTrigger = null;
-
-      function openModal(pub, trigger) {
-        activeBibtex = pub.bibtex || "";
-        lastTrigger = trigger || null;
-        modalTitle.textContent = pub.title || "BibTeX Entry";
-        modalContent.textContent = activeBibtex;
-        modal.classList.add("is-open");
-        closeBtn.focus();
+            return (
+              '<li class="news-row">' +
+              '  <span class="news-date">' + esc(item.date) + "</span>" +
+              '  <span class="news-tag-wrap"><span class="' +
+              newsTagClass(item.tag) +
+              '">' +
+              esc(item.tag || "News") +
+              "</span></span>" +
+              '  <p class="news-text">' + esc(item.text) + linkHtml + "</p>" +
+              "</li>"
+            );
+          })
+          .join("");
       }
-
-      function closeModal() {
-        modal.classList.remove("is-open");
-        if (lastTrigger && typeof lastTrigger.focus === "function") {
-          lastTrigger.focus();
-        }
-      }
-
-      pubsEl.addEventListener("click", function (e) {
-        const btn = e.target.closest("[data-bib-id]");
-        if (!btn) return;
-        const id = btn.getAttribute("data-bib-id");
-        const pub = allPubs.find(function (p) {
-          return p.id === id;
-        });
-        if (pub) openModal(pub, btn);
-      });
-
-      closeBtn.addEventListener("click", closeModal);
-      cancelBtn.addEventListener("click", closeModal);
-      modal.addEventListener("click", function (e) {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && modal.classList.contains("is-open")) {
-          closeModal();
-        }
-      });
-      copyBtn.addEventListener("click", function () {
-        LDL.copyText(activeBibtex, "BibTeX copied to clipboard.");
-      });
     })();
   </script>
 </body>

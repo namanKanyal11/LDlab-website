@@ -30,9 +30,25 @@ const LAB_DATA = {
     lastUpdated: "December 2026"
   },
 
+  /* ---------------- About the Lab & Vision (Home Page) ---------------- */
+  about: {
+    heading: "About the Lab",
+    paragraphs: [
+      "The Learning and Decisions Lab at IISER Bhopal studies how agents learn to make reliable sequential decisions under uncertainty. Our work sits at the intersection of reinforcement learning, online learning, probability, and control, pairing mathematical analysis with focused empirical experiments.",
+      "Members of the group work across theoretical and applied questions—from regret guarantees in structured bandits and safe offline policy learning to decentralized coordination among interacting agents—supported by weekly reading groups and open discussions."
+    ],
+    vision: {
+      heading: "Our Vision",
+      paragraphs: [
+        "We aim to build decision-making methods whose behavior is understandable, provably sound, and dependable outside controlled simulations. Rather than treating theory and practice as separate tracks, we use careful analysis to guide algorithm design and honest testing to see where assumptions break down.",
+        "Long term, the lab seeks to train independent researchers who ask sharp questions, write clearly, and contribute lasting ideas to both foundational machine learning and real-world scientific and engineering systems."
+      ]
+    }
+  },
+
   /* ---------------- Home Snapshot Strip ---------------- */
   stats: [
-    { value: "4", label: "Research Pillars" },
+    { value: "5", label: "Research Themes" },
     { value: "8+", label: "Selected Publications (Placeholder)" },
     { value: "9", label: "Active Lab Members (Placeholder)" }
   ],
@@ -88,7 +104,7 @@ const LAB_DATA = {
       tags: ["Offline RL", "Safe RL", "Constrained MDPs"],
       keyQuestions: [
         "How do we enforce hard safety bounds under distribution shift?",
-        "Can conservative value estimation scale with scarce playnstration data?"
+        "Can conservative value estimation scale with scarce demonstration data?"
       ],
       visual: {
         type: "svg",
@@ -322,7 +338,7 @@ const LAB_DATA = {
         name: "[Undergraduate 1]",
         role: "Undergraduate Researcher",
         year: "2026",
-        topic: "RL Benchmarks & Plays",
+        topic: "RL Benchmarks & Demos",
         photo: "assets/people/avatar-default.svg",
         website: "https://namankanyal11.github.io/",
         email: "naman25@iiserb.ac.in"

@@ -6,7 +6,7 @@
   <title>People — Learning and Decisions Lab | IISER Bhopal</title>
   <meta
     name="description"
-    content="Meet the principal investigator, PhD scholars, MTech and BS-MS students, undergraduate researchers, and alumni of the Learning and Decisions Lab at IISER Bhopal."
+    content="Meet the principal investigator, research team, and alumni of the Learning and Decisions Lab at IISER Bhopal."
   >
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fc">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
@@ -48,51 +48,15 @@
 
   <link rel="stylesheet" href="../style.css">
 
-  <!-- People directory scoped styles (reuses shared tokens from ../style.css) -->
+  <!-- People page scoped styles (reuses shared tokens from ../style.css) -->
   <style>
-    /* Quick jump pills */
-    .jump-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .jump-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.36rem 0.78rem;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: border-color var(--ease), color var(--ease), background-color var(--ease);
-    }
-
-    .jump-pill:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .jump-count {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
     /* PI Spotlight Card */
     .pi-spotlight {
       display: grid;
-      grid-template-columns: 200px minmax(0, 1fr);
-      gap: 2rem;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 2.1rem;
       align-items: center;
-      padding: 1.85rem;
+      padding: 2rem;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
       background: var(--surface);
@@ -105,7 +69,7 @@
     }
 
     .pi-photo-wrap {
-      width: 200px;
+      width: 220px;
       aspect-ratio: 1 / 1;
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -117,11 +81,12 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
     }
 
     .pi-info h2 {
       font-family: var(--font-serif);
-      font-size: clamp(1.55rem, 2.5vw, 2rem);
+      font-size: clamp(1.6rem, 2.5vw, 2.05rem);
       margin-bottom: 0.3rem;
     }
 
@@ -152,11 +117,11 @@
       margin-top: 1.25rem;
     }
 
-    /* Student Photo Card Grid */
+    /* Unified Research Team Grid — Large Portrait-First Cards */
     .people-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.65rem;
     }
 
     .member-card {
@@ -165,12 +130,15 @@
       padding: 0;
       overflow: hidden;
       height: 100%;
+      border-radius: var(--radius-lg);
     }
 
     .member-photo-wrap {
       position: relative;
+      display: block;
       width: 100%;
       aspect-ratio: 1 / 1;
+      flex-shrink: 0;
       overflow: hidden;
       background: var(--surface-alt);
       border-bottom: 1px solid var(--border);
@@ -180,7 +148,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      object-position: center top;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .member-card:hover .member-photo-wrap img {
@@ -190,15 +159,18 @@
     .member-body {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      padding: 1.1rem 1.15rem 1.2rem;
+      align-items: center;
+      text-align: center;
+      gap: 0.38rem;
+      padding: 1.3rem 1.35rem 1.4rem;
       flex: 1 1 auto;
     }
 
     .member-name {
-      font-size: 1.05rem;
+      font-size: 1.22rem;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
       color: var(--text);
       margin: 0;
     }
@@ -212,27 +184,29 @@
     }
 
     .member-role {
-      font-size: 0.86rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       margin: 0;
     }
 
     .member-year {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
     .member-topic {
-      margin-top: 0.35rem;
+      margin-top: 0.45rem;
+      display: flex;
+      justify-content: center;
     }
-
     .member-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      justify-content: center;
+      gap: 0.5rem;
       margin-top: auto;
-      padding-top: 0.85rem;
+      padding-top: 0.95rem;
     }
 
     /* Alumni Table */
@@ -276,6 +250,13 @@
       margin: 0;
     }
 
+    @media (max-width: 900px) {
+      .people-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.35rem;
+      }
+    }
+
     @media (max-width: 720px) {
       .pi-spotlight {
         grid-template-columns: 1fr;
@@ -284,18 +265,14 @@
       }
 
       .pi-photo-wrap {
-        width: 150px;
+        width: 180px;
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       .people-grid {
-        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-        gap: 0.9rem;
-      }
-
-      .member-body {
-        padding: 0.9rem 0.95rem 1rem;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
       }
     }
   </style>
@@ -305,7 +282,7 @@
   <header id="site-header"></header>
 
   <main id="main-content">
-    <!-- Page Header -->
+    <!-- Page Header (no jump pills / filter buttons) -->
     <section class="page-header" aria-labelledby="page-title">
       <div class="container">
         <span class="eyebrow">02 &middot; People &mdash; Team &amp; Alumni</span>
@@ -314,7 +291,6 @@
           Faculty, doctoral scholars, thesis students, and collaborators working on reinforcement
           learning, online exploration, and safe decision systems at IISER Bhopal.
         </p>
-        <nav class="jump-strip" id="jump-strip" aria-label="Jump to group"></nav>
       </div>
     </section>
 
@@ -331,8 +307,19 @@
       </div>
     </section>
 
-    <!-- Current Student Sections (auto-rendered from data.js) -->
-    <div id="student-sections-mount"></div>
+    <!-- Single Unified Research Team Grid (ordered: phd -> masters -> undergrads, no separators) -->
+    <section class="section" id="research-team" aria-labelledby="team-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Current Members</span>
+            <h2 id="team-heading">Research Team</h2>
+          </div>
+          <span class="mono muted" id="team-count" style="font-size:0.82rem;"></span>
+        </div>
+        <div class="people-grid" id="team-grid-mount"></div>
+      </div>
+    </section>
 
     <!-- Alumni Section -->
     <section class="section" id="alumni" aria-labelledby="alumni-heading">
@@ -390,11 +377,12 @@
       const people = LAB_DATA.people || {};
       const pi = people.pi || null;
 
-      const GROUPS = [
-        { id: "phd", eyebrow: "Doctoral Researchers", title: "PhD Scholars", items: people.phd || [] },
-        { id: "masters", eyebrow: "Graduate & Thesis", title: "MTech & BS-MS Students", items: people.masters || [] },
-        { id: "undergrads", eyebrow: "Undergraduate Team", title: "Undergraduate Researchers", items: people.undergrads || [] }
-      ];
+      // Combine into one Research Team array strictly in hierarchy order:
+      // PhD -> Masters -> Undergrads (no dividers or subheadings)
+      const researchTeam = []
+        .concat(Array.isArray(people.phd) ? people.phd : [])
+        .concat(Array.isArray(people.masters) ? people.masters : [])
+        .concat(Array.isArray(people.undergrads) ? people.undergrads : []);
 
       const alumni = Array.isArray(people.alumni) ? people.alumni : [];
 
@@ -403,34 +391,7 @@
         return resolve(photoPath);
       }
 
-      /* ---------- 1. Jump Pills Strip ---------- */
-      const jumpEl = document.getElementById("jump-strip");
-      const pills = [];
-
-      if (pi) {
-        pills.push('<a class="jump-pill" href="#pi">Principal Investigator</a>');
-      }
-      GROUPS.forEach(function (g) {
-        if (Array.isArray(g.items) && g.items.length) {
-          pills.push(
-            '<a class="jump-pill" href="#' + esc(g.id) + '">' +
-            '  <span>' + esc(g.title) + "</span>" +
-            '  <span class="jump-count">' + g.items.length + "</span>" +
-            "</a>"
-          );
-        }
-      });
-      if (alumni.length) {
-        pills.push(
-          '<a class="jump-pill" href="#alumni">' +
-          '  <span>Alumni</span>' +
-          '  <span class="jump-count">' + alumni.length + "</span>" +
-          "</a>"
-        );
-      }
-      jumpEl.innerHTML = pills.join("");
-
-      /* ---------- 2. Render PI Spotlight Card ---------- */
+      /* ---------- 1. Render PI Spotlight Card ---------- */
       const piSection = document.getElementById("pi");
       const piMount = document.getElementById("pi-spotlight-mount");
 
@@ -467,8 +428,10 @@
           "</article>";
       }
 
-      /* ---------- 3. Render Student Photo Card Grids ---------- */
-      const studentMount = document.getElementById("student-sections-mount");
+      /* ---------- 2. Render Unified Research Team Grid ---------- */
+      const teamSection = document.getElementById("research-team");
+      const teamGrid = document.getElementById("team-grid-mount");
+      const teamCount = document.getElementById("team-count");
 
       function renderMemberCard(m) {
         const hasSite = !LDL.isPlaceholderUrl(m.website);
@@ -485,7 +448,7 @@
           '<img src="' + esc(portraitSrc(m.photo)) + '" alt="' + esc(m.name || "Lab member") + '" loading="lazy" data-avatar-fallback="true">';
 
         const photoHtml = hasSite
-          ? '<a class="member-photo-wrap" href="' + esc(siteUrl) + '"' + externalAttrs + ' aria-label="Open ' + esc(m.name) + '\'s personal webpage">' +
+          ? '<a class="member-photo-wrap" href="' + esc(siteUrl) + '"' + externalAttrs + ' aria-label="Open ' + esc((m.name || "member") + "'s personal webpage") + '">' +
             photoInner +
             "</a>"
           : '<div class="member-photo-wrap">' + photoInner + "</div>";
@@ -518,33 +481,15 @@
         );
       }
 
-      studentMount.innerHTML = GROUPS.filter(function (g) {
-        return Array.isArray(g.items) && g.items.length > 0;
-      })
-        .map(function (g) {
-          return (
-            '<section class="section" id="' + esc(g.id) + '" aria-labelledby="' + esc(g.id) + '-heading">' +
-            '  <div class="container">' +
-            '    <div class="section-head">' +
-            "      <div>" +
-            '        <span class="eyebrow">' + esc(g.eyebrow) + "</span>" +
-            '        <h2 id="' + esc(g.id) + '-heading">' + esc(g.title) + "</h2>" +
-            "      </div>" +
-            '      <span class="mono muted" style="font-size:0.82rem;">' +
-            g.items.length +
-            (g.items.length === 1 ? " member" : " members") +
-            "</span>" +
-            "    </div>" +
-            '    <div class="people-grid">' +
-            g.items.map(renderMemberCard).join("") +
-            "    </div>" +
-            "  </div>" +
-            "</section>"
-          );
-        })
-        .join("");
+      if (!researchTeam.length) {
+        teamSection.style.display = "none";
+      } else {
+        teamCount.textContent =
+          researchTeam.length + (researchTeam.length === 1 ? " member" : " members");
+        teamGrid.innerHTML = researchTeam.map(renderMemberCard).join("");
+      }
 
-      /* ---------- 4. Render Alumni Table ---------- */
+      /* ---------- 3. Render Alumni Table ---------- */
       const alumniSection = document.getElementById("alumni");
       const alumniBody = document.getElementById("alumni-tbody");
 
@@ -577,7 +522,7 @@
           .join("");
       }
 
-      /* ---------- 5. Safe Fallback If a Member Portrait File Is Missing ---------- */
+      /* ---------- 4. Safe Fallback If a Member Portrait File Is Missing ---------- */
       document.querySelectorAll('img[data-avatar-fallback="true"]').forEach(function (img) {
         img.addEventListener("error", function handleError() {
           img.removeEventListener("error", handleError);

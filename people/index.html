@@ -50,7 +50,7 @@
 
   <!-- People page scoped styles (reuses shared tokens from ../style.css) -->
   <style>
-    /* PI Spotlight Card */
+    /* PI Spotlight Card — entire box links to ./pi/ */
     .pi-spotlight {
       display: grid;
       grid-template-columns: 220px minmax(0, 1fr);
@@ -66,6 +66,21 @@
         var(--accent-soft) 0%,
         transparent 68%
       );
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .pi-spotlight:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .pi-spotlight:hover .pi-info h2 {
+      color: var(--accent);
     }
 
     .pi-photo-wrap {
@@ -82,12 +97,19 @@
       height: 100%;
       object-fit: cover;
       object-position: center top;
+      pointer-events: none;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pi-spotlight:hover .pi-photo-wrap img {
+      transform: scale(1.03);
     }
 
     .pi-info h2 {
       font-family: var(--font-serif);
       font-size: clamp(1.6rem, 2.5vw, 2.05rem);
       margin-bottom: 0.3rem;
+      transition: color var(--ease);
     }
 
     .pi-role {
@@ -109,15 +131,7 @@
       margin-bottom: 1rem;
     }
 
-    .pi-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-      margin-top: 1.25rem;
-    }
-
-    /* Unified Research Team Grid — Large Portrait-First Cards */
+    /* Unified Research Team Grid — Large Centered Portrait-First Cards */
     .people-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -125,16 +139,32 @@
     }
 
     .member-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       padding: 0;
       overflow: hidden;
       height: 100%;
       border-radius: var(--radius-lg);
+      transition: transform var(--ease), border-color var(--ease),
+        box-shadow var(--ease), background-color 220ms ease;
+    }
+
+    .member-card.is-clickable {
+      cursor: pointer;
+    }
+
+    .member-card.is-clickable:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .member-card.is-clickable:hover .member-name a {
+      color: var(--accent);
     }
 
     .member-photo-wrap {
-      position: relative;
       display: block;
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -149,10 +179,11 @@
       height: 100%;
       object-fit: cover;
       object-position: center top;
+      pointer-events: none;
       transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .member-card:hover .member-photo-wrap img {
+    .member-card.is-clickable:hover .member-photo-wrap img {
       transform: scale(1.03);
     }
 
@@ -179,8 +210,26 @@
       color: inherit;
     }
 
-    .member-name a:hover {
-      color: var(--accent);
+    /* Stretched link covers the entire member card (photo, padding, text, tags) */
+    .card-cover-link::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 5;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+    }
+
+    .card-cover-link:focus-visible {
+      outline: none;
+    }
+
+    .card-cover-link:focus-visible::after {
+      outline: 2px solid var(--accent);
+      outline-offset: -3px;
     }
 
     .member-role {
@@ -200,6 +249,7 @@
       display: flex;
       justify-content: center;
     }
+
     .member-links {
       display: flex;
       flex-wrap: wrap;
@@ -207,6 +257,12 @@
       gap: 0.5rem;
       margin-top: auto;
       padding-top: 0.95rem;
+    }
+
+    /* Keeps Email button clickable above the card's stretched link */
+    .member-secondary-action {
+      position: relative;
+      z-index: 6;
     }
 
     /* Alumni Table */
@@ -294,7 +350,7 @@
       </div>
     </section>
 
-    <!-- Principal Investigator Spotlight (links to dedicated people/pi/ page) -->
+    <!-- Principal Investigator Spotlight (entire box links to people/pi/) -->
     <section class="section" id="pi" aria-labelledby="pi-heading">
       <div class="container">
         <div class="section-head">
@@ -377,7 +433,7 @@
       const people = LAB_DATA.people || {};
       const pi = people.pi || null;
 
-      // Combine into one Research Team array strictly in hierarchy order:
+      // Merge into one Research Team array strictly in hierarchy order:
       // PhD -> Masters -> Undergrads (no dividers or subheadings)
       const researchTeam = []
         .concat(Array.isArray(people.phd) ? people.phd : [])
@@ -391,7 +447,20 @@
         return resolve(photoPath);
       }
 
-      /* ---------- 1. Render PI Spotlight Card ---------- */
+      function normalizeWebsiteUrl(raw) {
+        if (!raw || typeof raw !== "string") return "";
+        const trimmed = raw.trim();
+        if (!trimmed || trimmed === "#" || /^javascript:/i.test(trimmed)) return "";
+        if (
+          !/^(https?:\/\/|mailto:|\/|\.\.?\/)/i.test(trimmed) &&
+          /^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(trimmed)
+        ) {
+          return "https://" + trimmed;
+        }
+        return trimmed;
+      }
+
+      /* ---------- 1. Render Clickable PI Spotlight Card ---------- */
       const piSection = document.getElementById("pi");
       const piMount = document.getElementById("pi-spotlight-mount");
 
@@ -405,12 +474,10 @@
           })
           .join("");
 
-        const emailAction = pi.email
-          ? '<a class="btn btn-secondary btn-sm" href="mailto:' + esc(pi.email) + '">Email PI</a>'
-          : "";
-
         piMount.innerHTML =
-          '<article class="pi-spotlight">' +
+          '<a class="pi-spotlight" href="./pi/" aria-label="View profile of ' +
+          esc(pi.name || "Principal Investigator") +
+          '">' +
           '  <div class="pi-photo-wrap">' +
           '    <img src="' + esc(portraitSrc(pi.photo)) + '" alt="' + esc(pi.name || "Principal Investigator") + '" loading="eager" data-avatar-fallback="true">' +
           "  </div>" +
@@ -420,54 +487,50 @@
           (pi.department ? '<p class="pi-dept">' + esc(pi.department) + "</p>" : "") +
           (pi.shortBio ? '<p class="pi-bio">' + esc(pi.shortBio) + "</p>" : "") +
           (interestTags ? '<div class="pill-group">' + interestTags + "</div>" : "") +
-          '    <div class="pi-actions">' +
-          '      <a class="btn btn-primary btn-sm" href="./pi/">Full Profile &amp; CV &rarr;</a>' +
-          emailAction +
-          "    </div>" +
           "  </div>" +
-          "</article>";
+          "</a>";
       }
 
-      /* ---------- 2. Render Unified Research Team Grid ---------- */
+      /* ---------- 2. Render Unified Clickable Research Team Grid ---------- */
       const teamSection = document.getElementById("research-team");
       const teamGrid = document.getElementById("team-grid-mount");
       const teamCount = document.getElementById("team-count");
 
       function renderMemberCard(m) {
-        const hasSite = !LDL.isPlaceholderUrl(m.website);
-        const siteUrl = hasSite ? resolve(m.website) : "";
-        const externalAttrs = hasSite && LDL.isExternalUrl(m.website)
+        const rawSite = normalizeWebsiteUrl(m.website);
+        const hasSite = Boolean(rawSite) && !LDL.isPlaceholderUrl(rawSite);
+        const siteUrl = hasSite
+          ? (/^https?:\/\//i.test(rawSite) ? rawSite : resolve(rawSite))
+          : "";
+        const isExt = hasSite && (LDL.isExternalUrl(rawSite) || /^https?:\/\//i.test(rawSite));
+        const externalAttrs = isExt
           ? ' target="_blank" rel="noopener noreferrer"'
           : "";
 
         const nameHtml = hasSite
-          ? '<a href="' + esc(siteUrl) + '"' + externalAttrs + ">" + esc(m.name) + "</a>"
+          ? '<a class="card-cover-link" href="' + esc(siteUrl) + '"' + externalAttrs + ">" + esc(m.name) + "</a>"
           : esc(m.name);
 
-        const photoInner =
-          '<img src="' + esc(portraitSrc(m.photo)) + '" alt="' + esc(m.name || "Lab member") + '" loading="lazy" data-avatar-fallback="true">';
-
-        const photoHtml = hasSite
-          ? '<a class="member-photo-wrap" href="' + esc(siteUrl) + '"' + externalAttrs + ' aria-label="Open ' + esc((m.name || "member") + "'s personal webpage") + '">' +
-            photoInner +
-            "</a>"
-          : '<div class="member-photo-wrap">' + photoInner + "</div>";
-
-        const siteBtn = hasSite
-          ? '<a class="btn btn-ghost btn-sm" href="' + esc(siteUrl) + '"' + externalAttrs + ">Website &#8599;</a>"
+        // Keeps Email button independently clickable above the card link.
+        // Delete emailBtn + linksRow below if you want zero buttons on member cards.
+        const emailRaw = typeof m.email === "string" ? m.email.trim() : "";
+        const hasEmail =
+          Boolean(emailRaw) && !LDL.isPlaceholderUrl(emailRaw) && emailRaw.indexOf("@") !== -1;
+        const emailBtn = hasEmail
+          ? '<a class="btn btn-secondary btn-sm member-secondary-action" href="mailto:' + esc(emailRaw) + '">Email</a>'
           : "";
 
-        const emailBtn = !LDL.isPlaceholderUrl(m.email)
-          ? '<a class="btn btn-secondary btn-sm" href="mailto:' + esc(m.email) + '">Email</a>'
-          : "";
-
-        const linksRow = siteBtn || emailBtn
-          ? '<div class="member-links">' + siteBtn + emailBtn + "</div>"
+        const linksRow = emailBtn
+          ? '<div class="member-links">' + emailBtn + "</div>"
           : "";
 
         return (
-          '<article class="card card-hover member-card">' +
-          photoHtml +
+          '<article class="card card-hover member-card' + (hasSite ? " is-clickable" : "") + '"' +
+          (hasSite ? ' data-href="' + esc(siteUrl) + '" data-external="' + (isExt ? "true" : "false") + '"' : "") +
+          ">" +
+          '  <div class="member-photo-wrap">' +
+          '    <img src="' + esc(portraitSrc(m.photo)) + '" alt="' + esc(m.name || "Lab member") + '" loading="lazy" data-avatar-fallback="true">' +
+          "  </div>" +
           '  <div class="member-body">' +
           '    <h3 class="member-name">' + nameHtml + "</h3>" +
           (m.role ? '<p class="member-role">' + esc(m.role) + "</p>" : "") +
@@ -487,6 +550,20 @@
         teamCount.textContent =
           researchTeam.length + (researchTeam.length === 1 ? " member" : " members");
         teamGrid.innerHTML = researchTeam.map(renderMemberCard).join("");
+
+        // Click fallback for any edge case where the overlay pseudo-element isn't hit
+        teamGrid.addEventListener("click", function (e) {
+          if (e.target.closest("a, button")) return;
+          const card = e.target.closest(".member-card[data-href]");
+          if (!card) return;
+          const href = card.getAttribute("data-href");
+          if (!href) return;
+          if (card.getAttribute("data-external") === "true") {
+            window.open(href, "_blank", "noopener,noreferrer");
+          } else {
+            window.location.href = href;
+          }
+        });
       }
 
       /* ---------- 3. Render Alumni Table ---------- */
@@ -498,15 +575,20 @@
       } else {
         alumniBody.innerHTML = alumni
           .map(function (a) {
-            const hasLink = !LDL.isPlaceholderUrl(a.link);
+            const rawLink = normalizeWebsiteUrl(a.link);
+            const hasLink = Boolean(rawLink) && !LDL.isPlaceholderUrl(rawLink);
+            const linkUrl = hasLink
+              ? (/^https?:\/\//i.test(rawLink) ? rawLink : resolve(rawLink))
+              : "";
+            const isExt = hasLink && (LDL.isExternalUrl(rawLink) || /^https?:\/\//i.test(rawLink));
             const nameCell = hasLink
               ? '<a class="alumni-link" href="' +
-                esc(resolve(a.link)) +
+                esc(linkUrl) +
                 '"' +
-                (LDL.isExternalUrl(a.link) ? ' target="_blank" rel="noopener noreferrer"' : "") +
+                (isExt ? ' target="_blank" rel="noopener noreferrer"' : "") +
                 ">" +
                 esc(a.name) +
-                (LDL.isExternalUrl(a.link) ? " &#8599;" : "") +
+                (isExt ? " &#8599;" : "") +
                 "</a>"
               : esc(a.name);
 

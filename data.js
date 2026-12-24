@@ -324,8 +324,8 @@ const LAB_DATA = {
         year: "2026",
         topic: "RL Benchmarks & Plays",
         photo: "assets/people/avatar-default.svg",
-        website: "",
-        email: ""
+        website: "https://namankanyal11.github.io/",
+        email: "naman25@iiserb.ac.in"
       },
       {
         name: "[Undergraduate 2]",

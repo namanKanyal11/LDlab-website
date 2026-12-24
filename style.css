@@ -661,20 +661,25 @@ p:last-child {
   text-align: center;
 }
 
-.hero-editorial .lead {
-  margin-inline: auto;
-  margin-top: 0.9rem;
+.hero-editorial .container {
+  max-width: 1280px; /* Extra breathing room so the lab title stays single-line */
 }
 
-
+/* Standalone Home Hero Lab Title (independent from h1) */
 .hero-lab-title {
   margin: 0 0 0.65rem;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(2.15rem, 6vw, 7rem);
+  font-size: clamp(2rem, 6vw, 7rem);
   line-height: 1.12;
   letter-spacing: -0.028em;
   color: var(--text);
+  white-space: nowrap; /* Never wraps on tablet, laptop, or widescreen monitors */
+}
+
+.hero-editorial .lead {
+  margin-inline: auto;
+  margin-top: 0.9rem;
 }
 
 .hero-actions {
@@ -742,6 +747,15 @@ p:last-child {
 
   .section {
     padding-block: 2.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Allow wrapping only on mobile screens */
+  .hero-lab-title {
+    white-space: normal;
+    font-size: clamp(2rem, 8.5vw, 2.6rem);
+    line-height: 1.15;
   }
 }
 

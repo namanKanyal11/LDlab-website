@@ -8,7 +8,7 @@
     name="description"
     content="Learning and Decisions Lab at IISER Bhopal: research in reinforcement learning, bandits, safe sequential decision-making, and multi-agent control."
   >
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fc">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf8">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
 
   <!-- Open Graph (add og:url and absolute og:image once your domain is live) -->
@@ -21,7 +21,7 @@
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 
-  <!-- Optional editorial typography with graceful system fallbacks if offline -->
+  <!-- IBM Plex Suite with graceful system fallbacks if offline -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -51,33 +51,16 @@
 
   <!-- Home page scoped styles (reuses shared CSS variables from style.css) -->
   <style>
-    /* Show eyebrow only above the main lab title on the home page */
-    .hero-editorial .hero-eyebrow {
-      display: flex !important;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-bottom: 0.9rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      line-height: 1.4;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-align: center;
-    }
-
     .hero-subtitle {
-      font-size: clamp(1.05rem, 1.55vw, 1.24rem);
+      font-size: clamp(1.03rem, 1.45vw, 1.18rem);
       max-width: 58ch;
     }
 
-    /* Lab Snapshot Strip */
+    /* Compact Lab Snapshot Strip */
     .stats-section {
       padding-block: 0;
       border-bottom: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg);
       transition: background-color 220ms ease, border-color 220ms ease;
     }
 
@@ -90,7 +73,7 @@
     }
 
     .stat-item {
-      padding: 1.5rem 1.25rem;
+      padding: 1rem 1.25rem;
       text-align: center;
     }
 
@@ -99,17 +82,16 @@
     }
 
     .stat-value {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+      display: inline;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
       font-weight: 600;
-      line-height: 1.1;
       color: var(--text);
-      margin-bottom: 0.3rem;
+      margin-right: 0.45rem;
     }
 
     .stat-label {
-      display: block;
+      display: inline;
       font-size: 0.86rem;
       color: var(--text-muted);
     }
@@ -142,7 +124,7 @@
 
     .editorial-entry h2 {
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.3vw, 1.85rem);
+      font-size: clamp(1.45rem, 2.2vw, 1.8rem);
       font-weight: 600;
       line-height: 1.2;
       margin: 0;
@@ -154,7 +136,7 @@
     }
 
     .editorial-prose p {
-      font-size: 1.02rem;
+      font-size: 1.01rem;
       line-height: 1.75;
       color: var(--text);
       margin: 0 0 1.1rem;
@@ -226,44 +208,49 @@
       text-decoration-color: var(--accent);
     }
 
-    /* Join the Lab CTA Band */
+    /* Joining the Lab — unboxed editorial closing row (matches About & Vision) */
     .cta-band {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem 2rem;
-      padding: 2rem 2.2rem;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-      background-image: radial-gradient(
-        ellipse 60% 100% at 100% 50%,
-        var(--accent-soft) 0%,
-        transparent 68%
-      );
+      display: grid;
+      grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+      gap: 1.15rem 3.5rem;
+      align-items: start;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
     }
 
     .cta-band h2 {
-      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
-      margin-bottom: 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--text);
     }
 
-    .cta-band p {
-      max-width: 58ch;
-      font-size: 0.95rem;
+    .cta-body {
+      max-width: 66ch;
+    }
+
+    .cta-body p {
+      font-size: 1.01rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin: 0 0 1.25rem;
     }
 
     .cta-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.65rem;
-      flex-shrink: 0;
     }
 
     /* Responsive adjustments */
     @media (max-width: 760px) {
-      .editorial-entry {
+      .editorial-entry,
+      .cta-band {
         grid-template-columns: 1fr;
         gap: 0.75rem;
       }
@@ -287,12 +274,6 @@
       .news-text {
         grid-column: 1 / -1;
       }
-
-      .cta-band {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 1.6rem;
-      }
     }
 
     @media (max-width: 480px) {
@@ -310,7 +291,7 @@
   <header id="site-header"></header>
 
   <main id="main-content">
-    <!-- Hero: Full-Bleed Ambient Editorial (Centered heading + 3 buttons, Policy Vector BG OFF) -->
+    <!-- Hero: Institutional Masthead -->
     <section class="hero-editorial" aria-labelledby="hero-title">
       <div class="container">
         <span class="eyebrow hero-eyebrow" id="hero-institute">
@@ -329,7 +310,7 @@
       </div>
     </section>
 
-    <!-- Lab Snapshot Strip -->
+    <!-- Compact Lab Snapshot Strip -->
     <section class="stats-section" aria-label="Lab snapshot">
       <div class="container">
         <ul class="stats-strip" id="stats-strip"></ul>
@@ -388,20 +369,20 @@
       </div>
     </section>
 
-    <!-- Join the Lab CTA -->
+    <!-- Joining the Lab (unboxed editorial closing row) -->
     <section class="section" aria-labelledby="join-heading">
       <div class="container">
         <div class="cta-band">
-          <div>
-            <h2 id="join-heading">Interested in joining the lab?</h2>
+          <h2 id="join-heading">Joining the Lab</h2>
+          <div class="cta-body">
             <p>
               We welcome motivated PhD scholars, MTech and BS-MS thesis students, and summer interns
-              excited about reinforcement learning theory, safe control, and multi-agent systems.
+              interested in reinforcement learning theory, safe control, and multi-agent systems.
             </p>
-          </div>
-          <div class="cta-actions">
-            <a class="btn btn-primary" href="./contact/">Join the Lab &rarr;</a>
-            <a class="btn btn-secondary" href="./people/pi/">PI Profile</a>
+            <div class="cta-actions">
+              <a class="btn btn-primary" href="./contact/">Openings &amp; Contact &rarr;</a>
+              <a class="btn btn-secondary" href="./people/pi/">PI Profile</a>
+            </div>
           </div>
         </div>
       </div>
@@ -448,7 +429,7 @@
         document.getElementById("hero-tagline").textContent = meta.tagline;
       }
 
-      // 2. Render Lab Snapshot Strip
+      // 2. Render Compact Lab Snapshot Strip
       const statsEl = document.getElementById("stats-strip");
       const stats = Array.isArray(LAB_DATA.stats) ? LAB_DATA.stats : [];
       statsEl.innerHTML = stats

@@ -1,20 +1,20 @@
 /* ==========================================================================
    Learning and Decisions Lab (LDL) — IISER Bhopal
-   Shared Stylesheet: Paper & Cobalt (Bright) <-> Midnight Policy (Dark)
+   Shared Stylesheet: Archival Paper & Cobalt (Light) <-> Midnight Policy (Dark)
    Footer: Midnight Slate (#111b2e) unified across both themes
    100% static CSS — no preprocessor or build step required.
    ========================================================================== */
 
-/* ---------- 1. Design Tokens: Paper & Cobalt (Bright, default) ---------- */
+/* ---------- 1. Design Tokens: Archival Paper & Cobalt (Light, default) ---------- */
 :root {
   color-scheme: light;
 
-  --bg: #f8f9fc;
+  --bg: #fafaf8;
   --surface: #ffffff;
-  --surface-alt: #eff3f9;
-  --nav-bg: rgba(248, 249, 252, 0.86);
-  --border: #dce3ee;
-  --border-strong: #c2cede;
+  --surface-alt: #f2f3f5;
+  --nav-bg: #fafaf8;
+  --border: #e2e4e8;
+  --border-strong: #c8cdd6;
 
   --text: #0f172a;
   --text-muted: #475569;
@@ -31,7 +31,7 @@
   --trap: #be123c;           /* Rose for RL trap state -1 */
   --trap-soft: #ffe4e6;
 
-  /* Footer tokens — Option 1: Midnight Slate (inherited by Dark Mode too) */
+  /* Footer tokens — Midnight Slate (unified across Light and Dark modes) */
   --footer-bg: #111b2e;
   --footer-border: #243451;
   --footer-heading: #e8eef7;
@@ -39,23 +39,19 @@
   --footer-muted: #94a3b8;
   --footer-link-hover: #60a5fa;
 
-  --hero-wash: radial-gradient(
-    ellipse 78% 60% at 50% 0%,
-    rgba(29, 78, 216, 0.09) 0%,
-    rgba(29, 78, 216, 0.025) 52%,
-    transparent 80%
-  );
+  /* Flat archival ground — no radial glow */
+  --hero-wash: var(--bg);
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 10px 26px -12px rgba(15, 23, 42, 0.14);
-  --shadow-lg: 0 22px 48px -18px rgba(15, 23, 42, 0.22);
+  --shadow-sm: none;
+  --shadow-md: 0 4px 14px -6px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 14px 36px -14px rgba(15, 23, 42, 0.22);
 
   /* Layout & Typography (IBM Plex Suite) */
   --nav-height: 68px;
   --max-width: 1120px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
   --radius-full: 999px;
 
   --font-serif: "IBM Plex Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
@@ -72,7 +68,7 @@
   --bg: #0b1120;
   --surface: #111b2e;
   --surface-alt: #18253e;
-  --nav-bg: rgba(11, 17, 32, 0.84);
+  --nav-bg: #0b1120;
   --border: #243451;
   --border-strong: #354b72;
 
@@ -93,16 +89,11 @@
 
   /* Footer stays unified Midnight Slate via :root tokens above */
 
-  --hero-wash: radial-gradient(
-    ellipse 78% 60% at 50% 0%,
-    rgba(96, 165, 250, 0.14) 0%,
-    rgba(96, 165, 250, 0.04) 52%,
-    transparent 80%
-  );
+  --hero-wash: var(--bg);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
-  --shadow-md: 0 12px 30px -14px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 24px 52px -16px rgba(0, 0, 0, 0.72);
+  --shadow-sm: none;
+  --shadow-md: 0 6px 18px -8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 42px -14px rgba(0, 0, 0, 0.65);
 }
 
 /* ---------- 3. Reset & Base ---------- */
@@ -166,7 +157,7 @@ textarea {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 /* ---------- 4. Accessibility Skip Link ---------- */
@@ -207,15 +198,15 @@ h1,
 }
 
 h1 {
-  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
 }
 
 h2 {
-  font-size: clamp(1.5rem, 2.7vw, 2rem);
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
 }
 
 h3 {
-  font-size: 1.18rem;
+  font-size: 1.16rem;
 }
 
 p {
@@ -227,25 +218,12 @@ p:last-child {
   margin-bottom: 0;
 }
 
-/* .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.65rem;
-} */
-
 .eyebrow {
   display: none !important;
 }
 
 .lead {
-  font-size: clamp(1.03rem, 1.4vw, 1.18rem);
+  font-size: clamp(1.03rem, 1.4vw, 1.16rem);
   color: var(--text-muted);
   max-width: 64ch;
 }
@@ -310,27 +288,18 @@ p:last-child {
   white-space: nowrap;
 }
 
-/* ---------- 7. Sticky Navbar & Progress Bar ---------- */
+/* ---------- 7. Sticky Navbar (Solid Ground, No Progress Bar) ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
   background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   transition: background-color 220ms ease, border-color 220ms ease;
 }
 
 .progress-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 0%;
-  background: var(--accent);
-  pointer-events: none;
-  z-index: 101;
+  display: none;
 }
 
 .nav-inner {
@@ -418,7 +387,7 @@ p:last-child {
   right: 0.72rem;
   bottom: -14px;
   height: 2px;
-  border-radius: 2px;
+  border-radius: 1px;
   background: var(--accent);
 }
 
@@ -533,16 +502,16 @@ p:last-child {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.68rem 1.25rem;
+  padding: 0.65rem 1.2rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
   text-decoration: none;
   transition: transform var(--ease), background-color var(--ease),
-    border-color var(--ease), color var(--ease), box-shadow var(--ease);
+    border-color var(--ease), color var(--ease);
 }
 
 .btn:active {
@@ -552,7 +521,6 @@ p:last-child {
 .btn-primary {
   background: var(--accent);
   color: var(--accent-contrast);
-  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
@@ -572,34 +540,34 @@ p:last-child {
 }
 
 .btn-ghost {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: transparent;
+  color: var(--text-muted);
   border-color: transparent;
 }
 
 .btn-ghost:hover {
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--surface-alt);
+  color: var(--text);
 }
 
 .btn-sm {
-  padding: 0.44rem 0.85rem;
+  padding: 0.42rem 0.82rem;
   font-size: 0.84rem;
 }
 
-/* ---------- 9. Cards, Pills & Badges ---------- */
+/* ---------- 9. Cards, Pills & Archival Tags ---------- */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 1.4rem;
   box-shadow: var(--shadow-sm);
-  transition: border-color var(--ease), box-shadow var(--ease), background-color 220ms ease;
+  transition: border-color var(--ease), background-color 220ms ease;
 }
 
 .card-hover:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+  box-shadow: none;
 }
 
 .pill-group {
@@ -611,11 +579,12 @@ p:last-child {
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-full);
+  padding: 0.16rem 0.5rem;
+  border-radius: 3px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 500;
+  letter-spacing: 0.02em;
   background: var(--surface-alt);
   color: var(--text-muted);
   border: 1px solid var(--border);
@@ -664,11 +633,11 @@ p:last-child {
   gap: 1.25rem;
 }
 
-/* Centered Home Hero (Policy Vector BG intentionally OFF) */
+/* Centered Home Hero (Institutional Masthead Scale) */
 .hero-editorial {
   background: var(--hero-wash);
   border-bottom: 1px solid var(--border);
-  padding-block: clamp(4.25rem, 8vw, 6.5rem);
+  padding-block: clamp(3.75rem, 7vw, 5.5rem);
   text-align: center;
 }
 
@@ -677,9 +646,9 @@ p:last-child {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.08em;
@@ -697,12 +666,12 @@ p:last-child {
   padding-inline: 1rem;
 }
 
-/* Standalone Home Hero Lab Title (independent from h1) */
+/* Standalone Home Hero Lab Title */
 .hero-lab-title {
   margin: 0 0 0.5rem;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(2rem, 6vw, 7rem);
+  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -712,15 +681,15 @@ p:last-child {
 
 .hero-editorial .lead {
   margin-inline: auto;
-  margin-top: 0.9rem;
+  margin-top: 0.8rem;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
+  gap: 0.65rem;
+  margin-top: 1.85rem;
 }
 
 /* Sticky Sidebar Layout (for people/pi/index.html) */
@@ -787,7 +756,7 @@ p:last-child {
   /* Allow wrapping only on mobile screens */
   .hero-lab-title {
     white-space: normal;
-    font-size: clamp(2rem, 8.5vw, 2.6rem);
+    font-size: clamp(2rem, 8.2vw, 2.55rem);
     line-height: 1.15;
   }
 }

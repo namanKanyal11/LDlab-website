@@ -666,6 +666,17 @@ p:last-child {
   margin-top: 0.9rem;
 }
 
+
+.hero-lab-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.15rem, 6vw, 7rem);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  color: var(--text);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;

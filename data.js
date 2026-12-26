@@ -232,7 +232,7 @@ const LAB_DATA = {
         name: "[PhD Student 1]",
         role: "PhD Scholar",
         year: "2024–Present",
-        topic: "Safe & Offline RL",
+        // topic: "Safe & Offline RL",
         photo: "assets/people/avatar-default.svg",
         website: "",
         email: ""
@@ -241,7 +241,7 @@ const LAB_DATA = {
         name: "[PhD Student 2]",
         role: "PhD Scholar",
         year: "2025–Present",
-        topic: "Multi-Agent Coordination",
+        // topic: "Multi-Agent Coordination",
         photo: "assets/people/avatar-default.svg",
         website: "",
         email: ""
@@ -250,7 +250,7 @@ const LAB_DATA = {
         name: "[PhD Student 3]",
         role: "PhD Scholar",
         year: "2025–Present",
-        topic: "Bandit Theory & Exploration",
+        // topic: "Bandit Theory & Exploration",
         photo: "assets/people/avatar-default.svg",
         website: "",
         email: ""
@@ -262,7 +262,7 @@ const LAB_DATA = {
         name: "[BS-MS Student 1]",
         role: "BS-MS Thesis Student",
         year: "2026–2027",
-        topic: "Offline Policy Evaluation",
+        // topic: "Offline Policy Evaluation",
         photo: "assets/people/avatar-default.svg",
         website: "",
         email: ""
@@ -271,7 +271,7 @@ const LAB_DATA = {
         name: "[MTech Student 1]",
         role: "MTech Student",
         year: "2025–2027",
-        topic: "Constrained Control",
+        // topic: "Constrained Control",
         photo: "assets/people/avatar-default.svg",
         website: "",
         email: ""
@@ -280,7 +280,7 @@ const LAB_DATA = {
         name: "[BS-MS Student 2]",
         role: "BS-MS Thesis Student",
         year: "2026–2027",
-        topic: "Non-Stationary Bandits",
+        // topic: "Non-Stationary Bandits",
         photo: "assets/people/avatar-default.svg",
         website: "",
         email: ""
@@ -289,19 +289,19 @@ const LAB_DATA = {
 
     undergrads: [
       {
-        name: "[Undergraduate 1]",
-        role: "Undergraduate Researcher",
-        year: "2026",
-        topic: "RL Benchmarks & Demos",
-        photo: "assets/people/avatar-default.svg",
+        name: "Naman Kanyal",
+        role: "Btech DSE",
+        // year: "2026",
+        // topic: "RL Benchmarks & Demos",
+        photo: "assets/people/naman_photo.jpg",
         website: "https://namankanyal11.github.io/",
         email: "naman25@iiserb.ac.in"
       },
       {
         name: "[Undergraduate 2]",
         role: "Undergraduate Researcher",
-        year: "2026",
-        topic: "Gridworld & Planning Tools",
+        // year: "2026",
+        // topic: "Gridworld & Planning Tools",
         photo: "assets/people/avatar-default.svg",
         website: "",
         email: ""

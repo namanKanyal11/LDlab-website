@@ -18,7 +18,7 @@ const LAB_DATA = {
     instituteShort: "IISER Bhopal",
     email: "vivekdeulkar@iiserb.ac.in", 
     locationLines: [
-      "[Room 502, Academic Building - 5]",
+      "[Academic Building - 5]",
       "Bhopal Bypass Road, Bhauri",
       "Bhopal, Madhya Pradesh 462066, India"
     ],

@@ -15,7 +15,7 @@
   <meta property="og:title" content="Learning and Decisions Lab — IISER Bhopal">
   <meta
     property="og:description"
-    content="Reinforcement Learning, Sequential Decision-Making & Adaptive Control at the Indian Institute of Science Education and Research, Bhopal."
+    content="Learning and Decisions Lab at the Indian Institute of Science Education and Research, Bhopal."
   >
   <meta property="og:type" content="website">
 
@@ -51,11 +51,6 @@
 
   <!-- Home page scoped styles (reuses shared CSS variables from style.css) -->
   <style>
-    .hero-subtitle {
-      font-size: clamp(1.03rem, 1.45vw, 1.18rem);
-      max-width: 58ch;
-    }
-
     /* Compact Lab Snapshot Strip */
     .stats-section {
       padding-block: 0;
@@ -295,13 +290,10 @@
     <!-- Hero: Institutional Masthead -->
     <section class="hero-editorial" aria-labelledby="hero-title">
       <div class="container">
-        <span class="eyebrow hero-eyebrow" id="hero-institute">
+        <!-- <span class="eyebrow hero-eyebrow" id="hero-institute">
           Indian Institute of Science Education and Research, Bhopal
-        </span>
+        </span> -->
         <div class="hero-lab-title" id="hero-title" role="heading" aria-level="1">Learning and Decisions Lab</div>
-        <p class="lead hero-subtitle" id="hero-tagline">
-          Reinforcement Learning, Sequential Decision-Making &amp; Adaptive Control
-        </p>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="./research/">Explore Research &rarr;</a>
@@ -383,7 +375,6 @@
           </div>
           <div class="cta-actions">
             <a class="btn btn-primary" href="./contact/">Join the Lab &rarr;</a>
-            <a class="btn btn-secondary" href="./people/pi/">PI Profile</a>
           </div>
         </div>
       </div>
@@ -423,11 +414,9 @@
       if (heroInst && meta.institute) {
         heroInst.textContent = meta.institute;
       }
-      if (meta.labName) {
-        document.getElementById("hero-title").textContent = meta.labName;
-      }
-      if (meta.tagline) {
-        document.getElementById("hero-tagline").textContent = meta.tagline;
+      const heroTitle = document.getElementById("hero-title");
+      if (heroTitle && meta.labName) {
+        heroTitle.textContent = meta.labName;
       }
 
       // 2. Render Compact Lab Snapshot Strip
@@ -490,7 +479,7 @@
         }
       }
 
-      // 4. Render Recent News (unboxed hairline-separated list, max 5 rows)
+      // 4. Render Recent News (unboxed hairline-separated list, top 5 rows)
       const newsEl = document.getElementById("recent-news");
       const newsItems = (Array.isArray(LAB_DATA.news) ? LAB_DATA.news : []).slice(0, 5);
 

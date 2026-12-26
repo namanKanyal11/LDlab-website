@@ -12,13 +12,13 @@ const LAB_DATA = {
   /* ---------------- Lab Metadata (Navbar, Footer, Contact) ---------------- */
   meta: {
     labName: "Learning and Decisions Lab",
-    shortName: "LDL",
+    shortName: "LDS",
     tagline: "Reinforcement Learning, Sequential Decision-Making & Adaptive Control",
     institute: "Indian Institute of Science Education and Research, Bhopal",
     instituteShort: "IISER Bhopal",
-    email: "pi@iiserb.ac.in", // Replace with official PI email
+    email: "vivekdeulkar@iiserb.ac.in", 
     locationLines: [
-      "[Room XXX, Academic Building]",
+      "[Room 502, Academic Building - 5]",
       "Bhopal Bypass Road, Bhauri",
       "Bhopal, Madhya Pradesh 462066, India"
     ],
@@ -218,7 +218,7 @@ const LAB_DATA = {
       shortBio:
         "My research interests are decision-making in dynamic and uncertain environments- reinforcement learning, optimization and control with application focus on renewable integration, electricity markets, and applying artificial intelligence to energy systems.",
       bioParagraphs: [
-        "[Placeholder] Dr. Vivek Deulkar leads the Learning and Decisions Lab at the Indian Institute of Science Education and Research, Bhopal. He works at the intersection of machine learning, reinforcement learning, operations research, and decision sciences for intelligent, data-driven, stochastic resource-constrained systems, with a focus on multi-agent interactions and learning-based control. The application focus is on renewable integration and electricity markets."
+        " Dr. Vivek Deulkar leads the Learning and Decisions Lab at the Indian Institute of Science Education and Research, Bhopal. He works at the intersection of machine learning, reinforcement learning, operations research, and decision sciences for intelligent, data-driven, stochastic resource-constrained systems, with a focus on multi-agent interactions and learning-based control. The application focus is on renewable integration and electricity markets."
       ],
       // interests: ["Reinforcement Learning", "Bandits", "Safe RL", "Multi-Agent Systems", "Control Theory"],
       scholar: "https://scholar.google.com/citations?user=sfjYZBwAAAAJ&hl=en",

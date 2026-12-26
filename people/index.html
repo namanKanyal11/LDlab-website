@@ -6,7 +6,7 @@
   <title>People — Learning and Decisions Lab | IISER Bhopal</title>
   <meta
     name="description"
-    content="Meet the principal investigator, research team, and alumni of the Learning and Decisions Lab at IISER Bhopal."
+    content="Meet the principal investigator and research team of the Learning and Decisions Lab at IISER Bhopal."
   >
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fc">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
@@ -14,7 +14,7 @@
   <meta property="og:title" content="People — Learning and Decisions Lab">
   <meta
     property="og:description"
-    content="Faculty, researchers, students, and alumni at the Learning and Decisions Lab, IISER Bhopal."
+    content="Faculty, researchers, and students at the Learning and Decisions Lab, IISER Bhopal."
   >
   <meta property="og:type" content="website">
 
@@ -265,27 +265,6 @@
       z-index: 6;
     }
 
-    /* Alumni Table */
-    .alumni-table td:first-child {
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .alumni-table th,
-    .alumni-table td {
-      vertical-align: top;
-    }
-
-    .alumni-link {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .alumni-link:hover {
-      color: var(--accent);
-    }
-
     /* Join CTA mini-row */
     .join-strip {
       display: flex;
@@ -341,7 +320,7 @@
     <!-- Page Header (no jump pills / filter buttons) -->
     <section class="page-header" aria-labelledby="page-title">
       <div class="container">
-        <span class="eyebrow">02 &middot; People &mdash; Team &amp; Alumni</span>
+        <span class="eyebrow">02 &middot; People</span>
         <h1 id="page-title">Lab Members</h1>
       </div>
     </section>
@@ -370,31 +349,6 @@
           <span class="mono muted" id="team-count" style="font-size:0.82rem;"></span>
         </div>
         <div class="people-grid" id="team-grid-mount"></div>
-      </div>
-    </section>
-
-    <!-- Alumni Section -->
-    <section class="section" id="alumni" aria-labelledby="alumni-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Former Members</span>
-            <h2 id="alumni-heading">Alumni</h2>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table class="alumni-table">
-            <thead>
-              <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Program &amp; Year</th>
-                <th scope="col">Thesis / Project</th>
-                <th scope="col">Next Destination</th>
-              </tr>
-            </thead>
-            <tbody id="alumni-tbody"></tbody>
-          </table>
-        </div>
       </div>
     </section>
 
@@ -435,8 +389,6 @@
         .concat(Array.isArray(people.phd) ? people.phd : [])
         .concat(Array.isArray(people.masters) ? people.masters : [])
         .concat(Array.isArray(people.undergrads) ? people.undergrads : []);
-
-      const alumni = Array.isArray(people.alumni) ? people.alumni : [];
 
       function portraitSrc(photoPath) {
         if (LDL.isPlaceholderUrl(photoPath)) return DEFAULT_AVATAR;
@@ -562,45 +514,7 @@
         });
       }
 
-      /* ---------- 3. Render Alumni Table ---------- */
-      const alumniSection = document.getElementById("alumni");
-      const alumniBody = document.getElementById("alumni-tbody");
-
-      if (!alumni.length) {
-        alumniSection.style.display = "none";
-      } else {
-        alumniBody.innerHTML = alumni
-          .map(function (a) {
-            const rawLink = normalizeWebsiteUrl(a.link);
-            const hasLink = Boolean(rawLink) && !LDL.isPlaceholderUrl(rawLink);
-            const linkUrl = hasLink
-              ? (/^https?:\/\//i.test(rawLink) ? rawLink : resolve(rawLink))
-              : "";
-            const isExt = hasLink && (LDL.isExternalUrl(rawLink) || /^https?:\/\//i.test(rawLink));
-            const nameCell = hasLink
-              ? '<a class="alumni-link" href="' +
-                esc(linkUrl) +
-                '"' +
-                (isExt ? ' target="_blank" rel="noopener noreferrer"' : "") +
-                ">" +
-                esc(a.name) +
-                (isExt ? " &#8599;" : "") +
-                "</a>"
-              : esc(a.name);
-
-            return (
-              "<tr>" +
-              "  <td>" + nameCell + "</td>" +
-              '  <td class="mono" style="font-size:0.82rem; white-space:nowrap;">' + esc(a.degree || "—") + "</td>" +
-              "  <td>" + esc(a.thesis || "—") + "</td>" +
-              "  <td>" + esc(a.nowAt || "—") + "</td>" +
-              "</tr>"
-            );
-          })
-          .join("");
-      }
-
-      /* ---------- 4. Safe Fallback If a Member Portrait File Is Missing ---------- */
+      /* ---------- 3. Safe Fallback If a Member Portrait File Is Missing ---------- */
       document.querySelectorAll('img[data-avatar-fallback="true"]').forEach(function (img) {
         img.addEventListener("error", function handleError() {
           img.removeEventListener("error", handleError);

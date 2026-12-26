@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
     rel="stylesheet"
   >
 
@@ -51,6 +51,93 @@
 
   <!-- Home page scoped styles (reuses shared CSS variables from style.css) -->
   <style>
+    /* Editorial Monograph Hero — fills the initial viewport cleanly above the stats strip */
+    .hero-editorial.hero-monograph {
+      min-height: calc(100vh - var(--nav-height, 68px));
+      min-height: calc(100svh - var(--nav-height, 68px));
+      display: flex;
+      align-items: center;
+      text-align: left;
+      padding-block: clamp(2.5rem, 6vh, 4.5rem);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .hero-monograph .container {
+      width: 100%;
+    }
+
+    .monograph-inner {
+      max-width: 860px;
+      padding-bottom: clamp(0.75rem, 2.5vh, 1.75rem);
+    }
+
+    .monograph-kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 clamp(1.25rem, 2.8vh, 2rem);
+    }
+
+    .monograph-kicker::before {
+      content: "";
+      width: 28px;
+      height: 1.5px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .monograph-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 88vw, 8rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.028em;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .monograph-conj {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .monograph-accent {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .monograph-rule {
+      width: 64px;
+      height: 1px;
+      background: var(--border-strong);
+      margin: clamp(1.5rem, 3.2vh, 2.25rem) 0 clamp(1.15rem, 2.4vh, 1.6rem);
+    }
+
+    .monograph-deck {
+      font-size: clamp(1.02rem, 1.35vw, 1.16rem);
+      line-height: 1.68;
+      color: var(--text-muted);
+      max-width: 56ch;
+      margin: 0 0 clamp(1.75rem, 3.6vh, 2.5rem);
+    }
+
+    .hero-monograph .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      margin: 0;
+    }
+
     /* Compact Lab Snapshot Strip */
     .stats-section {
       padding-block: 0;
@@ -273,11 +360,10 @@
     }
 
     @media (max-width: 480px) {
-      .hero-actions {
+      .hero-monograph .hero-actions {
         flex-direction: column;
         align-items: stretch;
-        max-width: 300px;
-        margin-inline: auto;
+        max-width: 280px;
       }
     }
   </style>
@@ -287,18 +373,22 @@
   <header id="site-header"></header>
 
   <main id="main-content">
-    <!-- Hero: Institutional Masthead -->
-    <section class="hero-editorial" aria-labelledby="hero-title">
+    <!-- Hero: Editorial Monograph -->
+    <section class="hero-editorial hero-monograph" aria-labelledby="hero-title">
       <div class="container">
-        <!-- <span class="eyebrow hero-eyebrow" id="hero-institute">
-          Indian Institute of Science Education and Research, Bhopal
-        </span> -->
-        <div class="hero-lab-title" id="hero-title" role="heading" aria-level="1">Learning and Decisions Lab</div>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="./research/">Explore Research &rarr;</a>
-          <a class="btn btn-secondary" href="./people/">Meet Us</a>
-         
+        <div class="monograph-inner">
+          <p class="monograph-kicker" id="hero-institute">
+            Indian Institute of Science Education and Research, Bhopal
+          </p>
+          <h1 class="monograph-title" id="hero-title">
+            Learning <span class="monograph-conj">and</span><br>
+            <em class="monograph-accent">Decision</em> Lab
+          </h1>
+          <div class="monograph-rule" aria-hidden="true"></div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./research/">Explore Research &rarr;</a>
+            <a class="btn btn-secondary" href="./people/">Meet Us</a>
+          </div>
         </div>
       </div>
     </section>
@@ -408,7 +498,7 @@
         return trimmed;
       }
 
-      // 1. Hydrate hero metadata from data.js
+      // 1. Hydrate hero metadata from data.js (preserves Monograph italic styling)
       const meta = LAB_DATA.meta || {};
       const heroInst = document.getElementById("hero-institute");
       if (heroInst && meta.institute) {
@@ -416,7 +506,14 @@
       }
       const heroTitle = document.getElementById("hero-title");
       if (heroTitle && meta.labName) {
-        heroTitle.textContent = meta.labName;
+        const cleanName = String(meta.labName).trim();
+        if (/^learning\s+(and|&)\s+decisions\s+lab$/i.test(cleanName)) {
+          heroTitle.innerHTML =
+            'Learning <span class="monograph-conj">and</span><br>' +
+            '<em class="monograph-accent">Decisions</em> Lab';
+        } else {
+          heroTitle.textContent = cleanName;
+        }
       }
 
       // 2. Render Compact Lab Snapshot Strip

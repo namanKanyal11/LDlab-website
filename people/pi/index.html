@@ -312,9 +312,8 @@
 
       const linksHtml =
         profileLinkBtn("Google Scholar", pi.scholar) +
-        profileLinkBtn("DBLP", pi.dblp) +
-        profileLinkBtn("GitHub", pi.github) +
-        profileLinkBtn("CV (PDF)", pi.cvUrl);
+        profileLinkBtn("Homepage", pi.Homepage) +
+        profileLinkBtn("LinkedIn", pi.linkedin) 
 
       const interests = Array.isArray(pi.interests) ? pi.interests.filter(Boolean) : [];
       const interestsHtml = interests

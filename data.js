@@ -209,50 +209,23 @@ const LAB_DATA = {
   /* ---------------- People (Student cards link to their personal webpages) ---------------- */
   people: {
     pi: {
-      name: "Dr. [PI Name]",
+      name: "Dr. Vivek Deulkar",
       role: "Assistant Professor · Principal Investigator",
-      department: "Department of [Department Name], IISER Bhopal",
-      office: "[Room XXX, Academic Building]",
-      email: "pi@iiserb.ac.in",
-      photo: "assets/people/avatar-default.svg",
+      department: "Department of Data Science and Engineering, IISER Bhopal",
+      office: "[Room 502, Academic Building - 5]",
+      email: "vivekdeulkar@iiserb.ac.in",
+      photo: "assets/people/pi_photo.jpg",
       shortBio:
-        "[Placeholder] Research spans reinforcement learning theory, constrained decision-making, and multi-agent systems.",
+        "My research interests are decision-making in dynamic and uncertain environments- reinforcement learning, optimization and control with application focus on renewable integration, electricity markets, and applying artificial intelligence to energy systems.",
       bioParagraphs: [
-        "[Placeholder] Dr. [PI Name] leads the Learning and Decisions Lab at the Indian Institute of Science Education and Research, Bhopal. Replace this paragraph with the PI's actual biography and research vision.",
-        "[Placeholder] Prior to joining IISER Bhopal, [PI Name] worked on sequential decision theory, online learning, and safe control in academic and/or postdoctoral roles."
+        "[Placeholder] Dr. Vivek Deulkar leads the Learning and Decisions Lab at the Indian Institute of Science Education and Research, Bhopal. He works at the intersection of machine learning, reinforcement learning, operations research, and decision sciences for intelligent, data-driven, stochastic resource-constrained systems, with a focus on multi-agent interactions and learning-based control. The application focus is on renewable integration and electricity markets."
       ],
-      interests: ["Reinforcement Learning", "Bandits", "Safe RL", "Multi-Agent Systems", "Control Theory"],
-      scholar: "",
-      dblp: "",
-      github: "",
-      cvUrl: "",
-      education: [
-        { period: "[YYYY–YYYY]", degree: "Ph.D. in [Field]", institution: "[University Name]" },
-        { period: "[YYYY–YYYY]", degree: "M.Tech / M.S. in [Field]", institution: "[Institute Name]" },
-        { period: "[YYYY–YYYY]", degree: "B.Tech / B.S. in [Field]", institution: "[Institute Name]" }
-      ],
-      experience: [
-        { period: "[YYYY–Present]", role: "Assistant Professor", place: "IISER Bhopal" },
-        { period: "[YYYY–YYYY]", role: "Postdoctoral Fellow", place: "[Institution Name]" }
-      ],
-      awards: [
-        { year: "[YYYY]", title: "[Award / Fellowship Name Placeholder]" },
-        { year: "[YYYY]", title: "[Grant / Best Paper Recognition Placeholder]" }
-      ],
-      selectedPaperIds: [
-        "placeholder2026safeoffline",
-        "placeholder2025bandits",
-        "placeholder2025marl",
-        "placeholder2024control"
-      ],
-      teaching: [
-        { code: "[CS/DS XXX]", title: "Introduction to Reinforcement Learning", term: "[Fall / Spring YYYY]" },
-        { code: "[CS/DS XXX]", title: "Probability & Sequential Decision Theory", term: "[Fall / Spring YYYY]" },
-        { code: "[CS/DS XXX]", title: "Topics in Online Learning & Bandits", term: "[Reading Course]" }
-      ],
-      prospectiveNote:
-        "Interested in PhD, MTech, BS-MS thesis projects, or summer internships? Review the lab's recent papers and submit your details through the Contact page."
-    },
+      // interests: ["Reinforcement Learning", "Bandits", "Safe RL", "Multi-Agent Systems", "Control Theory"],
+      scholar: "https://scholar.google.com/citations?user=sfjYZBwAAAAJ&hl=en",
+      Homepage: "https://vivekdeulkar.github.io/",
+      linkedin: "https://www.linkedin.com/in/vivekdeulkar/",
+      // cvUrl: "",
+     },
 
     phd: [
       {

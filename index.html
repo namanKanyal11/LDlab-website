@@ -51,16 +51,17 @@
 
   <!-- Home page scoped styles (reuses shared CSS variables from style.css) -->
   <style>
-    /* Editorial Monograph Hero — fills the initial viewport cleanly above the stats strip */
+    /* Editorial Monograph Hero — fills the initial viewport cleanly on desktop above the stats strip */
     .hero-editorial.hero-monograph {
       min-height: calc(100vh - var(--nav-height, 68px));
       min-height: calc(100svh - var(--nav-height, 68px));
       display: flex;
       align-items: center;
       text-align: left;
-      padding-block: clamp(2.5rem, 6vh, 4.5rem);
+      padding-block: clamp(2rem, 6vh, 4.5rem);
       border-bottom: 1px solid var(--border);
       background: var(--bg);
+      overflow-x: clip;
     }
 
     .hero-monograph .container {
@@ -68,21 +69,24 @@
     }
 
     .monograph-inner {
-      max-width: 860px;
+      width: 100%;
+      max-width: 1040px;
+      min-width: 0;
       padding-bottom: clamp(0.75rem, 2.5vh, 1.75rem);
     }
 
     .monograph-kicker {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.75rem;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: clamp(0.68rem, 1.8vw, 0.78rem);
       font-weight: 500;
-      letter-spacing: 0.1em;
+      line-height: 1.45;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin: 0 0 clamp(1.25rem, 2.8vh, 2rem);
+      margin: 0 0 clamp(1.1rem, 2.8vh, 2rem);
     }
 
     .monograph-kicker::before {
@@ -93,14 +97,17 @@
       flex-shrink: 0;
     }
 
+    /* Scales cleanly from 2.25rem on small phones up to 8rem on PC (1280px+) */
     .monograph-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.85rem, 88vw, 8rem);
+      font-size: clamp(2.25rem, 10vw, 8rem);
       font-weight: 500;
       line-height: 1.04;
       letter-spacing: -0.028em;
       color: var(--text);
       margin: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
     }
 
     .monograph-conj {
@@ -118,15 +125,7 @@
       width: 64px;
       height: 1px;
       background: var(--border-strong);
-      margin: clamp(1.5rem, 3.2vh, 2.25rem) 0 clamp(1.15rem, 2.4vh, 1.6rem);
-    }
-
-    .monograph-deck {
-      font-size: clamp(1.02rem, 1.35vw, 1.16rem);
-      line-height: 1.68;
-      color: var(--text-muted);
-      max-width: 56ch;
-      margin: 0 0 clamp(1.75rem, 3.6vh, 2.5rem);
+      margin: clamp(1.35rem, 3.2vh, 2.25rem) 0 clamp(1.25rem, 2.6vh, 1.85rem);
     }
 
     .hero-monograph .hero-actions {
@@ -270,6 +269,7 @@
       line-height: 1.6;
       color: var(--text);
       margin: 0;
+      overflow-wrap: break-word;
     }
 
     .news-inline-link {
@@ -326,6 +326,31 @@
     }
 
     /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .stat-item {
+        padding: 0.9rem 0.75rem;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero-editorial.hero-monograph {
+        min-height: 0;
+        padding-block: clamp(2.25rem, 6vw, 3.5rem);
+      }
+
+      .monograph-inner {
+        padding-bottom: 0;
+      }
+
+      .monograph-kicker {
+        margin-bottom: 0.75rem;
+      }
+
+      .monograph-rule {
+        margin: 1rem 0 1.2rem;
+      }
+    }
+
     @media (max-width: 760px) {
       .editorial-entry {
         grid-template-columns: 1fr;
@@ -336,6 +361,10 @@
     @media (max-width: 720px) {
       .stats-strip {
         grid-template-columns: 1fr;
+      }
+
+      .stat-item {
+        padding: 0.9rem 1rem;
       }
 
       .stat-item + .stat-item {
@@ -359,11 +388,37 @@
       }
     }
 
+    @media (max-width: 600px) {
+      .monograph-kicker {
+        gap: 0.6rem;
+        letter-spacing: 0.05em;
+      }
+
+      .monograph-kicker::before {
+        width: 18px;
+      }
+
+      .monograph-title {
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+
+      .monograph-rule {
+        width: 48px;
+      }
+    }
+
     @media (max-width: 480px) {
       .hero-monograph .hero-actions {
         flex-direction: column;
         align-items: stretch;
+        width: 100%;
         max-width: 280px;
+      }
+
+      .hero-monograph .hero-actions .btn {
+        justify-content: center;
+        text-align: center;
       }
     }
   </style>
@@ -381,8 +436,8 @@
             Indian Institute of Science Education and Research, Bhopal
           </p>
           <h1 class="monograph-title" id="hero-title">
-            Learning <span class="monograph-conj">and</span><br>
-            <em class="monograph-accent">Decision</em> Lab
+            Learning <span class="monograph-conj">&</span><br>
+            <em class="monograph-accent">Decisions</em> Lab
           </h1>
           <div class="monograph-rule" aria-hidden="true"></div>
           <div class="hero-actions">
@@ -507,10 +562,11 @@
       const heroTitle = document.getElementById("hero-title");
       if (heroTitle && meta.labName) {
         const cleanName = String(meta.labName).trim();
-        if (/^learning\s+(and|&)\s+decisions\s+lab$/i.test(cleanName)) {
+        const match = cleanName.match(/^learning\s+(and|&)\s+(decisions?)\s+lab$/i);
+        if (match) {
           heroTitle.innerHTML =
-            'Learning <span class="monograph-conj">and</span><br>' +
-            '<em class="monograph-accent">Decisions</em> Lab';
+            'Learning <span class="monograph-conj">' + esc(match[1]) + '</span><br>' +
+            '<em class="monograph-accent">' + esc(match[2]) + '</em> Lab';
         } else {
           heroTitle.textContent = cleanName;
         }

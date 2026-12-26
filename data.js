@@ -11,7 +11,7 @@
 const LAB_DATA = {
   /* ---------------- Lab Metadata (Navbar, Footer, Contact) ---------------- */
   meta: {
-    labName: "Learning and Decisions Lab",
+    labName: "Learning & Decisions Lab",
     shortName: "LDS",
     tagline: "Reinforcement Learning, Sequential Decision-Making & Adaptive Control",
     institute: "Indian Institute of Science Education and Research, Bhopal",

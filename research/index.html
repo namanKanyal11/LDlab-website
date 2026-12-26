@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research — Learning and Decisions Lab | IISER Bhopal</title>
+  <title>Research — Learning and Decisions Lab — IISER Bhopal</title>
   <meta
     name="description"
-    content="Core research areas, active projects, and lab resources at the Learning and Decisions Lab, IISER Bhopal — offline and safe RL, multi-agent coordination, bandits, and sequential control."
+    content="Research themes at the Learning and Decisions Lab, IISER Bhopal: control and dynamical systems, machine learning and reinforcement learning, optimization, stochastic systems, and system degradation modeling."
   >
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fc">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf8">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
 
-  <meta property="og:title" content="Research — Learning and Decisions Lab">
+  <meta property="og:title" content="Research — Learning and Decisions Lab — IISER Bhopal">
   <meta
     property="og:description"
-    content="Explore the core research areas and active projects of the Learning and Decisions Lab at IISER Bhopal."
+    content="Core research themes and lab resources at the Learning and Decisions Lab, IISER Bhopal."
   >
   <meta property="og:type" content="website">
 
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 
-  <!-- Optional editorial typography with graceful system fallbacks if offline -->
+  <!-- IBM Plex Suite with graceful system fallbacks if offline -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -48,254 +48,216 @@
 
   <link rel="stylesheet" href="../style.css">
 
-  <!-- Research page scoped styles (reuses shared tokens from ../style.css) -->
+  <!-- Research page scoped styles -->
   <style>
-    .pillars-section {
-      padding-block: 0.75rem 3rem;
+    /* Compact page header without subtitle or jump buttons */
+    .research-page-header {
+      padding-bottom: 1.75rem;
     }
 
-    .editorial-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: clamp(1.75rem, 4vw, 3.25rem);
-      align-items: center;
-      padding-block: clamp(2rem, 4.5vw, 3.1rem);
-      border-bottom: 1px solid var(--border);
+    .research-page-header h1 {
+      margin-bottom: 0;
     }
 
-    .editorial-row + .editorial-row {
-      border-top: none; /* Prevent double line with shared style.css rule */
+    /* Research topic editorial rows (extends .editorial-row from style.css) */
+    .research-themes-section {
+      padding-block: 1.25rem 3.5rem;
     }
 
-    .editorial-row:first-child {
+    .research-row {
+      scroll-margin-top: calc(var(--nav-height) + 28px);
+    }
+
+    .research-row:first-child {
       padding-top: 1.5rem;
     }
 
-    .editorial-row:last-child {
-      border-bottom: none;
+    .research-row:last-child {
+      padding-bottom: 0.5rem;
     }
 
-    .editorial-row.is-reversed .editorial-media {
-      order: -1;
-    }
-
-    .editorial-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-      max-width: 54ch;
-    }
-
-    .editorial-copy h2 {
+    .topic-heading {
       font-family: var(--font-serif);
-      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-size: clamp(1.45rem, 2.3vw, 1.85rem);
       font-weight: 600;
-      line-height: 1.18;
-      margin: 0;
-    }
-
-    .pillar-summary {
-      font-size: 1rem;
-      line-height: 1.7;
-      color: var(--text-muted);
-      margin: 0.2rem 0 0;
-    }
-
-    .pillar-questions {
-      margin-top: 0.65rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .pillar-questions-label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-    }
-
-    .pillar-questions ul {
-      margin: 0;
-      padding-left: 1.15rem;
-      display: grid;
-      gap: 0.35rem;
-      font-size: 0.91rem;
-      line-height: 1.55;
+      line-height: 1.22;
+      margin: 0 0 0.85rem;
       color: var(--text);
     }
 
-    .editorial-media {
+    .topic-summary {
+      font-size: 0.99rem;
+      line-height: 1.72;
+      color: var(--text);
+      margin: 0 0 1.2rem;
+    }
+
+    .topic-summary:last-child {
+      margin-bottom: 0;
+    }
+
+    .topic-focus-list {
+      list-style: none;
+      margin: 0 0 1.25rem;
+      padding: 0;
+      display: grid;
+      gap: 0.42rem;
+    }
+
+    .topic-focus-list:last-child {
+      margin-bottom: 0;
+    }
+
+    .topic-focus-list li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .topic-focus-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      background: var(--accent);
+    }
+
+    /* Custom Image Frame */
+    .research-figure {
+      margin: 0;
+    }
+
+    .research-media-frame {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      background: var(--surface);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
     }
 
-    .editorial-media svg,
-    .editorial-media img {
-      display: block;
+    .research-img {
       width: 100%;
       height: 100%;
-    }
-
-    .editorial-media img {
       object-fit: cover;
+      display: block;
     }
 
-    /* Active Projects — plain, unboxed classic academic list */
-    .projects-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      max-width: 74ch;
+    /* Fallback display if a custom image file hasn't been added yet */
+    .research-media-frame.is-missing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      border-style: dashed;
+      border-color: var(--border-strong);
+      background: var(--surface);
     }
 
-    .project-item {
-      padding-block: 1.25rem;
+    .research-media-frame.is-missing .research-img {
+      display: none;
+    }
+
+    .media-fallback-label {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 34ch;
+    }
+
+    .research-media-frame.is-missing .media-fallback-label {
+      display: block;
+    }
+
+    .media-fallback-path {
+      display: inline-block;
+      margin-top: 0.4rem;
+      padding: 0.18rem 0.48rem;
+      border-radius: 3px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.74rem;
+      word-break: break-all;
+    }
+
+    .research-caption {
+      margin-top: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Compute & Lab Resources */
+    .resources-section .section-head {
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border);
     }
 
-    .project-item:first-child {
-      padding-top: 0.15rem;
+    .resources-section .section-head h2 {
+      margin: 0;
     }
 
-    .project-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
     }
 
-    .project-title {
-      margin: 0 0 0.35rem;
-      font-size: 1.12rem;
+    .resource-card.is-compact {
+      justify-content: center;
+      padding: 1.35rem 1.5rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    .resource-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
       font-weight: 600;
       line-height: 1.35;
-      letter-spacing: -0.01em;
+      margin: 0;
       color: var(--text);
     }
 
-    .project-status {
-      font-size: 0.92rem;
-      font-weight: 400;
-      font-style: italic;
-      color: var(--text-muted);
-      margin-left: 0.2rem;
+    .resource-card.is-compact h3 {
+      font-size: 1.12rem;
+      line-height: 1.4;
     }
 
-    .project-summary {
-      font-size: 0.96rem;
-      line-height: 1.65;
-      color: var(--text-muted);
-      margin: 0 0 0.45rem;
+    .resource-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+      color: var(--accent);
     }
 
-    .project-meta {
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .project-meta .meta-sep {
-      margin-inline: 0.45rem;
-      opacity: 0.55;
-    }
-
-    .project-meta a {
-      font-weight: 500;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    /* Compute & Resources Callout */
-    .resources-card {
-      padding: clamp(1.5rem, 3vw, 2rem);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: 1.5rem 2.5rem;
-      align-items: start;
-    }
-
-    .resources-card h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.4rem, 2.2vw, 1.75rem);
-      margin: 0 0 0.45rem;
-    }
-
-    .resources-card p {
-      font-size: 0.94rem;
-      line-height: 1.65;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .resources-list {
-      margin: 0;
-      padding-left: 1.2rem;
-      display: grid;
-      gap: 0.55rem;
+    .resource-card p {
       font-size: 0.93rem;
-      line-height: 1.55;
-      color: var(--text);
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin: 0.15rem 0 0;
     }
 
-    /* Bottom Explore Strip */
-    .explore-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem 1.5rem;
-      padding: 1.6rem 1.85rem;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-      background-image: radial-gradient(
-        ellipse 60% 100% at 100% 0%,
-        var(--accent-soft) 0%,
-        transparent 70%
-      );
-    }
+    @media (max-width: 760px) {
+      .research-themes-section {
+        padding-block: 1rem 2.75rem;
+      }
 
-    .explore-strip p {
-      max-width: 56ch;
-      font-size: 0.95rem;
-      color: var(--text);
-      margin: 0;
-    }
-
-    .explore-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    @media (max-width: 820px) {
       .editorial-row {
-        grid-template-columns: 1fr;
-        gap: 1.35rem;
-      }
-
-      .editorial-row.is-reversed .editorial-media {
-        order: 0;
-      }
-
-      .editorial-copy {
-        max-width: none;
-      }
-
-      .resources-card {
-        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding-block: 2rem;
       }
     }
   </style>
@@ -305,46 +267,26 @@
   <header id="site-header"></header>
 
   <main id="main-content">
-    <!-- Page Header (no jump buttons, no eyebrow text) -->
-    <section class="page-header" aria-labelledby="page-title">
+    <!-- Page Header -->
+    <section class="page-header research-page-header" aria-labelledby="research-page-title">
       <div class="container">
-        <h1 id="page-title">Research Directions</h1>
+        <h1 id="research-page-title">Our Research Themes
+        </h1>
       </div>
     </section>
 
-    <!-- Research Pillars (reads LAB_DATA.researchAreas — no tags, no related-project buttons) -->
-    <section class="section pillars-section" aria-label="Research pillars">
-      <div class="container" id="research-pillars-mount"></div>
+    <!-- Research Themes (Alternating Editorial Rows with Custom Images) -->
+    <section class="section research-themes-section" aria-label="Research themes">
+      <div class="container" id="research-themes-list"></div>
     </section>
 
-    <!-- Active Projects (reads LAB_DATA.projects — plain unboxed list) -->
-    <section class="section" id="projects-section" aria-labelledby="projects-heading" hidden>
+    <!-- Compute & Lab Resources -->
+    <section class="section resources-section" aria-labelledby="resources-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="projects-heading">Active Projects</h2>
+          <h2 id="resources-heading">Compute &amp; Lab Resources</h2>
         </div>
-        <ul class="projects-list" id="projects-mount"></ul>
-      </div>
-    </section>
-
-    <!-- Compute & Lab Resources (reads LAB_DATA.resources) -->
-    <section class="section" id="resources-section" aria-labelledby="resources-heading" hidden>
-      <div class="container" id="resources-mount"></div>
-    </section>
-
-    <!-- Site-wide Next Steps Strip -->
-    <section class="section" aria-label="Explore interactive demo and publications">
-      <div class="container">
-        <div class="explore-strip">
-          <p>
-            <strong>See these ideas in motion.</strong> Try Value Iteration directly in the
-            browser or browse our full list of papers and preprints.
-          </p>
-          <div class="explore-actions">
-            <a class="btn btn-primary btn-sm" href="../play/">Open RL Playground &rarr;</a>
-            <a class="btn btn-secondary btn-sm" href="../publications/">Browse Publications</a>
-          </div>
-        </div>
+        <div class="grid-3" id="resources-grid"></div>
       </div>
     </section>
   </main>
@@ -357,294 +299,255 @@
     (function () {
       "use strict";
 
-      if (typeof LAB_DATA === "undefined" || !window.LDL) return;
+      if (!window.LDL) return;
 
       const esc = LDL.escapeHtml;
       const resolve = LDL.resolve;
 
-      const areas = Array.isArray(LAB_DATA.researchAreas) ? LAB_DATA.researchAreas : [];
-      const projects = Array.isArray(LAB_DATA.projects) ? LAB_DATA.projects : [];
-      const resources = LAB_DATA.resources && typeof LAB_DATA.resources === "object"
-        ? LAB_DATA.resources
-        : null;
-
-      /* ---------- Theme-Aware SVG Diagrams matching data.js visual.value ----------
-         Supported keys: "offline-safe" | "multi-agent" | "bandits" | "control"
-      ----------------------------------------------------------------------------- */
-      const DIAGRAMS = {
-        "offline-safe":
-          '<svg viewBox="0 0 520 325" role="img" aria-label="Offline and safe reinforcement learning envelope diagram">' +
-          '  <rect width="520" height="325" style="fill: var(--surface-alt);"/>' +
-          '  <rect x="44" y="34" width="432" height="257" rx="14" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
-          '  <text x="68" y="64" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 11px; font-weight: 600;">OFFLINE &amp; SAFE POLICY ENVELOPE</text>' +
-          '  <!-- Hazard zone -->' +
-          '  <path d="M242 268 Q314 196 452 178 V268 Z" style="fill: var(--trap-soft); stroke: var(--trap); stroke-width: 1.6; stroke-dasharray: 5 4;"/>' +
-          '  <text x="378" y="242" text-anchor="middle" style="fill: var(--trap); font-family: var(--font-mono); font-size: 11px; font-weight: 700;">COST &gt; δ</text>' +
-          '  <!-- Safe feasible band -->' +
-          '  <path d="M68 188 Q186 122 308 122 T452 94 V166 Q336 168 228 214 T68 242 Z" style="fill: var(--start-soft); stroke: var(--start); stroke-width: 1.5; stroke-dasharray: 4 4;"/>' +
-          '  <text x="112" y="152" style="fill: var(--start); font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;">SAFE ENVELOPE</text>' +
-          '  <!-- Constrained optimal policy path -->' +
-          '  <path d="M76 218 Q198 158 310 144 T442 126" fill="none" style="stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round;"/>' +
-          '  <circle cx="76" cy="218" r="6" style="fill: var(--start); stroke: var(--surface); stroke-width: 2;"/>' +
-          '  <circle cx="256" cy="156" r="5" style="fill: var(--accent);"/>' +
-          '  <circle cx="442" cy="126" r="7" style="fill: var(--reward); stroke: var(--surface); stroke-width: 2;"/>' +
-          '  <!-- Axes -->' +
-          '  <line x1="68" y1="268" x2="452" y2="268" style="stroke: var(--border-strong); stroke-width: 1.8;"/>' +
-          '  <line x1="68" y1="88" x2="68" y2="268" style="stroke: var(--border-strong); stroke-width: 1.8;"/>' +
-          "</svg>",
-
-        "multi-agent":
-          '<svg viewBox="0 0 520 325" role="img" aria-label="Multi-agent coordination and equilibrium network diagram">' +
-          '  <rect width="520" height="325" style="fill: var(--surface-alt);"/>' +
-          '  <rect x="44" y="34" width="432" height="257" rx="14" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
-          '  <text x="68" y="60" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 11px; font-weight: 600;">DECENTRALIZED COORDINATION</text>' +
-          '  <circle cx="260" cy="172" r="88" fill="none" style="stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 5 5;"/>' +
-          '  <!-- Connecting edges -->' +
-          '  <g style="stroke: var(--accent); stroke-width: 2;" opacity="0.5">' +
-          '    <line x1="260" y1="104" x2="260" y2="142"/>' +
-          '    <line x1="260" y1="240" x2="260" y2="202"/>' +
-          '    <line x1="168" y1="172" x2="230" y2="172"/>' +
-          '    <line x1="352" y1="172" x2="290" y2="172"/>' +
-          '  </g>' +
-          '  <!-- Curved interaction arcs -->' +
-          '  <path d="M282 90 Q344 98 370 150" fill="none" style="stroke: var(--border-strong); stroke-width: 1.8; stroke-dasharray: 4 4;"/>' +
-          '  <path d="M150 150 Q176 98 238 90" fill="none" style="stroke: var(--border-strong); stroke-width: 1.8; stroke-dasharray: 4 4;"/>' +
-          '  <path d="M370 194 Q344 246 282 254" fill="none" style="stroke: var(--border-strong); stroke-width: 1.8; stroke-dasharray: 4 4;"/>' +
-          '  <path d="M238 254 Q176 246 150 194" fill="none" style="stroke: var(--border-strong); stroke-width: 1.8; stroke-dasharray: 4 4;"/>' +
-          '  <!-- Center equilibrium -->' +
-          '  <circle cx="260" cy="172" r="29" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5;"/>' +
-          '  <text x="260" y="177" text-anchor="middle" style="fill: var(--accent); font-family: var(--font-mono); font-size: 13px; font-weight: 700;">NE*</text>' +
-          '  <!-- Agent nodes -->' +
-          '  <circle cx="260" cy="84" r="21" style="fill: var(--start-soft); stroke: var(--start); stroke-width: 2;"/>' +
-          '  <text x="260" y="89" text-anchor="middle" style="fill: var(--start); font-family: var(--font-mono); font-size: 11px; font-weight: 700;">A1</text>' +
-          '  <circle cx="378" cy="172" r="21" style="fill: var(--reward-soft); stroke: var(--reward); stroke-width: 2;"/>' +
-          '  <text x="378" y="177" text-anchor="middle" style="fill: var(--reward); font-family: var(--font-mono); font-size: 11px; font-weight: 700;">A2</text>' +
-          '  <circle cx="260" cy="260" r="21" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2;"/>' +
-          '  <text x="260" y="265" text-anchor="middle" style="fill: var(--accent); font-family: var(--font-mono); font-size: 11px; font-weight: 700;">A3</text>' +
-          '  <circle cx="142" cy="172" r="21" style="fill: var(--surface-alt); stroke: var(--border-strong); stroke-width: 2;"/>' +
-          '  <text x="142" y="177" text-anchor="middle" style="fill: var(--text); font-family: var(--font-mono); font-size: 11px; font-weight: 700;">A4</text>' +
-          "</svg>",
-
-        bandits:
-          '<svg viewBox="0 0 520 325" role="img" aria-label="Multi-armed bandit reward distributions diagram">' +
-          '  <rect width="520" height="325" style="fill: var(--surface-alt);"/>' +
-          '  <rect x="44" y="34" width="432" height="257" rx="14" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
-          '  <text x="68" y="64" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 11px; font-weight: 600;">EXPLORATION VS. EXPLOITATION</text>' +
-          '  <line x1="68" y1="234" x2="452" y2="234" style="stroke: var(--border-strong); stroke-width: 2;"/>' +
-          '  <g opacity="0.55" style="stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 4;">' +
-          '    <line x1="68" y1="184" x2="452" y2="184"/>' +
-          '    <line x1="68" y1="134" x2="452" y2="134"/>' +
-          '  </g>' +
-          '  <!-- Arm 1 -->' +
-          '  <path d="M90 234 Q112 230 130 170 Q148 230 170 234 Z" style="fill: var(--border); stroke: var(--text-muted); stroke-width: 1.5;" opacity="0.7"/>' +
-          '  <line x1="130" y1="142" x2="130" y2="174" style="stroke: var(--text-muted); stroke-width: 2.2; stroke-linecap: round;"/>' +
-          '  <line x1="118" y1="142" x2="142" y2="142" style="stroke: var(--text-muted); stroke-width: 2.2; stroke-linecap: round;"/>' +
-          '  <text x="130" y="260" text-anchor="middle" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 11px; font-weight: 600;">ARM 1</text>' +
-          '  <!-- Arm 2 (Optimal) -->' +
-          '  <path d="M210 234 Q240 228 260 116 Q280 228 310 234 Z" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2;"/>' +
-          '  <line x1="260" y1="88" x2="260" y2="122" style="stroke: var(--reward); stroke-width: 2.5; stroke-linecap: round;"/>' +
-          '  <line x1="246" y1="88" x2="274" y2="88" style="stroke: var(--reward); stroke-width: 2.5; stroke-linecap: round;"/>' +
-          '  <circle cx="260" cy="88" r="4.5" style="fill: var(--reward);"/>' +
-          '  <text x="260" y="260" text-anchor="middle" style="fill: var(--accent); font-family: var(--font-mono); font-size: 11px; font-weight: 700;">ARM 2 (π*)</text>' +
-          '  <!-- Arm 3 (Uncertain) -->' +
-          '  <path d="M336 234 Q368 228 390 156 Q412 228 444 234 Z" style="fill: var(--start-soft); stroke: var(--start); stroke-width: 1.8;"/>' +
-          '  <line x1="390" y1="104" x2="390" y2="160" style="stroke: var(--start); stroke-width: 2.2; stroke-linecap: round;"/>' +
-          '  <line x1="376" y1="104" x2="404" y2="104" style="stroke: var(--start); stroke-width: 2.2; stroke-linecap: round;"/>' +
-          '  <text x="390" y="260" text-anchor="middle" style="fill: var(--start); font-family: var(--font-mono); font-size: 11px; font-weight: 600;">ARM 3</text>' +
-          "</svg>",
-
-        control:
-          '<svg viewBox="0 0 520 325" role="img" aria-label="Sequential control gridworld and optimal policy diagram">' +
-          '  <rect width="520" height="325" style="fill: var(--surface-alt);"/>' +
-          '  <rect x="98" y="34" width="324" height="257" rx="16" style="fill: var(--surface); stroke: var(--border); stroke-width: 1.5;"/>' +
-          '  <text x="125" y="54" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;">POLICY π*(s) · SEQUENTIAL CONTROL</text>' +
-          '  <!-- Row 0 -->' +
-          '  <rect x="125" y="68" width="60" height="60" rx="9" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2;"/>' +
-          '  <rect x="195" y="68" width="60" height="60" rx="9" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2;"/>' +
-          '  <rect x="265" y="68" width="60" height="60" rx="9" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2;"/>' +
-          '  <rect x="335" y="68" width="60" height="60" rx="9" style="fill: var(--reward-soft); stroke: var(--reward); stroke-width: 2;"/>' +
-          '  <text x="365" y="102" text-anchor="middle" style="fill: var(--reward); font-family: var(--font-mono); font-size: 16px; font-weight: 700;">+1</text>' +
-          '  <!-- Row 1 -->' +
-          '  <rect x="125" y="138" width="60" height="60" rx="9" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2;"/>' +
-          '  <rect x="195" y="138" width="60" height="60" rx="9" style="fill: var(--border-strong); stroke: var(--border-strong);"/>' +
-          '  <rect x="265" y="138" width="60" height="60" rx="9" style="fill: var(--trap-soft); stroke: var(--trap); stroke-width: 1.8;"/>' +
-          '  <text x="295" y="172" text-anchor="middle" style="fill: var(--trap); font-family: var(--font-mono); font-size: 15px; font-weight: 700;">−1</text>' +
-          '  <rect x="335" y="138" width="60" height="60" rx="9" style="fill: var(--surface-alt); stroke: var(--border);"/>' +
-          '  <!-- Row 2 -->' +
-          '  <rect x="125" y="208" width="60" height="60" rx="9" style="fill: var(--start-soft); stroke: var(--start); stroke-width: 2;"/>' +
-          '  <text x="155" y="243" text-anchor="middle" style="fill: var(--start); font-family: var(--font-mono); font-size: 18px; font-weight: 700;">S</text>' +
-          '  <rect x="195" y="208" width="60" height="60" rx="9" style="fill: var(--surface-alt); stroke: var(--border);"/>' +
-          '  <rect x="265" y="208" width="60" height="60" rx="9" style="fill: var(--surface-alt); stroke: var(--border);"/>' +
-          '  <rect x="335" y="208" width="60" height="60" rx="9" style="fill: var(--surface-alt); stroke: var(--border);"/>' +
-          '  <!-- Optimal Path Trajectory -->' +
-          '  <path d="M155 212 V98 H332" fill="none" style="stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 5;"/>' +
-          '  <polygon points="338,98 327,91 327,105" style="fill: var(--accent);"/>' +
-          '  <circle cx="155" cy="168" r="4.5" style="fill: var(--accent);"/>' +
-          '  <circle cx="225" cy="98" r="4.5" style="fill: var(--accent);"/>' +
-          '  <circle cx="295" cy="98" r="4.5" style="fill: var(--accent);"/>' +
-          "</svg>"
-      };
-
-      const FALLBACK_KEYS = ["offline-safe", "multi-agent", "bandits", "control"];
-
-      function renderVisual(area, idx) {
-        const visual = area.visual && typeof area.visual === "object" ? area.visual : {};
-        const fallbackKey = DIAGRAMS[visual.value]
-          ? visual.value
-          : FALLBACK_KEYS[idx % FALLBACK_KEYS.length];
-
-        if (visual.type === "image" && visual.value && !LDL.isPlaceholderUrl(visual.value)) {
-          return (
-            '<img src="' +
-            esc(resolve(visual.value)) +
-            '" alt="' +
-            esc(area.title || "Research pillar illustration") +
-            '" loading="lazy" data-visual-fallback="' +
-            esc(fallbackKey) +
-            '">'
-          );
+      // Default 5 research themes (used automatically unless overridden in data.js)
+      const DEFAULT_THEMES = [
+        {
+          id: "control-dynamical-systems",
+          title: "Control and Dynamical Systems",
+          image: "assets/research/control.jpg",
+          imageAlt: "Control and dynamical systems research visual",
+          caption: "",
+          summary:
+            "Our work in control and dynamical systems focuses on the modeling and analysis of complex systems operating under uncertainty and physical constraints. We design robust and adaptive control methods alongside state estimation techniques to maintain reliable performance in noisy, changing environments. By integrating model predictive control (MPC) with rigorous stability, safety, and verification guarantees, we build principled controllers that behave predictably in real-world engineering systems.",
+          focusAreas: [
+            "Modeling and analysis of complex systems",
+            "Robust and adaptive control",
+            "State estimation",
+            "Model predictive control (MPC)",
+            "Stability, safety, and verification"
+          ]
+        },
+        {
+          id: "ml-reinforcement-learning",
+          title: "Machine Learning and Reinforcement Learning",
+          image: "assets/research/ml-rl.jpg",
+          imageAlt: "Machine learning and reinforcement learning research visual",
+          caption: "",
+          summary:
+            "Our research in machine learning and reinforcement learning studies sequential decision making in complex, uncertain environments. We develop both model-based and model-free RL algorithms, combining deep and representation learning with principled function approximation to handle high-dimensional state and action spaces. With an emphasis on sample-efficient and safe learning, our work bridges theoretical guarantees with dependable performance in real-world applications.",
+          focusAreas: [
+            "Sequential decision making",
+            "Model-based and model-free RL",
+            "Deep and representation learning",
+            "Function approximation",
+            "Sample-efficient and safe learning"
+          ]
+        },
+        {
+          id: "optimization-decision-making",
+          title: "Optimization and Decision Making",
+          image: "assets/research/optimization.jpg",
+          imageAlt: "Optimization and decision making research visual",
+          caption: "",
+          summary:
+            "Our work in optimization and decision making develops mathematical and algorithmic foundations across both convex and nonconvex optimization. We draw on dynamic programming and optimal control to formulate and solve complex, multi-stage problems with rigorous performance guarantees. Centered on decision making under uncertainty, this research yields principled, resilient strategies that perform reliably even when models, environments, or objectives are only partially known.",
+          focusAreas: [
+            "Convex and nonconvex optimization",
+            "Dynamic programming and optimal control",
+            "Decision making under uncertainty"
+          ]
+        },
+        {
+          id: "stochastic-data-driven-modeling",
+          title: "Stochastic Systems and Data-Driven Modeling",
+          image: "assets/research/stochastic.jpg",
+          imageAlt: "Stochastic systems and data-driven modeling research visual",
+          caption: "",
+          summary:
+            "Our research in stochastic systems and data-driven modeling uses probabilistic modeling and inference to represent uncertainty and hidden dynamics in complex environments. We develop resilient methods for learning from limited and noisy data, scaling them to analyze and coordinate networked and large-scale systems. By pairing these analytical models with simulation and digital twins, we enable accurate forecasting, validation, and testing for real-world engineering processes.",
+          focusAreas: [
+            "Probabilistic modeling and inference",
+            "Learning from limited and noisy data",
+            "Networked and large-scale systems",
+            "Simulation and digital twins"
+          ]
+        },
+        {
+          id: "system-degradation-modeling",
+          title: "Data-Driven Modeling of System Degradation",
+          image: "assets/research/degradation.jpg",
+          imageAlt: "Data-driven modeling of system degradation research visual",
+          caption: "",
+          summary:
+            "Our work in data-driven modeling of system degradation combines physics-inspired and data-driven models to characterize how complex engineering systems age under varying operating loads. We apply cycle counting and degradation modeling (e.g., rainflow-based approaches) to quantify cumulative wear and support uncertainty-aware lifetime modeling. Through direct integration with control and decision making, these models enable health-aware strategies that extend operational life while preserving safety and performance.",
+          focusAreas: [
+            "Physics-inspired and data-driven models",
+            "Cycle counting and degradation modeling (e.g., rainflow-based)",
+            "Integration with control and decision making",
+            "Uncertainty-aware lifetime modeling"
+          ]
         }
+      ];
 
-        return DIAGRAMS[fallbackKey] || DIAGRAMS["offline-safe"];
+      // Default image paths if data.js entries don't specify an image yet
+      const FALLBACK_IMAGES = [
+        "assets/research/control.jpg",
+        "assets/research/ml-rl.jpg",
+        "assets/research/optimization.jpg",
+        "assets/research/stochastic.jpg",
+        "assets/research/degradation.jpg"
+      ];
+
+      function resolveAsset(path) {
+        if (!path || typeof path !== "string") return "";
+        const trimmed = path.trim();
+        if (/^(https?:|data:|\/)/i.test(trimmed)) return trimmed;
+        return resolve(trimmed.replace(/^\.\//, ""));
       }
 
-      /* ---------- 1. Render Research Pillars (no tags, no relatedProject button) ---------- */
-      const pillarsMount = document.getElementById("research-pillars-mount");
+      function slugify(str, idx) {
+        const s = String(str || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+        return s || "topic-" + (idx + 1);
+      }
 
-      if (!areas.length) {
-        pillarsMount.innerHTML =
-          '<p class="muted" style="padding-block: 2rem;">No research areas found. Add entries to <code>LAB_DATA.researchAreas</code> in <code>data.js</code>.</p>';
-      } else {
-        pillarsMount.innerHTML = areas
-          .map(function (area, idx) {
-            const num = String(idx + 1).padStart(2, "0");
-            const reversedClass = idx % 2 === 1 ? " is-reversed" : "";
-            const questions = Array.isArray(area.keyQuestions)
-              ? area.keyQuestions.filter(Boolean)
+      // Use LAB_DATA.researchAreas (or LAB_DATA.research) if provided, else defaults
+      const dataObj = typeof LAB_DATA !== "undefined" ? LAB_DATA : {};
+      const rawThemes =
+        Array.isArray(dataObj.researchAreas) && dataObj.researchAreas.length
+          ? dataObj.researchAreas
+          : Array.isArray(dataObj.research) && dataObj.research.length
+            ? dataObj.research
+            : DEFAULT_THEMES;
+
+      const themesListEl = document.getElementById("research-themes-list");
+
+      // 1. Render Research Theme Rows (Custom Images, No SVGs, No Theme Labels)
+      themesListEl.innerHTML = rawThemes
+        .map(function (theme, idx) {
+          const id = theme.id ? String(theme.id) : slugify(theme.title, idx);
+          const isReversed = idx % 2 === 1;
+
+          const rawImgPath =
+            theme.image ||
+            FALLBACK_IMAGES[idx] ||
+            "assets/research/topic-" + (idx + 1) + ".jpg";
+          const imgSrc = resolveAsset(rawImgPath);
+          const imgAlt = theme.imageAlt || theme.title + " illustration";
+          const caption = theme.caption || "";
+
+          const summary = theme.summary || theme.description || "";
+          const focusAreas = Array.isArray(theme.focusAreas)
+            ? theme.focusAreas
+            : Array.isArray(theme.bullets)
+              ? theme.bullets
+              : [];
+          const tags = Array.isArray(theme.tags)
+            ? theme.tags
+            : Array.isArray(theme.keywords)
+              ? theme.keywords
               : [];
 
-            return (
-              '<article class="editorial-row' + reversedClass + '" id="' + esc(area.id || ("pillar-" + num)) + '">' +
-              '  <div class="editorial-copy">' +
-              "    <h2>" + esc(area.title || "Research Area") + "</h2>" +
-              (area.summary
-                ? '    <p class="pillar-summary">' + esc(area.summary) + "</p>"
-                : "") +
-              (questions.length
-                ? '    <div class="pillar-questions">' +
-                  '      <span class="pillar-questions-label">Key Questions</span>' +
-                  "      <ul>" +
-                  questions
-                    .map(function (q) {
-                      return "<li>" + esc(q) + "</li>";
-                    })
-                    .join("") +
-                  "      </ul>" +
-                  "    </div>"
-                : "") +
-              "  </div>" +
-              '  <div class="editorial-media">' +
-              renderVisual(area, idx) +
-              "  </div>" +
-              "</article>"
-            );
-          })
-          .join("");
-
-        pillarsMount.querySelectorAll("img[data-visual-fallback]").forEach(function (img) {
-          img.addEventListener("error", function () {
-            const key = img.getAttribute("data-visual-fallback") || "offline-safe";
-            if (img.parentElement) {
-              img.parentElement.innerHTML = DIAGRAMS[key] || DIAGRAMS["offline-safe"];
-            }
-          });
-        });
-      }
-
-      /* ---------- 2. Render Active Projects (plain unboxed academic list) ---------- */
-      const projectsSection = document.getElementById("projects-section");
-      const projectsMount = document.getElementById("projects-mount");
-
-      if (projects.length) {
-        projectsMount.innerHTML = projects
-          .map(function (p) {
-            const metaParts = [];
-
-            if (p.funding) {
-              metaParts.push("<span>" + esc(p.funding) + "</span>");
-            }
-
-            if (!LDL.isPlaceholderUrl(p.repo)) {
-              const repoExt = LDL.isExternalUrl(p.repo);
-              metaParts.push(
-                '<a href="' +
-                  esc(resolve(p.repo)) +
-                  '"' +
-                  (repoExt ? ' target="_blank" rel="noopener noreferrer"' : "") +
-                  ">Code" +
-                  (repoExt ? " &#8599;" : "") +
-                  "</a>"
-              );
-            }
-
-            if (!LDL.isPlaceholderUrl(p.paper)) {
-              const paperExt = LDL.isExternalUrl(p.paper);
-              metaParts.push(
-                '<a href="' +
-                  esc(resolve(p.paper)) +
-                  '"' +
-                  (paperExt ? ' target="_blank" rel="noopener noreferrer"' : "") +
-                  ">Publications" +
-                  (paperExt ? " &#8599;" : "") +
-                  "</a>"
-              );
-            }
-
-            return (
-              '<li class="project-item">' +
-              '  <h3 class="project-title">' +
-              esc(p.title || "Project") +
-              (p.status ? ' <span class="project-status">(' + esc(p.status) + ")</span>" : "") +
-              "</h3>" +
-              (p.summary ? '  <p class="project-summary">' + esc(p.summary) + "</p>" : "") +
-              (metaParts.length
-                ? '  <p class="project-meta">' +
-                  metaParts.join('<span class="meta-sep" aria-hidden="true">&middot;</span>') +
-                  "</p>"
-                : "") +
-              "</li>"
-            );
-          })
-          .join("");
-
-        projectsSection.hidden = false;
-      }
-
-      /* ---------- 3. Render Compute & Lab Resources ---------- */
-      const resourcesSection = document.getElementById("resources-section");
-      const resourcesMount = document.getElementById("resources-mount");
-
-      if (resources && (resources.title || resources.description || (resources.items && resources.items.length))) {
-        const items = Array.isArray(resources.items) ? resources.items.filter(Boolean) : [];
-        resourcesMount.innerHTML =
-          '<div class="resources-card">' +
-          "  <div>" +
-          '    <h2 id="resources-heading">' + esc(resources.title || "Compute & Lab Resources") + "</h2>" +
-          (resources.description ? "<p>" + esc(resources.description) + "</p>" : "") +
-          "  </div>" +
-          (items.length
-            ? '<ul class="resources-list">' +
-              items
-                .map(function (item) {
-                  return "<li>" + esc(item) + "</li>";
+          const focusHtml = focusAreas.length
+            ? '<ul class="topic-focus-list">' +
+              focusAreas
+                .map(function (pt) {
+                  return "<li>" + esc(pt) + "</li>";
                 })
                 .join("") +
               "</ul>"
-            : "") +
-          "</div>";
+            : "";
 
-        resourcesSection.hidden = false;
-      }
+          const tagsHtml = tags.length
+            ? '<div class="pill-group">' +
+              tags
+                .map(function (t) {
+                  return '<span class="tag">' + esc(t) + "</span>";
+                })
+                .join("") +
+              "</div>"
+            : "";
+
+          const captionHtml = caption
+            ? '<figcaption class="research-caption">' + esc(caption) + "</figcaption>"
+            : "";
+
+          return (
+            '<article class="editorial-row research-row' +
+            (isReversed ? " is-reversed" : "") +
+            '" id="' +
+            esc(id) +
+            '">' +
+            '  <div class="editorial-body">' +
+            '    <h2 class="topic-heading">' + esc(theme.title) + "</h2>" +
+            (summary ? '    <p class="topic-summary">' + esc(summary) + "</p>" : "") +
+            focusHtml +
+            tagsHtml +
+            "  </div>" +
+            '  <div class="editorial-media">' +
+            '    <figure class="research-figure">' +
+            '      <div class="research-media-frame">' +
+            '        <img class="research-img" src="' +
+            esc(imgSrc) +
+            '" alt="' +
+            esc(imgAlt) +
+            '" loading="lazy" decoding="async" data-expected-path="' +
+            esc(rawImgPath) +
+            '">' +
+            '        <div class="media-fallback-label">' +
+            "          Add custom image at:<br>" +
+            '          <span class="media-fallback-path">' + esc(rawImgPath) + "</span>" +
+            "        </div>" +
+            "      </div>" +
+            captionHtml +
+            "    </figure>" +
+            "  </div>" +
+            "</article>"
+          );
+        })
+        .join("");
+
+      // Gracefully show the expected image path if a custom image file isn't added yet
+      themesListEl.querySelectorAll(".research-img").forEach(function (img) {
+        img.addEventListener("error", function () {
+          const frame = img.closest(".research-media-frame");
+          if (frame) frame.classList.add("is-missing");
+        });
+      });
+
+      // 2. Render Compute & Lab Resources (reads LAB_DATA.resources if present)
+      const resourcesEl = document.getElementById("resources-grid");
+      const DEFAULT_RESOURCES = [
+        {
+          title: "GPU servers for ML, optimization and large-scale simulation",
+          meta: "Compute Infrastructure"
+        },
+        {
+          title: "Simulation datasets and public research datasets",
+          meta: "Simulation & Digital Twins"
+        },
+        {
+          title: "MATLAB/Simulink, Python and other toolchains",
+          meta: "Open Code & Reproducibility"
+        }
+      ];
+
+      const resources =
+        Array.isArray(dataObj.resources) && dataObj.resources.length
+          ? dataObj.resources
+          : DEFAULT_RESOURCES;
+
+      resourcesEl.innerHTML = resources
+        .map(function (res) {
+          const meta = res.meta || res.subtitle || res.spec || "";
+          const desc = res.description || res.text || res.details || "";
+          const compactClass = desc ? "" : " is-compact";
+          return (
+            '<div class="card resource-card' + compactClass + '">' +
+            (meta ? '  <span class="resource-meta">' + esc(meta) + "</span>" : "") +
+            "  <h3>" + esc(res.title || res.name) + "</h3>" +
+            (desc ? "  <p>" + esc(desc) + "</p>" : "") +
+            "</div>"
+          );
+        })
+        .join("");
     })();
   </script>
 </body>

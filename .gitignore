@@ -1,0 +1,41 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*~
+.directory
+
+# Editor & IDE files
+# Keeps machine-specific Live Server ports/settings from clashing across PCs/worktrees
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+
+# Logs, temp files, and manual backups
+*.log
+*.tmp
+*.bak
+*.orig
+*.copy
+
+# Secrets / local environment files (good safety habit)
+.env
+.env.*
+*.local
+
+# Optional: uncomment if you store raw design/poster drafts locally inside the repo
+# drafts/
+# raw-assets/
+# *.psd
+# *.ai
+# *.fig
+# *.sketch

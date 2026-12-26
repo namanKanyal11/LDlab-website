@@ -34,14 +34,12 @@ const LAB_DATA = {
   about: {
     heading: "About the Lab",
     paragraphs: [
-      "The Learning and Decisions Lab at IISER Bhopal studies how agents learn to make reliable sequential decisions under uncertainty. Our work sits at the intersection of reinforcement learning, online learning, probability, and control, pairing mathematical analysis with focused empirical experiments.",
-      "Members of the group work across theoretical and applied questions—from regret guarantees in structured bandits and safe offline policy learning to decentralized coordination among interacting agents—supported by weekly reading groups and open discussions."
+      "The Learning and Decision Sciences (LDS) lab develops models, algorithms and control strategies to make intelligent decisions in complex, uncertain and dynamic systems. We combine ideas from control theory, optimization, stochastic modeling and machine learning, with a focus on principled methods and rigorous validation through analysis and simulation."
     ],
     vision: {
       heading: "Our Vision",
       paragraphs: [
-        "We aim to build decision-making methods whose behavior is understandable, provably sound, and dependable outside controlled simulations. Rather than treating theory and practice as separate tracks, we use careful analysis to guide algorithm design and honest testing to see where assumptions break down.",
-        "Long term, the lab seeks to train independent researchers who ask sharp questions, write clearly, and contribute lasting ideas to both foundational machine learning and real-world scientific and engineering systems."
+        "We aim to advance the science of learning. control and decision making for complex systems, and to translate it into practical solutions that are safe, efficient, resilient and broadly beneficial to society."
       ]
     }
   },
@@ -96,76 +94,59 @@ const LAB_DATA = {
   ----------------------------------------------------------------------------------- */
   researchAreas: [
     {
-      id: "offline-safe-rl",
+      id: "Control and Dynamical Systems",
       code: "π₁",
-      title: "Offline & Safe Reinforcement Learning",
+      title: "Control and Dynamical Systems",
       summary:
-        "[Placeholder] Studying how agents learn reliable, constraint-satisfying policies from logged datasets without unsafe online trial-and-error.",
-      tags: ["Offline RL", "Safe RL", "Constrained MDPs"],
-      keyQuestions: [
-        "How do we enforce hard safety bounds under distribution shift?",
-        "Can conservative value estimation scale with scarce demonstration data?"
-      ],
-      visual: {
-        type: "svg",
-        value: "offline-safe"
-      },
-      relatedProject: "Constraint-Aware Offline Policy Evaluation",
-      featured: true
+        "Our work in control and dynamical systems focuses on the modeling and analysis of complex systems operating under uncertainty and physical constraints. We design robust and adaptive control methods alongside state estimation techniques to maintain reliable performance in noisy, changing environments. By integrating model predictive control (MPC) with rigorous stability, safety, and verification guarantees, we build principled controllers that behave predictably in real-world engineering systems.",
+      // tags: ["Offline RL", "Safe RL", "Constrained MDPs"],
+      image: "assets/research/control-dynamical-systems.webp",
+      // relatedProject: "Constraint-Aware Offline Policy Evaluation",
+      // featured: true
     },
     {
-      id: "multi-agent-rl",
+      id: "Machine Learning and Reinforcement Learning",
       code: "π₂",
-      title: "Multi-Agent Coordination & Game Theory",
+      title: "Machine Learning and Reinforcement Learning",
       summary:
-        "[Placeholder] Investigating decentralized learning, equilibrium computation, and communication protocols among cooperating or competing agents.",
-      tags: ["Multi-Agent", "Game Theory", "Decentralized Control"],
-      keyQuestions: [
-        "When do independent learners converge to socially desirable equilibria?",
-        "How can agents coordinate reliably under partial observability and delays?"
-      ],
-      visual: {
-        type: "svg",
-        value: "multi-agent"
-      },
-      relatedProject: "Decentralized MARL Under Communication Budgets",
-      featured: true
+        "Our research in machine learning and reinforcement learning studies sequential decision making in complex, uncertain environments. We develop both model-based and model-free RL algorithms, combining deep and representation learning with principled function approximation to handle high-dimensional state and action spaces. With an emphasis on sample-efficient and safe learning, our work bridges theoretical guarantees with dependable performance in real-world applications.",
+      // tags: ["Multi-Agent", "Game Theory", "Decentralized Control"],
+      image: "assets/research/ml-rl.webp",
+      // relatedProject: "Decentralized MARL Under Communication Budgets",
+      // featured: true
     },
     {
-      id: "bandits-theory",
+      id: "Optimization and Decision Making",
       code: "π₃",
-      title: "Bandits & Theoretical Foundations",
+      title: "Optimization and Decision Making",
       summary:
-        "[Placeholder] Developing finite-sample regret guarantees, exploration strategies, and statistical lower bounds for structured sequential decision problems.",
-      tags: ["Bandits", "Theory", "Exploration"],
-      keyQuestions: [
-        "What exploration bonuses remain optimal under heavy-tailed rewards?",
-        "How does problem geometry tighten sample-complexity bounds?"
-      ],
-      visual: {
-        type: "svg",
-        value: "bandits"
-      },
-      relatedProject: "Minimax Rates for Structured Non-Stationary Bandits",
-      featured: true
+        "Our work in optimization and decision making develops mathematical and algorithmic foundations across both convex and nonconvex optimization. We draw on dynamic programming and optimal control to formulate and solve complex, multi-stage problems with rigorous performance guarantees. Centered on decision making under uncertainty, this research yields principled, resilient strategies that perform reliably even when models, environments, or objectives are only partially known.",
+      // tags: ["Bandits", "Theory", "Exploration"],
+      image: "assets/research/optimization-decision-making.webp",
+      // relatedProject: "Minimax Rates for Structured Non-Stationary Bandits",
+      // featured: true
     },
     {
-      id: "sequential-control",
+      id: "Stochastic Systems and Data- Driven Modeling",
       code: "π₄",
-      title: "Sequential Control & Decision Systems",
+      title: "Stochastic Systems and Data- Driven Modeling",
       summary:
-        "[Placeholder] Bridging theory and practice in adaptive resource allocation, queueing control, and closed-loop physical or scientific systems.",
-      tags: ["Control", "Planning", "Applications"],
-      keyQuestions: [
-        "How can learned policies stay interpretable for domain practitioners?",
-        "How do we adapt swiftly when environment dynamics drift over time?"
-      ],
-      visual: {
-        type: "svg",
-        value: "control"
-      },
-      relatedProject: "Adaptive Scheduling with Feedback-Aware Policies",
-      featured: false
+        "Our research in stochastic systems and data-driven modeling uses probabilistic modeling and inference to represent uncertainty and hidden dynamics in complex environments. We develop resilient methods for learning from limited and noisy data, scaling them to analyze and coordinate networked and large-scale systems. By pairing these analytical models with simulation and digital twins, we enable accurate forecasting, validation, and testing for real-world engineering processes.",
+      // tags: ["Control", "Planning", "Applications"],
+      image: "assets/research/stochastic-modeling.webp",
+      // relatedProject: "Adaptive Scheduling with Feedback-Aware Policies",
+      // featured: false
+    },
+    {
+      id: "Data-driven Modeling of System Degradation",
+      code: "π₄",
+      title: "Data-driven Modeling of System Degradation",
+      summary:
+        "Our work in data-driven modeling of system degradation combines physics-inspired and data-driven models to characterize how complex engineering systems age under varying operating loads. We apply cycle counting and degradation modeling (e.g., rainflow-based approaches) to quantify cumulative wear and support uncertainty-aware lifetime modeling. Through direct integration with control and decision making, these models enable health-aware strategies that extend operational life while preserving safety and performance.",
+      // tags: ["Control", "Planning", "Applications"],
+      image: "assets/research/system-degradation.webp",
+      // relatedProject: "Adaptive Scheduling with Feedback-Aware Policies",
+      // featured: false
     }
   ],
 
@@ -215,13 +196,13 @@ const LAB_DATA = {
 
   /* ---------------- Compute & Resources Callout (Research Page) ---------------- */
   resources: {
-    title: "Compute & Lab Resources",
-    description:
-      "[Placeholder] Shared workstations and reproducible experiment workflows supporting theoretical proofs and empirical RL benchmarks.",
+    title: "Compute &\nLab Resources",
+    // description:
+    //   "[Placeholder] Shared workstations and reproducible experiment workflows supporting theoretical proofs and empirical RL benchmarks.",
     items: [
-      "Multi-GPU lab workstation node (update specs once finalized)",
-      "Reproducible Python / PyTorch / Gymnasium experiment templates",
-      "Weekly RL reading group covering foundational papers and new preprints"
+      "GPU servers for ML, optimization and large-scale simulation",
+      "Simulation datasets and public research datasets",
+      "MATLAB/Simulink, Python and other toolchains"
     ]
   },
 
